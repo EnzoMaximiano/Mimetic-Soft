@@ -326,7 +326,7 @@ body {
 /* configuração de posicionamento 'registrar' */
 .login-register {
     font-size: var(--texto-corrido-font-size-29);
-    color: var(--texto-corrido-color-13);
+    color: var(--texto-cor);
     text-align: center;
     font-weight: var(--texto-corrido-font-weight-4);
     margin: 25px 0 10px;
@@ -334,7 +334,7 @@ body {
 
 /* cor 'registrar'*/
 .login-register p a {
-    color: var(--texto-corrido-color-13);
+    color: var(--texto-cor);
     text-decoration: none;
     font-weight: var(--texto-corrido-font-weight);
 }
