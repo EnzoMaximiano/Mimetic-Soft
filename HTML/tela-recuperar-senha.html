@@ -8,9 +8,10 @@
     <link rel="stylesheet" href="../CSS/cabecalho-padrao.css">
     <link rel="stylesheet" href="../CSS/botoes-padrao.css">
     <link rel="stylesheet" href="../CSS/responsividade-global.css">
+    <link rel="stylesheet" href="../CSS/layout-vertical.css">
     <!--TELA CRIADA POR: MATHEUS LINO-->
 </head>
-<body>
+<body class="layout-vertical">
 
     <!-- Cabeçalho padrão do MIMETIC SOFT -->
     <header class="cabecalho">
@@ -31,16 +32,16 @@
         </section>
 
         <!-- Formulário para solicitação de redefinição de senha -->
-        <section class="card-recuperacao">
+        <section class="card-recuperacao card-padrao">
             <form id="form-recuperar-senha" autocomplete="off">
                 <div class="campo">
                     <label for="email">E-mail:<span class="asterisco-obrigatorio" aria-hidden="true">*</span></label>
-                    <input type="email" id="email" name="email" required autocomplete="off">
+                    <input type="email" id="email" placeholder="exemplo@email.com" name="email" required autocomplete="off">
                 </div>
 
                 <div class="campo">
                     <label for="repetir-email">Repetir E-mail:<span class="asterisco-obrigatorio" aria-hidden="true">*</span></label>
-                    <input type="email" id="repetir-email" name="repetir-email" required autocomplete="off">
+                    <input type="email" id="repetir-email" placeholder="Repita o e-mail" name="repetir-email" required autocomplete="off">
                 </div>
 
                 <div class="acoes">

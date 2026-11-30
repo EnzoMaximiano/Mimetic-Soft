@@ -9,9 +9,10 @@
     <link rel="stylesheet" href="../CSS/botoes-padrao.css">
     <link rel="stylesheet" href="../CSS/senha-visivel.css">
     <link rel="stylesheet" href="../CSS/responsividade-global.css">
+    <link rel="stylesheet" href="../CSS/layout-vertical.css">
     <!--TELA CRIADA POR: MATHEUS LINO-->
 </head>
-<body class="pagina-cadastro-funcionario">
+<body class="pagina-cadastro-funcionario layout-vertical">
 
     <!-- Cabeçalho padrão do sistema -->
     <header class="cabecalho">
@@ -26,29 +27,31 @@
     </header>
 
     <main class="conteudo-principal">
-        <h2>CADASTRO DE FUNCIONÁRIO</h2>
+        <div class="introducao">
+            <h2>CADASTRO DE FUNCIONÁRIO</h2>
+        </div>
 
         <!-- Formulário de cadastro -->
-        <section class="card-cadastro">
+        <section class="card-cadastro card-padrao">
             <form id="form-cadastro-funcionario" autocomplete="off">
                 <div class="campo">
                     <label for="nome">Nome:<span class="asterisco-obrigatorio" aria-hidden="true">*</span></label>
-                    <input type="text" id="nome" name="nome" required autocomplete="off">
+                    <input type="text" id="nome" placeholder="Ex.: João Souza" name="nome" required autocomplete="off">
                 </div>
 
                 <div class="campo">
                     <label for="email">E-mail:<span class="asterisco-obrigatorio" aria-hidden="true">*</span></label>
-                    <input type="email" id="email" name="email" required autocomplete="off">
+                    <input type="email" id="email" placeholder="exemplo@email.com" name="email" required autocomplete="off">
                 </div>
 
                 <div class="campo">
                     <label for="senha">Senha:<span class="asterisco-obrigatorio" aria-hidden="true">*</span></label>
-                    <input type="password" id="senha" name="senha" required autocomplete="new-password">
+                    <input type="password" id="senha" placeholder="Ex.: Senha@123" name="senha" required autocomplete="new-password">
                 </div>
 
                 <div class="campo">
                     <label for="repetir-senha">Repetir senha:<span class="asterisco-obrigatorio" aria-hidden="true">*</span></label>
-                    <input type="password" id="repetir-senha" name="repetir-senha" required autocomplete="new-password">
+                    <input type="password" id="repetir-senha" placeholder="Repita a senha" name="repetir-senha" required autocomplete="new-password">
                 </div>
 
                 <div class="requisitos-senha" aria-live="polite">

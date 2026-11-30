@@ -1,48 +1,106 @@
+/* Estética editável: altere os valores nestes arquivos */
+@import url("fundo.css");
+@import url("cards.css");
+@import url("caixas-painel-gestao.css");
+@import url("textos.css");
+
+/* cores e medidas da tela — variáveis */
 :root {
  --vermelho:#FF464C; --verde:#A4D98F; --verde-hover:#7FC866; --branco:#FFF;
  --fundo:#F0F0F0; --texto:#999; --pix:#32BCAD; --debito:#3F6FB5;
  --credito:#7555B7; --boleto:#E3A52F;
 }
+/* todos os elementos — posicionamento */
 *{box-sizing:border-box;margin:0;padding:0}
-body{min-height:100vh;background:var(--fundo);font-family:Arial,Helvetica,sans-serif;color:var(--texto)}
+/* página inteira — posicionamento e estética */
+body{min-height:100vh;background:var(--fundo-site);font-family:var(--texto-fonte);color:var(--texto-cor)}
+/* cabeçalho — posicionamento e estética */
 .cabecalho{position:relative;height:44px;display:flex;align-items:center;padding:0 28px 0 89px;background:var(--vermelho);border-radius:0 0 11px 11px}
+/* logo — posicionamento e estética */
 .logo{position:absolute;left:10px;top:3px;width:62px;height:78px;object-fit:contain;z-index:2}
+/* cabeçalho > título do cabeçalho — estética */
 .cabecalho h1{color:white;font-size:31px}
+/* menu funcionário — posicionamento e estética */
 .menu-funcionario{margin-left:auto;border:0;background:transparent;color:white;font-size:15px;padding:6px 10px;border-radius:7px;cursor:pointer}
+/* menu funcionário > (mouse em cima) — estética */
 .menu-funcionario:hover{background:rgba(255,255,255,.16)}
+/* seta — estética */
 .seta{font-size:21px}
+/* conteúdo principal — posicionamento */
 .conteudo-principal{width:min(765px,calc(100% - 60px));margin:27px auto 0;display:grid;grid-template-columns:335px 400px;gap:30px}
-.area-pagamento h2{color:#333;font-size:31px;font-weight:300;margin-bottom:30px}
+/* área pagamento > título — posicionamento e estética */
+.area-pagamento h2{color:var(--titulo-cor);font-size:var(--titulo-tamanho);font-weight:var(--titulo-peso);margin-bottom:30px}
+/* formas pagamento — posicionamento */
 .formas-pagamento{display:grid;grid-template-columns:repeat(2,147px);gap:27px 37px}
-.forma-pagamento{height:101px;border:2px solid var(--vermelho);border-radius:6px;background:transparent;color:var(--vermelho);font-size:22px;font-weight:500;cursor:pointer;transition:.18s}
-.forma-pagamento:hover,.forma-pagamento.selecionado{color:white;transform:translateY(-1px)}
-.pix:hover,.pix.selecionado{background:var(--pix);border-color:var(--pix)}
-.debito:hover,.debito.selecionado{background:var(--debito);border-color:var(--debito)}
-.credito:hover,.credito.selecionado{background:var(--credito);border-color:var(--credito)}
-.boleto:hover,.boleto.selecionado{background:var(--boleto);border-color:var(--boleto)}
-.erro-pagamento{display:none;color:var(--vermelho);font-size:13px;margin-top:13px}.erro-pagamento.visivel{display:block}
-.card-resumo{width:400px;min-height:342px;padding:33px 23px 25px;background:white;border-radius:14px}
-.card-resumo h3{margin-bottom:20px;color:#909090;font-size:17px}
-.linha-resumo{display:grid;grid-template-columns:1fr 175px;font-size:17px;line-height:20px}
+/* forma pagamento — posicionamento e estética */
+.forma-pagamento{height:101px;border:2px solid var(--cor);border-radius:6px;background:var(--branco);color:var(--cor);font-size:22px;font-weight:500;cursor:pointer;transition:.18s}
+/* cor individual de cada forma de pagamento — estética */
+.pix{--cor:var(--pix)}
+.debito{--cor:var(--debito)}
+.credito{--cor:var(--credito)}
+.boleto{--cor:var(--boleto)}
+/* forma pagamento > (mouse em cima); selecionado — preenche com a própria cor */
+.forma-pagamento:hover,.forma-pagamento.selecionado{background:var(--cor);color:white;transform:translateY(-1px)}
+/* erro pagamento — posicionamento e estética */
+.erro-pagamento{display:none;color:var(--texto-corrido-color-12);font-size:var(--texto-tamanho);margin-top:13px}
+/* erro pagamento > visivel — posicionamento */
+.erro-pagamento.visivel{display:block}
+/* card resumo — posicionamento e estética */
+.card-resumo{width:400px;min-height:342px;padding:33px 23px 25px;background:var(--card-fundo);border-radius:var(--card-arredondamento)}
+/* card resumo > subtítulo — posicionamento e estética */
+.card-resumo h3{margin-bottom:20px;color:var(--subtitulo-cor);font-size:var(--subtitulo-tamanho)}
+/* linha resumo — posicionamento e estética */
+.linha-resumo{display:grid;grid-template-columns:1fr 175px;font-size:var(--texto-tamanho);line-height:20px}
+/* card resumo > hr — posicionamento e estética */
 .card-resumo hr{border:0;border-top:1px solid #CFCFCF;margin:10px 0 31px}
-.total{display:grid;grid-template-columns:140px 1fr;color:#8E8E8E;font-size:17px}
+/* total — posicionamento e estética */
+.total{display:grid;grid-template-columns:140px 1fr;color:var(--texto-cor);font-size:var(--texto-destaque-font-size-3)}
+/* área de botões — posicionamento */
 .acoes{margin-top:19px;display:flex;justify-content:center;gap:21px}
+/* botão voltar; botão confirmar — posicionamento e estética */
 .botao-voltar,.botao-confirmar{height:60px;border-radius:7px;font-size:23px;font-weight:700;cursor:pointer}
+/* botão voltar — posicionamento e estética */
 .botao-voltar{width:160px;border:2px solid var(--vermelho);background:transparent;color:var(--vermelho)}
+/* botão confirmar — posicionamento e estética */
 .botao-confirmar{width:225px;border:0;background:var(--verde);color:white}
-.botao-voltar:hover{background:var(--vermelho);color:white}.botao-confirmar:hover{background:var(--verde-hover)}
-@media(max-width:820px){.logo{width:54px;height:69px}.conteudo-principal{width:calc(100% - 28px);grid-template-columns:1fr}.formas-pagamento{justify-content:center}.card-resumo{width:100%}.area-pagamento h2{text-align:center}}
+/* botão voltar > (mouse em cima) — estética */
+.botao-voltar:hover{background:var(--vermelho);color:white}
+/* botão confirmar > (mouse em cima) — estética */
+.botao-confirmar:hover{background:var(--verde-hover)}
+/* Ajustes para telas diferentes (responsivo): (max-width:820px) */
+@media(max-width:820px){
+/* logo — posicionamento */
+.logo{width:54px;height:69px}
+/* conteúdo principal — posicionamento */
+.conteudo-principal{width:calc(100% - 28px);grid-template-columns:1fr}
+/* formas pagamento — posicionamento */
+.formas-pagamento{justify-content:center}
+/* card resumo — posicionamento */
+.card-resumo{width:100%}
+/* área pagamento > título — estética */
+.area-pagamento h2{text-align:center}}
+/* Ajustes para telas diferentes (responsivo): (max-width: 480px) */
 @media (max-width: 480px) {
+  /* conteúdo principal — posicionamento */
   .conteudo-principal { width: calc(100% - 24px); gap: 20px; }
+  /* formas pagamento — posicionamento */
   .formas-pagamento { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; width: 100%; }
+  /* forma pagamento — posicionamento e estética */
   .forma-pagamento { width: 100%; min-width: 0; height: 92px; font-size: 18px; }
+  /* card resumo — posicionamento */
   .card-resumo { padding: 24px 16px; }
+  /* linha resumo; total — posicionamento */
   .linha-resumo, .total { grid-template-columns: minmax(0,1fr) auto; gap: 10px; }
 }
 
 /* Formas de pagamento em uma única linha. */
-.formas-pagamento{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;width:100%;gap:14px}.forma-pagamento{width:100%!important;min-width:0!important}
-@media(max-width:520px){.formas-pagamento{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+.formas-pagamento{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;width:100%;gap:14px}
+/* forma pagamento — posicionamento */
+.forma-pagamento{width:100%!important;min-width:0!important}
+/* Ajustes para telas diferentes (responsivo): (max-width:520px) */
+@media(max-width:520px){
+/* formas pagamento — posicionamento */
+.formas-pagamento{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 
 /* =========================================================
    AJUSTE VISUAL — FORMAS DE PAGAMENTO
@@ -50,16 +108,19 @@ body{min-height:100vh;background:var(--fundo);font-family:Arial,Helvetica,sans-s
    mantendo-os em uma única linha sem apertar o resumo.
    ========================================================= */
 @media (min-width: 821px) {
+  /* conteúdo principal — posicionamento */
   .conteudo-principal {
     width: min(1080px, calc(100% - 56px));
     grid-template-columns: minmax(560px, 1fr) 400px;
     gap: 42px;
     align-items: start;
   }
+  /* formas pagamento — posicionamento */
   .formas-pagamento {
     grid-template-columns: repeat(4, minmax(120px, 1fr)) !important;
     gap: 16px !important;
   }
+  /* forma pagamento — posicionamento e estética */
   .forma-pagamento {
     height: 104px !important;
     font-size: 21px !important;
@@ -69,24 +130,82 @@ body{min-height:100vh;background:var(--fundo);font-family:Arial,Helvetica,sans-s
 
 /* Tablet: preserva boa área de toque sem comprimir os textos. */
 @media (min-width: 521px) and (max-width: 820px) {
+  /* formas pagamento — posicionamento */
   .formas-pagamento {
     width: min(680px, 100%);
     margin-inline: auto;
     grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
     gap: 12px !important;
   }
+  /* forma pagamento — posicionamento e estética */
   .forma-pagamento { height: 92px !important; font-size: 18px !important; }
 }
 
 /* Ajuste solicitado: no desktop/notebook, formas de pagamento em 2 x 2. */
 @media (min-width: 521px) {
+  /* formas pagamento — posicionamento */
   .formas-pagamento {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     gap: 22px 26px !important;
     width: min(420px, 100%) !important;
   }
+  /* forma pagamento — posicionamento e estética */
   .forma-pagamento {
     height: 104px !important;
     font-size: 21px !important;
   }
+}
+
+/* Texto dos botões de pagamento igual ao dos botões da tela principal — estética */
+.forma-pagamento {
+  font-size: var(--painel-font-size) !important;
+  font-weight: var(--painel-font-weight);
+}
+@media (max-width: 760px) {
+  .forma-pagamento { font-size: var(--painel-font-size-2) !important; }
+}
+
+/* Ícone acima do texto dos botões de pagamento — posicionamento */
+.forma-pagamento {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.forma-pagamento .icone {
+  width: 36px;
+  height: 36px;
+  pointer-events: none; /* o clique vai sempre para o botão */
+}
+
+/* ===== Botões de pagamento: ícone em cima, maiores e centralizados ===== */
+/* título e grade no mesmo eixo central — posicionamento */
+.area-pagamento h2 { text-align: center; }
+.area-pagamento .formas-pagamento {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  width: min(506px, 100%) !important;
+  margin-inline: auto;
+  gap: 26px !important;
+}
+/* tamanho do botão e ícone acima do texto — posicionamento */
+.formas-pagamento .forma-pagamento {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  height: 140px !important;
+}
+.formas-pagamento .forma-pagamento .icone {
+  display: block;
+  width: 48px;
+  height: 48px;
+  pointer-events: none;
+}
+/* celular — posicionamento */
+@media (max-width: 520px) {
+  .area-pagamento .formas-pagamento { gap: 14px !important; }
+  .formas-pagamento .forma-pagamento { height: 120px !important; gap: 8px; }
+  .formas-pagamento .forma-pagamento .icone { width: 40px; height: 40px; }
 }

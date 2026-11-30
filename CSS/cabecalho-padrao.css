@@ -2,33 +2,46 @@
    CABEÇALHO PADRÃO MIMETIC SOFT
    Referência visual: tela Painel de Gestão.
    Este arquivo é carregado depois do CSS de cada tela para
-   garantir o mesmo cabeçalho em todo o sistema.
+   garantir o mesmo cabeçalho em todo o sistema, exceto a tela
+   de login.
+
+   Para editar o cabeçalho da tela de login, acesse tela-login.css
    ========================================================= */
+   
 .cabecalho {
     position: relative;
+    left: 50%;
+    transform: translateX(-50%);
     z-index: 50;
+
     display: flex;
     align-items: center;
-    justify-content: flex-start;
-    width: calc(100% - 60px);
-    max-width: 1500px;
-    height: 76px;
-    margin: 10px auto 0;
-    padding: 0 28px 0 98px;
-    background: #FF464C;
+    justify-content: center;
+
+    width: calc(100vw);
+    max-width: none;
+    height: 80px;
+
+    margin: 0;
+    padding: 0 98px;
+
+    box-sizing: border-box;
+    background: #4671FF;
     border-radius: 0 0 12px 12px;
 }
 
+/* cabeçalho > logo — posicionamento e estética */
 .cabecalho .logo {
     position: absolute;
     z-index: 2;
     left: 18px;
-    top: -12px;
+    top: -8px;
     width: 72px;
     height: 92px;
     object-fit: contain;
 }
 
+/* cabeçalho > título do cabeçalho — posicionamento e estética */
 .cabecalho h1 {
     margin: 0;
     color: #FFFFFF;
@@ -39,6 +52,7 @@
     white-space: nowrap;
 }
 
+/* cabeçalho > menu funcionário — posicionamento e estética */
 .cabecalho .menu-funcionario {
     position: relative;
     display: block;
@@ -58,21 +72,27 @@
     white-space: nowrap;
 }
 
+/* cabeçalho > menu funcionário > (mouse em cima); cabeçalho > menu funcionário > (foco pelo teclado) — estética */
 .cabecalho .menu-funcionario:hover,
 .cabecalho .menu-funcionario:focus-visible {
     background: rgba(255, 255, 255, 0.16);
 }
 
+/* cabeçalho > menu funcionário > seta; cabeçalho > menu funcionário > trecho de texto — estética */
 .cabecalho .menu-funcionario .seta,
 .cabecalho .menu-funcionario span {
     line-height: 1;
 }
 
+/* Ajustes para telas diferentes (responsivo): (max-width: 900px) */
 @media (max-width: 900px) {
+    /* cabeçalho — posicionamento */
     .cabecalho { width: calc(100% - 28px); }
 }
 
+/* Ajustes para telas diferentes (responsivo): (max-width: 700px) */
 @media (max-width: 700px) {
+    /* cabeçalho — posicionamento */
     .cabecalho {
         width: calc(100% - 16px);
         height: 60px;
@@ -81,6 +101,7 @@
         gap: 5px;
     }
 
+    /* cabeçalho > logo — posicionamento */
     .cabecalho .logo {
         left: 6px;
         top: -5px;
@@ -88,12 +109,14 @@
         height: 68px;
     }
 
+    /* cabeçalho > título do cabeçalho — posicionamento e estética */
     .cabecalho h1 {
         flex: 1;
         min-width: 0;
         font-size: clamp(16px, 5vw, 22px);
     }
 
+    /* cabeçalho > menu funcionário — posicionamento e estética */
     .cabecalho .menu-funcionario {
         flex: 0 1 auto;
         max-width: 42%;
@@ -106,9 +129,26 @@
     }
 }
 
+/* Ajustes para telas diferentes (responsivo): (max-width: 380px) */
 @media (max-width: 380px) {
+    /* cabeçalho — posicionamento */
     .cabecalho { padding-left: 55px; }
+    /* cabeçalho > logo — posicionamento */
     .cabecalho .logo { width: 44px; }
+    /* cabeçalho > título do cabeçalho — estética */
     .cabecalho h1 { font-size: 14px; }
+    /* cabeçalho > menu funcionário — posicionamento e estética */
     .cabecalho .menu-funcionario { max-width: 40%; font-size: 8px; }
+}
+
+/* ícone, nome e seta alinhados na mesma linha */
+.cabecalho .menu-funcionario {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.cabecalho .menu-funcionario .icone-usuario {
+    flex-shrink: 0;       /* o ícone não encolhe no celular */
+    pointer-events: none; /* o clique vai para o botão */
 }

@@ -1,3 +1,10 @@
+/* Estética editável: altere os valores nestes arquivos */
+@import url("fundo.css");
+@import url("cards.css");
+@import url("caixas-de-texto.css");
+@import url("textos.css");
+
+/* cores e medidas da tela — variáveis */
 :root {
     --cor-vermelho: #FF464C;
     --cor-vermelho-hover: #E83E44;
@@ -11,8 +18,10 @@
     --cor-menu-hover: rgba(255, 255, 255, 0.16);
 }
 
+/* todos os elementos — posicionamento */
 * { box-sizing: border-box; }
 
+/* html; página inteira — posicionamento */
 html, body {
     width: 100%;
     min-height: 100%;
@@ -20,13 +29,15 @@ html, body {
     overflow-x: hidden;
 }
 
+/* página inteira — posicionamento e estética */
 body {
     min-height: 100vh;
-    background: var(--cor-fundo);
-    font-family: Arial, Helvetica, sans-serif;
-    color: var(--cor-texto);
+    background: var(--fundo-site);
+    font-family: var(--texto-fonte);
+    color: var(--texto-geral-color-3);
 }
 
+/* cabeçalho — posicionamento e estética */
 .cabecalho {
     position: relative;
     display: flex;
@@ -40,6 +51,7 @@ body {
     border-radius: 0 0 12px 12px;
 }
 
+/* logo — posicionamento e estética */
 .logo {
     position: absolute;
     z-index: 2;
@@ -50,6 +62,7 @@ body {
     object-fit: contain;
 }
 
+/* cabeçalho > título do cabeçalho — posicionamento e estética */
 .cabecalho h1 {
     margin: 0;
     color: var(--cor-branco);
@@ -58,6 +71,7 @@ body {
     white-space: nowrap;
 }
 
+/* menu funcionário — posicionamento e estética */
 .menu-funcionario {
     margin-left: auto;
     padding: 10px 12px;
@@ -70,101 +84,118 @@ body {
     transition: background-color .2s ease;
 }
 
+/* menu funcionário > (mouse em cima); menu funcionário > (foco pelo teclado) — estética */
 .menu-funcionario:hover,
 .menu-funcionario:focus-visible {
     background: var(--cor-menu-hover);
 }
 
+/* conteúdo — posicionamento */
 .conteudo {
     width: 100%;
     padding: 22px 20px 18px;
 }
 
+/* cadastro — posicionamento e estética */
 .cadastro {
     width: min(100%, 650px);
     margin: 0 auto;
     text-align: center;
 }
 
+/* cadastro > título — posicionamento e estética */
 .cadastro h2 {
     margin: 0 0 8px;
-    color: var(--cor-vermelho);
-    font-size: clamp(30px, 3.2vw, 36px);
-    font-weight: 500;
+    color: var(--titulo-cor);
+    font-size: var(--titulo-tamanho);
+    font-weight: var(--titulo-peso);
 }
 
+/* formulário — posicionamento e estética */
 .formulario {
     width: 100%;
     padding: 18px 36px 24px;
-    border-radius: 17px;
-    background: var(--cor-branco);
+    border-radius: var(--card-arredondamento);
+    background: var(--card-fundo);
 }
 
+/* grupo de campo — posicionamento e estética */
 .grupo-campo {
     width: 100%;
-    margin-bottom: 10px;
+    margin-bottom: 28px;
     text-align: left;
+   
 }
 
+/* grupo de campo > nome acima do campo — posicionamento e estética */
 .grupo-campo label {
     display: block;
     min-height: 18px;
     margin: 0 0 4px;
-    font-size: 14px;
-    color: var(--cor-texto);
+    font-size: var(--rotulo-tamanho);
+     color:var(--rotulo-cor);
 }
 
+/* asterisco — estética */
 .asterisco {
-    color: var(--cor-vermelho);
-    font-weight: 700;
+    color: var(--texto-corrido-color-12);
+    font-weight: var(--texto-corrido-font-weight-3);
 }
 
+/* erro texto; erro senha — posicionamento e estética */
 .erro-texto,
 .erro-senha {
     display: none;
     margin-left: 5px;
-    color: var(--cor-vermelho);
-    font-size: 12px;
-    font-weight: 600;
+    color: var(--texto-corrido-color-12);
+    font-size: var(--texto-tamanho);
+    font-weight: var(--texto-corrido-font-weight);
 }
 
+/* grupo de campo > caixa de texto — posicionamento e estética */
 .grupo-campo input {
     display: block;
     width: 100%;
     height: 34px;
     padding: 5px 12px;
-    border: 1px solid var(--cor-borda-campo);
-    border-radius: 2px;
+    border: var(--campo-borda);
+    border-radius: var(--campo-arredondamento);
     outline: none;
-    background: var(--cor-branco);
-    color: #333;
-    font-size: 17px;
+    background: var(--campo-fundo);
+    color: var(--campo-cor-texto);
+    font-size: var(--campo-tamanho);
     transition: border-color .2s ease, box-shadow .2s ease, background-color .2s ease;
 }
 
+/* grupo de campo > caixa de texto > (selecionado) — estética */
 .grupo-campo input:focus {
-    border-color: var(--cor-vermelho);
-    box-shadow: 0 0 0 2px rgba(255, 70, 76, .10);
+    border-color: var(--campo-border-color);
+    box-shadow: var(--campo-box-shadow);
 }
 
+/* grupo de campo > (com erro) > caixa de texto — estética */
 .grupo-campo.invalido input {
-    border-color: var(--cor-vermelho);
-    background: var(--cor-erro-fundo);
+    border-color: var(--campo-border-color);
+    background: var(--campo-fundo-erro);
 }
 
+/* grupo de campo > (com erro) > erro texto — posicionamento */
 .grupo-campo.invalido .erro-texto {
     display: inline;
 }
 
+/* grupo de campo > senhas diferentes > caixa de texto — estética */
 .grupo-campo.senhas-diferentes input {
-    border-color: var(--cor-vermelho);
-    background: var(--cor-erro-fundo);
+    border-color: var(--campo-border-color);
+    background: var(--campo-fundo-erro);
 }
 
+/* grupo de campo > senhas diferentes > erro senha — posicionamento */
 .grupo-campo.senhas-diferentes .erro-senha {
     display: inline;
 }
 
+/* área de botões — posicionamento */
 .acoes {
     display: flex;
     flex-direction: column;
@@ -173,6 +204,7 @@ body {
     margin-top: 20px;
 }
 
+/* botão confirmar; botão voltar — posicionamento e estética */
 .botao-confirmar,
 .botao-voltar {
     width: 204px;
@@ -185,30 +217,35 @@ body {
     transition: background-color .2s ease, color .2s ease, transform .15s ease;
 }
 
+/* botão confirmar — estética */
 .botao-confirmar {
     border: 2px solid var(--cor-verde);
     background: var(--cor-verde);
     color: var(--cor-branco);
 }
 
+/* botão confirmar > (mouse em cima); botão confirmar > (foco pelo teclado) — estética */
 .botao-confirmar:hover,
 .botao-confirmar:focus-visible {
     border-color: var(--cor-verde-hover);
     background: var(--cor-verde-hover);
 }
 
+/* botão voltar — estética */
 .botao-voltar {
     border: 2px solid var(--cor-vermelho);
     background: var(--cor-branco);
     color: var(--cor-vermelho);
 }
 
+/* botão voltar > (mouse em cima); botão voltar > (foco pelo teclado) — estética */
 .botao-voltar:hover,
 .botao-voltar:focus-visible {
     background: var(--cor-vermelho);
     color: var(--cor-branco);
 }
 
+/* botão confirmar > (clicado); botão voltar > (clicado) — posicionamento */
 .botao-confirmar:active,
 .botao-voltar:active {
     transform: scale(.98);
@@ -216,12 +253,15 @@ body {
 
 /* Notebook / tablet */
 @media (max-width: 900px) {
+    /* cabeçalho — posicionamento */
     .cabecalho { width: calc(100% - 28px); }
+    /* cadastro — posicionamento */
     .cadastro { width: min(100%, 620px); }
 }
 
 /* Celular */
 @media (max-width: 700px) {
+    /* cabeçalho — posicionamento */
     .cabecalho {
         width: calc(100% - 16px);
         height: 60px;
@@ -230,6 +270,7 @@ body {
         gap: 5px;
     }
 
+    /* logo — posicionamento */
     .logo {
         left: 6px;
         top: -5px;
@@ -237,12 +278,14 @@ body {
         height: 68px;
     }
 
+    /* cabeçalho > título do cabeçalho — posicionamento e estética */
     .cabecalho h1 {
         flex: 1;
         min-width: 0;
         font-size: clamp(16px, 5vw, 22px);
     }
 
+    /* menu funcionário — posicionamento e estética */
     .menu-funcionario {
         flex: 0 1 auto;
         max-width: 42%;
@@ -253,42 +296,51 @@ body {
         white-space: nowrap;
     }
 
+    /* conteúdo — posicionamento */
     .conteudo {
         padding: 22px 10px 18px;
     }
 
+    /* cadastro — posicionamento */
     .cadastro {
         width: min(100%, 480px);
     }
 
+    /* cadastro > título — posicionamento e estética */
     .cadastro h2 {
         margin-bottom: 13px;
-        font-size: clamp(26px, 8vw, 33px);
+        font-size: var(--titulo-tamanho-celular);
         line-height: 1.1;
     }
 
+    /* formulário — posicionamento e estética */
     .formulario {
         padding: 18px 16px 22px;
-        border-radius: 14px;
+        border-radius: var(--card-arredondamento-celular);
     }
 
+    /* grupo de campo — posicionamento */
     .grupo-campo {
-        margin-bottom: 9px;
+        margin-bottom: 16px;
     }
 
+    /* grupo de campo > nome acima do campo — estética */
     .grupo-campo label {
-        font-size: 13px;
+        font-size: var(--rotulo-tamanho);
     }
 
+    /* grupo de campo > caixa de texto — posicionamento e estética */
     .grupo-campo input {
         height: 42px;
-        font-size: 16px;
+        font-size: var(--campo-tamanho-celular);
     }
 
+    /* área de botões — posicionamento */
     .acoes {
         margin-top: 17px;
     }
 
+    /* botão confirmar; botão voltar — posicionamento e estética */
     .botao-confirmar,
     .botao-voltar {
         width: min(100%, 220px);
@@ -297,14 +349,22 @@ body {
     }
 }
 
+/* Ajustes para telas diferentes (responsivo): (max-width: 380px) */
 @media (max-width: 380px) {
+    /* cabeçalho — posicionamento */
     .cabecalho { padding-left: 54px; }
+    /* logo — posicionamento */
     .logo { width: 43px; }
+    /* cabeçalho > título do cabeçalho — estética */
     .cabecalho h1 { font-size: 14px; }
+    /* menu funcionário — posicionamento e estética */
     .menu-funcionario { max-width: 39%; font-size: 8px; }
+    /* conteúdo — posicionamento */
     .conteudo { padding-left: 7px; padding-right: 7px; }
+    /* formulário — posicionamento */
     .formulario { padding-left: 12px; padding-right: 12px; }
-    .cadastro h2 { font-size: 25px; }
+    /* cadastro > título — estética */
+    .cadastro h2 { font-size: var(--titulo-tamanho-mini); }
 }
 
 
@@ -312,56 +372,67 @@ body {
    AJUSTE FINAL: SEM BARRA DE ROLAGEM NA TELA
    ========================================================= */
 @media (min-width: 701px) and (min-height: 560px) {
+    /* página inteira — posicionamento */
     body {
         height: 100vh;
         overflow-y: hidden;
     }
 
+    /* cabeçalho — posicionamento */
     .cabecalho {
         margin-top: 10px;
         height: 68px;
     }
 
+    /* logo — posicionamento */
     .logo {
         top: -9px;
         width: 68px;
         height: 84px;
     }
 
+    /* conteúdo — posicionamento */
     .conteudo {
         height: calc(100vh - 78px);
         padding-top: 14px;
         padding-bottom: 10px;
     }
 
+    /* cadastro > título — posicionamento */
     .cadastro h2 {
         margin-bottom: 7px;
     }
 
+    /* formulário — posicionamento */
     .formulario {
         padding-top: 14px;
         padding-bottom: 16px;
     }
 
+    /* grupo de campo — posicionamento */
     .grupo-campo {
-        margin-bottom: 6px;
+        margin-bottom: 12px;
     }
 
+    /* grupo de campo > nome acima do campo — posicionamento e estética */
     .grupo-campo label {
         min-height: 15px;
         margin-bottom: 2px;
-        font-size: 12px;
+        font-size: var(--rotulo-tamanho);
     }
 
+    /* grupo de campo > caixa de texto — posicionamento */
     .grupo-campo input {
         height: 31px;
     }
 
+    /* área de botões — posicionamento */
     .acoes {
         gap: 8px;
         margin-top: 12px;
     }
 
+    /* botão confirmar; botão voltar — posicionamento */
     .botao-confirmar,
     .botao-voltar {
         min-height: 44px;
@@ -389,6 +460,7 @@ body {
     flex: 0 0 60px !important;
 }
 
+/* área de botões > botão voltar — posicionamento e estética */
 .acoes .botao-voltar {
     box-sizing: border-box !important;
     width: 160px !important;
@@ -402,7 +474,9 @@ body {
     flex: 0 0 60px !important;
 }
 
+/* Ajustes para telas diferentes (responsivo): (max-width: 500px) */
 @media (max-width: 500px) {
+    /* área de botões > botão confirmar; área de botões > botão voltar — posicionamento */
     .acoes .botao-confirmar,
     .acoes .botao-voltar {
         width: min(100%, 225px) !important;
@@ -419,19 +493,23 @@ body {
     justify-content: center !important;
     align-items: center !important;
     flex-wrap: nowrap !important;
-    gap: 14px !important;
+    gap: 30px !important;
 }
 
+/* Ajustes para telas diferentes (responsivo): (max-width: 430px) */
 @media (max-width: 430px) {
+    /* área de botões — posicionamento */
     .acoes {
         gap: 8px !important;
     }
 
+    /* área de botões > botão confirmar — posicionamento */
     .acoes .botao-confirmar {
         width: min(55vw, 225px) !important;
         min-width: 0 !important;
     }
 
+    /* área de botões > botão voltar — posicionamento */
     .acoes .botao-voltar {
         width: min(39vw, 160px) !important;
         min-width: 0 !important;
@@ -442,91 +520,110 @@ body {
    Compacta somente o eixo vertical em notebooks/telas mais baixas,
    preservando a ordem, o desenho e os tamanhos horizontais. */
 @media (min-width: 701px) and (max-height: 820px) {
+    /* conteúdo — posicionamento */
     .conteudo {
         padding-top: 10px;
-        padding-bottom: 6px;
+        padding-bottom: 10px;
     }
 
+    /* cadastro > título — posicionamento e estética */
     .cadastro h2 {
         margin-bottom: 5px;
         line-height: 1.05;
     }
 
+    /* formulário — posicionamento */
     .formulario {
         padding-top: 10px;
         padding-bottom: 10px;
     }
 
+    /* grupo de campo — posicionamento */
     .grupo-campo {
-        margin-bottom: 4px;
+        margin-bottom: 10px;
     }
 
+    /* grupo de campo > nome acima do campo — posicionamento e estética */
     .grupo-campo label {
         min-height: 14px;
         margin-bottom: 1px;
         line-height: 1.1;
     }
 
+    /* grupo de campo > caixa de texto — posicionamento */
     .grupo-campo input {
         height: 29px;
     }
 
+    /* requisitos senha — posicionamento e estética */
     .requisitos-senha {
         margin-top: 2px;
         margin-bottom: 6px;
         line-height: 1.2;
     }
 
+    /* requisitos senha > texto em negrito — posicionamento */
     .requisitos-senha strong {
         margin-bottom: 2px;
     }
 
+    /* área de botões — posicionamento */
     .acoes {
         margin-top: 7px !important;
-        gap: 14px !important;
+        gap: 30px !important;
     }
 }
 
+/* Ajustes para telas diferentes (responsivo): (min-width: 701px) and (max-height: 700px) */
 @media (min-width: 701px) and (max-height: 700px) {
+    /* cabeçalho — posicionamento */
     .cabecalho {
         margin-top: 7px;
         height: 62px;
     }
 
+    /* conteúdo — posicionamento */
     .conteudo {
         height: calc(100vh - 69px);
         padding-top: 7px;
         padding-bottom: 4px;
     }
 
+    /* cadastro > título — posicionamento e estética */
     .cadastro h2 {
-        font-size: 29px;
+        font-size: var(--titulo-tamanho);
         margin-bottom: 3px;
     }
 
+    /* formulário — posicionamento */
     .formulario {
         padding-top: 7px;
         padding-bottom: 7px;
     }
 
+    /* grupo de campo — posicionamento */
     .grupo-campo {
-        margin-bottom: 2px;
+        margin-bottom: 8px;
     }
 
+    /* grupo de campo > caixa de texto — posicionamento */
     .grupo-campo input {
         height: 27px;
     }
 
+    /* requisitos senha — posicionamento e estética */
     .requisitos-senha {
-        font-size: 11px;
+        font-size: var(--texto-corrido-font-size);
         line-height: 1.12;
         margin-bottom: 4px;
     }
 
+    /* requisitos senha > texto em negrito — estética */
     .requisitos-senha strong {
-        font-size: 11px;
+        font-size: var(--texto-destaque-font-size);
     }
 
+    /* área de botões — posicionamento */
     .acoes {
         margin-top: 5px !important;
     }

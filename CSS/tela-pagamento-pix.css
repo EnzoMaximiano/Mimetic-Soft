@@ -1,3 +1,8 @@
+/* Estética editável: altere os valores nestes arquivos */
+@import url("fundo.css");
+@import url("cards.css");
+@import url("textos.css");
+
 /* =========================================================
    CORES PRINCIPAIS
    ========================================================= */
@@ -10,24 +15,42 @@
   --cor-menu-hover:rgba(255,255,255,.16);
   --cor-linha:#F0F0F0;
 }
+/* todos os elementos — posicionamento */
 *{margin:0;padding:0;box-sizing:border-box}
-body{min-height:100vh;background:var(--cor-fundo);font-family:Arial,Helvetica,sans-serif;color:var(--cor-texto)}
+/* página inteira — posicionamento e estética */
+body{min-height:100vh;background:var(--fundo-site);font-family:var(--texto-fonte);color:var(--texto-cor)}
+/* cabeçalho — posicionamento e estética */
 .cabecalho{position:relative;height:44px;display:flex;align-items:center;padding:0 28px 0 89px;background:var(--cor-vermelho);border-radius:0 0 11px 11px}
+/* logo — posicionamento e estética */
 .logo{position:absolute;left:10px;top:3px;width:62px;height:78px;object-fit:contain;z-index:2}
+/* cabeçalho > título do cabeçalho — estética */
 .cabecalho h1{color:white;font-size:31px;line-height:1}
+/* menu funcionário — posicionamento e estética */
 .menu-funcionario{margin-left:auto;display:flex;align-items:center;gap:8px;border:0;background:transparent;color:white;font-size:15px;padding:6px 10px;border-radius:7px;cursor:pointer}
+/* menu funcionário > (mouse em cima); menu funcionário > (foco pelo teclado) — estética */
 .menu-funcionario:hover,.menu-funcionario:focus-visible{background:var(--cor-menu-hover)}
+/* seta — estética */
 .seta{font-size:21px}
 
+/* conteúdo — posicionamento */
 .conteudo{display:flex;justify-content:center;padding:29px 20px 16px}
-.card-pix{width:460px;min-height:427px;background:white;border-radius:7px;padding:40px 67px 15px;text-align:center}
-.titulo-tipo-pix{color:var(--cor-vermelho);font-size:32px;font-weight:500;line-height:1;margin:0 0 24px 0;text-align:center}
-.instrucao-principal{font-size:15px;margin-bottom:11px}
-.valor{font-size:14px;margin-top:4px;color:#777}
+/* card pix — posicionamento e estética */
+.card-pix{width:460px;min-height:427px;background:var(--card-fundo);border-radius:var(--card-arredondamento);padding:40px 67px 15px;text-align:center}
+/* título tipo pix — posicionamento e estética */
+.titulo-tipo-pix{color:var(--titulo-cor);font-size:var(--titulo-tamanho);font-weight:var(--titulo-peso);line-height:1;margin:0 0 24px 0;text-align:center}
+/* instrucao principal — posicionamento e estética */
+.instrucao-principal{font-size:var(--texto-tamanho);margin-bottom:11px}
+/* valor — posicionamento e estética */
+.valor{font-size:var(--texto-destaque-font-size-7);margin-top:4px;color:var(--texto-cor)}
+/* código pix — posicionamento e estética */
 .codigo-pix{height:17px;border:1px solid var(--cor-linha);margin:10px 0 12px}
-.instrucao-secundaria{text-align:center;font-size:14px;line-height:18px;margin-left:0}
-.expiracao{font-size:11px;margin-top:15px;color:#777}
+/* instrucao secundaria — posicionamento e estética */
+.instrucao-secundaria{text-align:center;font-size:var(--texto-tamanho);line-height:18px;margin-left:0}
+/* expiracao — posicionamento e estética */
+.expiracao{font-size:var(--texto-corrido-font-size);margin-top:15px;color:var(--texto-cor)}
+/* botão voltar — posicionamento e estética */
 .botao-voltar{width:160px;height:59px;margin-top:15px;border:2px solid var(--cor-vermelho);border-radius:7px;background:white;color:var(--cor-vermelho);font-size:23px;font-weight:700;cursor:pointer;transition:.18s}
+/* botão voltar > (mouse em cima); botão voltar > (foco pelo teclado) — estética */
 .botao-voltar:hover,.botao-voltar:focus-visible{background:var(--cor-vermelho);color:white}
 
 /* QR Code visual, sem dependência de biblioteca externa */
@@ -35,21 +58,48 @@ body{min-height:100vh;background:var(--cor-fundo);font-family:Arial,Helvetica,sa
 repeating-linear-gradient(0deg,transparent 0 8px,#000 8px 13px,transparent 13px 18px),
 repeating-linear-gradient(90deg,transparent 0 9px,#000 9px 14px,transparent 14px 20px);
 overflow:hidden}
+/* finder — posicionamento e estética */
 .finder{position:absolute;width:38px;height:38px;border:6px solid #000;background:#fff;z-index:2}
+/* finder > i — posicionamento e estética */
 .finder i{position:absolute;inset:7px;background:#000}
-.f1{left:5px;top:5px}.f2{right:5px;top:5px}.f3{left:5px;bottom:5px}
+/* f1 — posicionamento */
+.f1{left:5px;top:5px}
+/* f2 — posicionamento */
+.f2{right:5px;top:5px}
+/* f3 — posicionamento */
+.f3{left:5px;bottom:5px}
+/* pixels — posicionamento e estética */
 .pixels{position:absolute;left:53px;top:48px;width:75px;height:80px;background:
 linear-gradient(90deg,#000 8px,transparent 8px 16px,#000 16px 25px,transparent 25px 33px,#000 33px 42px,transparent 42px),
 linear-gradient(#000 7px,transparent 7px 15px,#000 15px 22px,transparent 22px 31px,#000 31px 40px,transparent 40px);
 z-index:3}
 
+/* Ajustes para telas diferentes (responsivo): (max-width:560px) */
 @media(max-width:560px){
- .cabecalho{padding-left:76px;padding-right:10px}.logo{width:54px;height:69px}.cabecalho h1{font-size:23px}.menu-funcionario{font-size:12px}
+ /* cabeçalho — posicionamento */
+ .cabecalho{padding-left:76px;padding-right:10px}
+/* logo — posicionamento */
+.logo{width:54px;height:69px}
+/* cabeçalho > título do cabeçalho — estética */
+.cabecalho h1{font-size:23px}
+/* menu funcionário — estética */
+.menu-funcionario{font-size:12px}
+ /* card pix — posicionamento */
  .card-pix{width:100%;padding-left:30px;padding-right:30px}
 }
 
 /* Integração do fluxo de pagamento */
-.acoes-integradas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:12px}.botao-confirmar-integrado{min-height:48px;padding:10px 22px;border:0;border-radius:8px;background:transparent;color:#fff;font-weight:700;font-size:16px;cursor:pointer;transition:.2s}.botao-confirmar-integrado:hover{background:#7FC866}@media(max-width:500px){.acoes-integradas{flex-direction:column}.acoes-integradas button{width:100%}}
+.acoes-integradas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+/* botão confirmar integrado — posicionamento e estética */
+.botao-confirmar-integrado{min-height:48px;padding:10px 22px;border:0;border-radius:8px;background:transparent;color:#fff;font-weight:700;font-size:16px;cursor:pointer;transition:.2s}
+/* botão confirmar integrado > (mouse em cima) — estética */
+.botao-confirmar-integrado:hover{background:#7FC866}
+/* Ajustes para telas diferentes (responsivo): (max-width:500px) */
+@media(max-width:500px){
+/* área de botões integradas — posicionamento */
+.acoes-integradas{flex-direction:column}
+/* área de botões integradas > button — posicionamento */
+.acoes-integradas button{width:100%}}
 
 
 /* Botões compactos da etapa PIX, no mesmo padrão visual das telas de pagamento. */
@@ -60,6 +110,7 @@ z-index:3}
   gap: 8px;
   margin-top: 10px;
 }
+/* botão confirmar integrado; área de botões integradas > botão confirmar; área de botões integradas > botão voltar — posicionamento e estética */
 .botao-confirmar-integrado,
 .acoes-integradas .botao-confirmar,
 .acoes-integradas .botao-voltar {
@@ -75,30 +126,60 @@ z-index:3}
   font-size: 16px;
   font-weight: 700;
 }
+/* Ajustes para telas diferentes (responsivo): (min-width: 561px) */
 @media (min-width: 561px) {
+  /* html; página inteira — posicionamento */
   html, body { height: 100%; overflow: hidden; }
+  /* conteúdo — posicionamento */
   .conteudo { padding-top: 22px; padding-bottom: 10px; }
+  /* card pix — posicionamento */
   .card-pix { min-height: 0; padding-top: 28px; padding-bottom: 12px; }
 }
+/* Ajustes para telas diferentes (responsivo): (max-width: 560px) */
 @media (max-width: 560px) {
+  /* html; página inteira — posicionamento */
   html, body { overflow-y: auto; }
+  /* área de botões integradas — posicionamento */
   .acoes-integradas { flex-direction: column; }
+  /* área de botões integradas > botão confirmar integrado; área de botões integradas > botão voltar — posicionamento */
   .acoes-integradas .botao-confirmar-integrado,
   .acoes-integradas .botao-voltar { width: 174px; min-width: 174px; max-width: 174px; }
 }
+/* Ajustes para telas diferentes (responsivo): (max-width: 520px) */
 @media (max-width: 520px) {
+  /* card pix — posicionamento */
   .card-pix { width: calc(100% - 24px); min-height: 0; padding: 28px 20px 18px; }
 }
 
 /* PIX: container e conteúdo ampliados. */
-.card-pix{width:min(620px,calc(100% - 40px));padding:42px 70px 24px}.instrucao-principal{font-size:21px;margin-bottom:18px}.valor{font-size:19px;margin-top:12px}.instrucao-secundaria{font-size:18px;line-height:1.45}.expiracao{font-size:14px;margin-top:18px}.qr-code{width:190px;height:190px}.codigo-pix{height:24px;margin:16px 0}
-@media(max-width:560px){.card-pix{width:calc(100% - 24px);padding:30px 22px 20px}.qr-code{width:170px;height:170px}.instrucao-principal{font-size:19px}}
+.card-pix{width:min(620px,calc(100% - 40px));padding:42px 70px 24px}
+/* instrucao principal — posicionamento e estética */
+.instrucao-principal{font-size:var(--texto-corrido-font-size-23);margin-bottom:18px}
+/* valor — posicionamento e estética */
+.valor{font-size:var(--texto-destaque-font-size-5);margin-top:12px}
+/* instrucao secundaria — estética */
+.instrucao-secundaria{font-size:var(--texto-tamanho);line-height:1.45}
+/* expiracao — posicionamento e estética */
+.expiracao{font-size:var(--texto-tamanho);margin-top:18px}
+/* qr code — posicionamento */
+.qr-code{width:190px;height:190px}
+/* código pix — posicionamento */
+.codigo-pix{height:24px;margin:16px 0}
+/* Ajustes para telas diferentes (responsivo): (max-width:560px) */
+@media(max-width:560px){
+/* card pix — posicionamento */
+.card-pix{width:calc(100% - 24px);padding:30px 22px 20px}
+/* qr code — posicionamento */
+.qr-code{width:170px;height:170px}
+/* instrucao principal — estética */
+.instrucao-principal{font-size:var(--texto-corrido-font-size-24)}}
 
 /* Ajustes finais da tela PIX: título no verde do pagamento e confirmação em uma linha. */
 .titulo-tipo-pix {
   color: transparent;
 }
 
+/* área de botões integradas > botão confirmar integrado — posicionamento e estética */
 .acoes-integradas .botao-confirmar-integrado {
   width: 230px;
   min-width: 230px;
@@ -106,7 +187,9 @@ z-index:3}
   white-space: nowrap;
 }
 
+/* Ajustes para telas diferentes (responsivo): (max-width: 560px) */
 @media (max-width: 560px) {
+  /* área de botões integradas > botão confirmar integrado — posicionamento e estética */
   .acoes-integradas .botao-confirmar-integrado {
     width: min(230px, 100%);
     min-width: 0;
@@ -117,8 +200,10 @@ z-index:3}
 
 
 /* Ajuste final PIX: usa exatamente a cor do hover da seleção e cabe em 100% de zoom. */
-.titulo-tipo-pix { color:#32BCAD; }
+.titulo-tipo-pix { color:var(--texto-titulo-color-5); }
+/* Ajustes para telas diferentes (responsivo): (min-width:561px) */
 @media (min-width:561px) {
+  /* conteúdo — posicionamento */
   .conteudo {
     height:calc(100dvh - 86px);
     min-height:0;
@@ -126,18 +211,26 @@ z-index:3}
     overflow:hidden;
     align-items:flex-start;
   }
+  /* card pix — posicionamento */
   .card-pix {
     width:min(620px,calc(100% - 40px));
     max-height:100%;
     min-height:0;
     padding:22px 70px 12px;
   }
+  /* título tipo pix — posicionamento */
   .titulo-tipo-pix { margin-bottom:12px; }
+  /* instrucao principal — posicionamento */
   .instrucao-principal { margin-bottom:12px; }
+  /* qr code — posicionamento */
   .qr-code { width:180px; height:180px; }
+  /* valor — posicionamento */
   .valor { margin-top:6px; }
+  /* código pix — posicionamento */
   .codigo-pix { height:20px; margin:10px 0; }
+  /* expiracao — posicionamento */
   .expiracao { margin-top:10px; }
+  /* área de botões integradas — posicionamento */
   .acoes-integradas { margin-top:8px; gap:8px; }
 }
 
@@ -145,6 +238,7 @@ z-index:3}
 .pagina-pix .botao-confirmar-integrado {
   background:#32BCAD;
 }
+/* pagina pix > botão confirmar integrado > (mouse em cima); pagina pix > botão confirmar integrado > (foco pelo teclado) — estética */
 .pagina-pix .botao-confirmar-integrado:hover,
 .pagina-pix .botao-confirmar-integrado:focus-visible {
   background:#32BCAD;
@@ -157,6 +251,7 @@ z-index:3}
   border:2px solid #32BCAD;
   transition:background-color .18s ease,color .18s ease,box-shadow .18s ease;
 }
+/* pagina pix > botão confirmar integrado > (mouse em cima); pagina pix > botão confirmar integrado > (foco pelo teclado) — estética */
 .pagina-pix .botao-confirmar-integrado:hover,
 .pagina-pix .botao-confirmar-integrado:focus-visible {
   background:#32BCAD;
@@ -164,6 +259,7 @@ z-index:3}
   box-shadow:0 5px 12px rgba(0,0,0,.14);
 }
 
+/* pagina pix > área de botões integradas > botão confirmar integrado — estética */
 .pagina-pix .acoes-integradas .botao-confirmar-integrado {
   background: transparent;      /* Remove o fundo verde */
   color: #7FC866;               /* Texto na cor verde */
@@ -171,6 +267,7 @@ z-index:3}
   transition: background-color .2s ease, color .2s ease;
 }
 
+/* pagina pix > área de botões integradas > botão confirmar integrado > (mouse em cima); pagina pix > área de botões integradas > botão confirmar integrado > (foco pelo teclado) — estética */
 .pagina-pix .acoes-integradas .botao-confirmar-integrado:hover,
 .pagina-pix .acoes-integradas .botao-confirmar-integrado:focus-visible {
   background:#7FC866;

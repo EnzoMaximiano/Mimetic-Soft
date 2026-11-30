@@ -1,3 +1,9 @@
+/* Estética editável: altere os valores nestes arquivos */
+@import url("fundo.css");
+@import url("cards.css");
+@import url("caixas-de-texto.css");
+@import url("textos.css");
+
 /* configuração posição da tela */
 * {
     margin: 0;
@@ -9,112 +15,137 @@
 /* configuração posição corpo do site */
 body {
     display: flex;
+    font-family:var(--texto-fonte);
     justify-content: center;
     align-items: center;
     min-height: 100vh;
-    background: url('../assets/fundo-login.png') no-repeat;
     background-size: cover;
     background-position: center;
     
     /* fundo temporario */
-    background-color: #EFEFEF;
+    background-color: var(--fundo-site);
 }
 
-/* configuração posição cabeçalho */
-header {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    padding: 20px 100px;
-    background-color: #333232;
-    color: white;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    z-index: 99;
+/* =========================================================
+   CABEÇALHO DA TELA DE LOGIN
+   Mesmas medidas do cabecalho-padrao.css, com botão Login.
+   ========================================================= */
+
+/* header acima e formulário abaixo — posicionamento */
+body {
+    flex-direction: column;
+    justify-content: flex-start;
+    overflow-x: hidden;
 }
 
-/* imagem da logo */
-
-.logo img {
-    width: 100px;
-    height: auto;
-    display: block;
-}
-
-/* configuração do nome do site */
-.nome {
-   position: absolute;
+/* barra do cabeçalho — posicionamento e estética */
+.cabecalho {
+    position: relative;
     left: 50%;
     transform: translateX(-50%);
-    font-size: 6em;
-    font-weight: bold;
+    z-index: 50;
+    align-self: flex-start;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: calc(100vw);
+    max-width: none;
+    height: 80px;
+    margin: 0;
+    padding: 0 98px;
+    box-sizing: border-box;
+    background: #4671FF;
+    border-radius: 0 0 12px 12px;
 }
 
-
-/* configuração de posição dos botões do cabeçalho */
-.menuN a {
-    position: relative;
-    font-size: 1.1em;
-    color: white;
-    text-decoration: none;
-    font-weight: 500;
-    margin-left: 40px;  
-}
-
-/* linha abaixo do texto quando colocar mouse em cima */
-.menuN a::after {
-    content: '';
+/* logo — posicionamento e estética */
+.cabecalho .logo {
     position: absolute;
-    left: 0;
-    bottom: -6px;
-    width: 100%;
-    height: 3px;
-    background: white;
-    border-radius: 5px;
-    transform-origin: right;
-    transform: scaleX(0);
-    transition: transform .3s;
+    z-index: 2;
+    left: 18px;
+    top: -8px;
+    width: 72px;
+    height: 92px;
+    object-fit: contain;
 }
 
-.menuN a:hover::after {
-    transform: scaleX(1);
-
+/* título do cabeçalho — posicionamento e estética */
+.cabecalho h1 {
+    margin: 0;
+    color: #FFFFFF;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: clamp(29px, 3vw, 38px);
+    font-weight: 700;
+    line-height: 1;
+    text-transform: uppercase;
+    white-space: nowrap;
 }
 
-/* configuração botão do login cabecalho */
-.menuN .btnLogin {
+/* botão Login, alinhado à direita — posicionamento e estética */
+.cabecalho .btnLogin {
+    flex: 0 0 auto;
     width: 130px;
     height: 50px;
+    margin-left: auto;
     background: transparent;
-    border: 2px solid #ffff;
-    outline: none;
+    border: 2px solid #FFFFFF;
     border-radius: 6px;
-    cursor: pointer;
-    font-size: 1.1em;
-    color: white;
+    color: #FFFFFF;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 18px;
     font-weight: 500;
-    margin-left: 40px;
-    transition: 0.3s;
+    cursor: pointer;
+    transition: background-color .3s ease;
 }
 
-/* quando colocar mouse em cima trocar cor */
-.menuN .btnLogin:hover {
+/* botão Login (mouse em cima) — estética */
+.cabecalho .btnLogin:hover {
     background: #01BC52;
-    
-
 }
+
+/* destaque para navegação por teclado */
+.cabecalho .btnLogin:focus-visible {
+    outline: 3px solid #FFFFFF;
+    outline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+    .cabecalho { width: calc(100% - 28px); }
+}
+
+@media (max-width: 700px) {
+    .cabecalho {
+        width: calc(100% - 16px);
+        height: 60px;
+        margin-top: 8px;
+        padding: 0 7px 0 65px;
+        gap: 5px;
+    }
+    .cabecalho .logo { left: 6px; top: -5px; width: 51px; height: 68px; }
+    .cabecalho h1 { flex: 1; min-width: 0; font-size: clamp(16px, 5vw, 22px); }
+    .cabecalho .btnLogin { width: 72px; height: 36px; font-size: 13px; }
+}
+
+@media (max-width: 380px) {
+    .cabecalho { padding-left: 55px; }
+    .cabecalho .logo { width: 44px; }
+    .cabecalho h1 { font-size: 14px; }
+    .cabecalho .btnLogin { width: 60px; height: 32px; font-size: 12px; }
+}
+
+
 /* caixa do formulario de login */
 .wrapper {
     position: relative;
+    margin: auto; /* centraliza no espaço abaixo do cabeçalho */
+    flex-shrink: 0;
     width: 400px;
     height: 440px;
-    background: transparent;
-    border: 2px solid rgba(255, 255, 255, .5); /* efeito translúcido */
-    border-radius: 20px;
+    background: var(--card-fundo);
+    border-radius: var(--card-arredondamento);
     backdrop-filter: blur(20px);
-    box-shadow: 0 0 30px rgba(0, 0, 0, .5);
+    box-shadow: var(--card-sombra);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -123,6 +154,7 @@ header {
     transition: transform .5s ease, height .2s ease;
 }
 
+/* wrapper > active popup — posicionamento */
 .wrapper.active-popup {
     transform: scale(1);
 
@@ -150,12 +182,14 @@ header {
     transition: none;
     transform: translateX(-400px);
 }
+/* wrapper > formulário > registrar — posicionamento e estética */
 .wrapper .formulario.registrar {
     position: absolute;
     transition: none;
     transform: translateX(400px);
 }
 
+/* wrapper > active > formulário > registrar — posicionamento e estética */
 .wrapper.active .formulario.registrar {
     transition: transform .18s ease;
     transform: translateX(0);
@@ -169,8 +203,8 @@ header {
     width: 45px;
     height: 45px;
     background: none;
-    font-size: 2em;
-    color: white;
+    font-size: var(--texto-corrido-font-size-27);
+    color: var(--texto-corrido-color-13);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -179,8 +213,8 @@ header {
 }
 /* posicionamento texto Login da caixa */
 .formulario h2 {
-    font-size: 2em;
-    color: white;
+    font-size: var(--titulo-tamanho);
+    color: var(--titulo-cor);
     text-align: center;
  }
 
@@ -190,7 +224,7 @@ header {
     width: 100%;
     height: 50px;
     /* linha horizontal abaixo do form */
-    border-bottom: 2px solid white;
+    border-bottom: var(--campo-border-bottom);
     margin: 30px 0;
 }
 
@@ -200,9 +234,9 @@ header {
     top: 50%;
     left: 5px;
     transform: translateY(-50%);
-    font-size: 1em;
-    color: white;
-    font-weight: 500;
+    font-size: var(--rotulo-tamanho);
+    color: var(--rotulo-cor);
+    font-weight: var(--rotulo-peso);
     pointer-events: none;
     /* tempo de movimento to texto 'email' e 'senha' */
     transition: .5s;
@@ -223,9 +257,9 @@ header {
     background: transparent;
     border: none;
     outline: none;
-    font-size: 1em;
-    color: white;
-    font-weight: 600;
+    font-size: var(--campo-tamanho);
+    color: var(--campo-color-3);
+    font-weight: var(--campo-font-weight);
     padding: 0 35px 0 5px;
 }
 
@@ -233,16 +267,16 @@ header {
 .input-box .icon {
     position: absolute;
     right: 8px;
-    font-size: 1.2em;
-    color: white;
+    font-size: var(--texto-corrido-font-size-28);
+    color: var(--texto-destaque-color-6);
     line-height: 57px;
 }
 
 /* posicionamento 'manter conectado' e 'esqueci senha' */
 .esqueciSenha {
-    font-size: .9em;
-    color: white;
-    font-weight: 500;
+    font-size: var(--texto-corrido-font-size-29);
+    color: var(--texto-corrido-color-14);
+    font-weight: var(--texto-corrido-font-weight-4);
     margin: -15px 0 15px;
     display: flex;
     justify-content: space-between;
@@ -254,13 +288,13 @@ header {
 
 /* cor e tamanho checkbox */
 .esqueciSenha label input {
-    accent-color: white;
+    accent-color: #000000;
     margin-right: 3px;   
 }
 
 /* cor 'esqueci senha'*/
 .esqueciSenha a {
-    color: white;
+    color: var(--texto-corrido-color-14);
     text-decoration: none;
 }
 /* quando colocar mouse em cima aparecer linha em 'esqueci senha'*/
@@ -272,40 +306,43 @@ header {
 .btn {
     width: 100%;
     height: 45px;
-    background: #01BC52;
-    border: 2px solid white;
+    background:white;
     outline: none;
     border-radius: 6px;
     cursor: pointer;
     font-size: 1em;
-    color: black;
+    color:#4dc628;
+    border: 2px solid #4dc628 !important;
     font-weight: 500;
     transition: 0.3s;
 }
 
 /* quando colocar mouse em cima, efeito mudar de cor */
 .btn:hover{
-    background: #ffff;
-    color: black;
+    background: #4dc628;
+    color: white;
 }
 
 /* configuração de posicionamento 'registrar' */
 .login-register {
-    font-size: .9em;
-    color: white;
+    font-size: var(--texto-corrido-font-size-29);
+    color: var(--texto-corrido-color-13);
     text-align: center;
-    font-weight: 500;
+    font-weight: var(--texto-corrido-font-weight-4);
     margin: 25px 0 10px;
 }
 
 /* cor 'registrar'*/
 .login-register p a {
-    color: white;
+    color: var(--texto-corrido-color-13);
     text-decoration: none;
-    font-weight: 600;
+    font-weight: var(--texto-corrido-font-weight);
 }
 
 /* quando colocar mouse em cima aparecer linha em 'registrar'*/
 .login-register p a:hover {
     text-decoration: underline;
-}
+}
+
+/* login: o exemplo só aparece com o campo selecionado, para não cobrir o nome do campo */
+.input-box input:not(:focus)::placeholder { color: transparent; }

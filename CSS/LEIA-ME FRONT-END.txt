@@ -1,0 +1,13 @@
+COMO EDITAR GLOBALMENTE
+
+Para mudar a aparência, altere o valor da variável nestes arquivos:
+   fundo.css .................. fundo geral do site
+   cards.css .................. caixas brancas atrás do texto
+   caixas-de-texto.css ........ campos de texto e seleção
+   caixas-painel-gestao.css ... caixas com moldura vermelha (inclui o texto delas)
+   textos.css ................. nomes de campos, títulos, subtítulos e textos
+
+IMPORTANTE
+- Cada arquivo tem o bloco PADRÃO (muda várias telas de uma vez) e, quando
+  necessário, o bloco EXCEÇÕES (erro, sucesso, formas de pagamento, números
+  grandes e outros casos especiais).

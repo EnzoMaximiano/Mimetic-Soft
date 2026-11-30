@@ -6,26 +6,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Login Mimetic</title>
   <link rel="stylesheet" href="../CSS/tela-login.css">
+  <link rel="stylesheet" href="../CSS/cabecalho-padrao.css">
   <!--TELA CRIADA POR: VINICIUS SANCHES-->
 </head>
 
 <body>
 
   <!-- Cabecalho -->
-  <header>
-
-    <div class="logo">
-      <img src="../assets/logo.png" alt="logo">
-    </div>
-
-    <h2 class="Nome">Mimetic Soft</h2>
-
-    <nav class="menuN">
-      <a href="#">Sobre</a>
-      <a href="#">Contato</a>
-      <button type="button" class="btnLogin">Login</button>
-    </nav>
-  </header>
+  <header class="cabecalho">
+    <img class="logo" src="../assets/logo.png" alt="Logo Mimetic Soft">
+    <h1>Mimetic Soft</h1>
+    <button type="button" class="btnLogin">Login</button>
+</header>
 
   <!-- caixa formulário de login / cadastro de funcionário -->
   <div class="wrapper">
@@ -41,14 +33,14 @@
         <!-- inserir email -->
         <div class="input-box">
           <span class="icon"><ion-icon name="mail-outline"></ion-icon></span>
-          <input type="email" required id="email" name="email" autocomplete="username">
+          <input type="email" required id="email" placeholder="exemplo@email.com" name="email" autocomplete="username">
           <label for="email">Email</label>
         </div>
 
         <!-- inserir senha -->
         <div class="input-box">
           <span class="icon"><ion-icon name="key-outline"></ion-icon></span>
-          <input type="password" required id="senha" name="senha" autocomplete="current-password">
+          <input type="password" required id="senha" placeholder="Digite sua senha" name="senha" autocomplete="current-password">
           <label for="senha">Senha</label>
         </div>
 
@@ -83,21 +75,21 @@
         <!-- inserir nome usuário -->
         <div class="input-box">
           <span class="icon"><ion-icon name="person-outline"></ion-icon></span>
-          <input type="text" required id="registro-nome" name="nome" autocomplete="off">
+          <input type="text" required id="registro-nome" placeholder="Ex.: Maria da Silva" name="nome" autocomplete="off">
           <label for="registro-nome">Nome de Usuário</label>
         </div>
 
         <!-- inserir email -->
         <div class="input-box">
           <span class="icon"><ion-icon name="mail-outline"></ion-icon></span>
-          <input type="email" placeholder=" " required id="registro-email" name="email" autocomplete="off">
+          <input type="email" placeholder="exemplo@email.com" required id="registro-email" name="email" autocomplete="off">
           <label for="registro-email">Email</label>
         </div>
 
         <!-- inserir senha -->
         <div class="input-box">
           <span class="icon"><ion-icon name="key-outline"></ion-icon></span>
-          <input type="password" placeholder=" " required id="registro-senha" name="senha" autocomplete="new-password">
+          <input type="password" placeholder="Ex.: Senha@123" required id="registro-senha" name="senha" autocomplete="new-password">
           <label for="registro-senha">Senha</label>
         </div>
 

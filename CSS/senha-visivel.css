@@ -1,12 +1,17 @@
+/* Estética editável: altere os valores nestes arquivos */
+@import url("textos.css");
+
 /* Botão global para mostrar/ocultar campos de senha */
 .campo-senha-visivel {
     position: relative;
     width: 100%;
 }
+/* campo senha visivel > caixa de texto — posicionamento */
 .campo-senha-visivel > input {
     width: 100%;
     padding-right: 48px !important;
 }
+/* botão ver senha — posicionamento e estética */
 .botao-ver-senha {
     position: absolute;
     right: 12px;
@@ -25,24 +30,31 @@
     border-radius: 50%;
     z-index: 2;
 }
+/* botão ver senha > (mouse em cima) — estética */
 .botao-ver-senha:hover { background: rgba(0,0,0,.06); color: #222; }
+/* botão ver senha > (foco pelo teclado) — estética */
 .botao-ver-senha:focus-visible { outline: 2px solid #cf2027; outline-offset: 2px; }
+/* botão ver senha > svg — posicionamento e estética */
 .botao-ver-senha svg { width: 21px; height: 21px; pointer-events: none; }
 
 /* Requisitos visuais de senha compartilhados entre criação e redefinição. */
 .requisitos-senha {
     margin: 4px 0 12px;
     text-align: left;
-    font-size: 12px;
+    font-size: var(--texto-tamanho);
     line-height: 1.45;
 }
+/* requisitos senha > texto em negrito — posicionamento e estética */
 .requisitos-senha strong {
     display: block;
     margin-bottom: 3px;
-    color: #555;
-    font-size: 12px;
-    font-weight: 600;
+    color: var(--texto-cor);
+    font-size: var(--texto-destaque-font-size-2);
+    font-weight: var(--texto-destaque-font-weight);
 }
-.requisitos-senha span { display: block; font-weight: 600; }
-.requisitos-senha span.invalido { color: #e53935; }
-.requisitos-senha span.valido { color: #43a047; }
+/* requisitos senha > trecho de texto — posicionamento e estética */
+.requisitos-senha span { display: block; font-weight: var(--texto-corrido-font-weight); }
+/* requisitos senha > trecho de texto > (com erro) — estética */
+.requisitos-senha span.invalido { color: var(--texto-corrido-color); }
+/* requisitos senha > trecho de texto > (válido) — estética */
+.requisitos-senha span.valido { color: var(--texto-corrido-color-2); }

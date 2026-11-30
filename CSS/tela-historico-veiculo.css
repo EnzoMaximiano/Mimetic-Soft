@@ -1,3 +1,10 @@
+/* Estética editável: altere os valores nestes arquivos */
+@import url("fundo.css");
+@import url("cards.css");
+@import url("caixas-de-texto.css");
+@import url("textos.css");
+
+/* cores e medidas da tela — variáveis */
 :root {
     --cor-vermelho:#FF464C;
     --cor-vermelho-hover:#E83E44;
@@ -11,16 +18,20 @@
     --cor-menu-hover:rgba(255,255,255,.16);
 }
 
+/* todos os elementos — posicionamento */
 * { box-sizing:border-box; }
+/* html; página inteira — posicionamento */
 html, body { width:100%; min-height:100%; margin:0; overflow-x:hidden; }
 
+/* página inteira — posicionamento e estética */
 body {
     min-height:100vh;
-    background:var(--cor-fundo);
-    font-family:Arial, Helvetica, sans-serif;
-    color:var(--cor-texto);
+    background:var(--fundo-site);
+    font-family:var(--texto-fonte);
+    color:var(--texto-cor);
 }
 
+/* cabeçalho — posicionamento e estética */
 .cabecalho {
     position:relative;
     display:flex;
@@ -34,6 +45,7 @@ body {
     border-radius:0 0 12px 12px;
 }
 
+/* logo — posicionamento e estética */
 .logo {
     position:absolute;
     z-index:2;
@@ -44,6 +56,7 @@ body {
     object-fit:contain;
 }
 
+/* cabeçalho > título do cabeçalho — posicionamento e estética */
 .cabecalho h1 {
     margin:0;
     color:#fff;
@@ -52,6 +65,7 @@ body {
     white-space:nowrap;
 }
 
+/* menu funcionário — posicionamento e estética */
 .menu-funcionario {
     margin-left:auto;
     padding:10px 12px;
@@ -63,23 +77,28 @@ body {
     cursor:pointer;
     transition:background-color .2s ease;
 }
+/* menu funcionário > (mouse em cima) — estética */
 .menu-funcionario:hover { background:var(--cor-menu-hover); }
 
+/* conteúdo — posicionamento */
 .conteudo { width:100%; padding:17px 36px 24px; }
 
+/* histórico — posicionamento */
 .historico {
     width:min(100%, 860px);
     margin:0 auto;
 }
 
+/* histórico > título — posicionamento e estética */
 .historico > h2 {
     margin:0 0 14px;
-    color:var(--cor-vermelho);
-    font-size:clamp(40px,5vw,55px);
-    font-weight:600;
+    color:var(--titulo-cor);
+    font-size:var(--titulo-tamanho);
+    font-weight:var(--titulo-peso);
     line-height:1.05;
 }
 
+/* grade — posicionamento */
 .grade {
     display:grid;
     grid-template-columns:minmax(310px, .9fr) minmax(420px, 1.25fr);
@@ -87,95 +106,114 @@ body {
     align-items:start;
 }
 
+/* área cliente > subtítulo — posicionamento e estética */
 .area-cliente > h3 {
     margin:0 0 10px;
-    color:var(--cor-vermelho);
-    font-size:22px;
+    color:var(--subtitulo-cor);
+    font-size:var(--subtitulo-tamanho);
 }
 
+/* cartão cliente — posicionamento e estética */
 .cartao-cliente {
     min-height:286px;
     padding:15px 12px;
-    border-radius:6px;
-    background:var(--cor-branco);
+    border-radius:var(--card-arredondamento);
+    background:var(--card-fundo);
 }
 
+/* grupo de campo — posicionamento */
 .grupo-campo { margin-bottom:16px; }
+/* grupo de campo > (last-child) — posicionamento */
 .grupo-campo:last-child { margin-bottom:0; }
 
+/* grupo de campo > nome acima do campo — posicionamento e estética */
 .grupo-campo label {
     display:block;
     min-height:17px;
     margin-bottom:5px;
-    color:var(--cor-vermelho);
-    font-size:14px;
+    color:var(--rotulo-cor);
+    font-size:var(--rotulo-tamanho);
 }
 
-.asterisco { font-weight:700; }
+/* asterisco — estética */
+.asterisco { font-weight:var(--texto-corrido-font-weight-3); }
+/* erro texto — posicionamento e estética */
 .erro-texto {
     display:none;
     margin-left:5px;
-    font-size:11px;
-    font-weight:700;
+    font-size:var(--texto-corrido-font-size);
+    font-weight:var(--texto-corrido-font-weight-3);
 }
 
+/* grupo de campo > caixa de texto; grupo de campo > caixa de seleção — posicionamento e estética */
 .grupo-campo input,
 .grupo-campo select {
     width:100%;
     height:27px;
     padding:3px 7px;
-    border:1px solid #D2D2D2;
-    border-radius:3px;
+    border:var(--campo-borda);
+    border-radius:var(--campo-arredondamento);
     outline:none;
-    background:#fff;
-    color:#333;
-    font-size:12px;
+    background:var(--campo-fundo);
+    color:var(--campo-cor-texto);
+    font-size:var(--campo-tamanho);
 }
 
+/* grupo de campo > caixa de texto > (selecionado); grupo de campo > caixa de seleção > (selecionado) — estética */
 .grupo-campo input:focus,
-.grupo-campo select:focus { border-color:var(--cor-vermelho); }
+.grupo-campo select:focus { border-color:var(--campo-border-color); }
 
+/* grupo de campo > (com erro) > caixa de texto; grupo de campo > (com erro) > caixa de seleção — estética */
 .grupo-campo.invalido input,
 .grupo-campo.invalido select {
-    border-color:var(--cor-vermelho);
-    background:var(--cor-erro-fundo);
+    border-color:var(--campo-border-color);
+    background:var(--campo-fundo-erro);
 }
+/* grupo de campo > (com erro) > erro texto — posicionamento */
 .grupo-campo.invalido .erro-texto { display:inline; }
 
+/* cartão serviços — posicionamento e estética */
 .cartao-servicos {
     min-height:318px;
     overflow:hidden;
-    border-radius:17px;
-    background:var(--cor-branco);
+    border-radius:var(--card-arredondamento);
+    background:var(--card-fundo);
 }
 
+/* cartão serviços > subtítulo — posicionamento e estética */
 .cartao-servicos h3 {
     margin:0;
     padding:11px 16px 5px;
     border-bottom:1px solid var(--cor-borda);
-    color:var(--cor-vermelho);
-    font-size:18px;
+    color:var(--subtitulo-cor);
+    font-size:var(--subtitulo-tamanho);
 }
 
+/* lista serviços — posicionamento */
 .lista-servicos {
     min-height:270px;
     padding:13px 16px;
     overflow-wrap:anywhere;
 }
 
+/* serviço — posicionamento e estética */
 .servico {
     padding:10px 0;
     border-bottom:1px solid #E1E1E1;
-    font-size:14px;
+    font-size:var(--texto-tamanho);
 }
 
+/* área de botões — posicionamento */
 .acoes {
-    display:grid;
-    grid-template-columns:.85fr 1.2fr;
-    gap:28px;
-    margin-top:10px;
+    display: flex;           
+    justify-content: center;  
+    align-items: center;
+    gap: 20px;                
+    margin-top: 20px;         
+    width: 100%;
 }
 
+/* botão voltar; botão confirmar — posicionamento e estética */
 .botao-voltar,
 .botao-confirmar {
     min-height:69px;
@@ -185,35 +223,45 @@ body {
     transition:background-color .2s ease,color .2s ease,transform .15s ease;
 }
 
+/* botão voltar — estética */
 .botao-voltar {
     border:3px solid var(--cor-vermelho);
     background:transparent;
     color:var(--cor-vermelho);
 }
+/* botão voltar > (mouse em cima) — estética */
 .botao-voltar:hover { background:var(--cor-vermelho); color:#fff; }
 
+/* botão confirmar — estética */
 .botao-confirmar {
     border:3px solid var(--cor-verde);
     background:var(--cor-verde);
     color:#fff;
     font-weight:700;
 }
+/* botão confirmar > (mouse em cima) — estética */
 .botao-confirmar:hover {
     border-color:var(--cor-verde-hover);
     background:var(--cor-verde-hover);
 }
+/* botão voltar > (clicado); botão confirmar > (clicado) — posicionamento */
 .botao-voltar:active,.botao-confirmar:active { transform:scale(.98); }
 
 /* Notebook/tablet */
 @media (max-width:900px) {
+    /* cabeçalho — posicionamento */
     .cabecalho { width:calc(100% - 28px); margin-top:14px; }
+    /* conteúdo — posicionamento */
     .conteudo { padding-left:18px; padding-right:18px; }
+    /* histórico — posicionamento */
     .historico { width:min(100%,760px); }
+    /* grade — posicionamento */
     .grade { grid-template-columns:minmax(270px,.9fr) minmax(350px,1.15fr); gap:20px; }
 }
 
 /* Celular: as duas áreas passam a ficar uma abaixo da outra. */
 @media (max-width:700px) {
+    /* cabeçalho — posicionamento */
     .cabecalho {
         width:calc(100% - 16px);
         height:60px;
@@ -221,8 +269,11 @@ body {
         padding:0 6px 0 64px;
         gap:5px;
     }
+    /* logo — posicionamento */
     .logo { left:6px; top:-5px; width:50px; height:68px; }
+    /* cabeçalho > título do cabeçalho — posicionamento e estética */
     .cabecalho h1 { flex:1; min-width:0; font-size:clamp(16px,5vw,22px); }
+    /* menu funcionário — posicionamento e estética */
     .menu-funcionario {
         flex:0 1 auto;
         max-width:42%;
@@ -233,57 +284,83 @@ body {
         white-space:nowrap;
     }
 
+    /* conteúdo — posicionamento */
     .conteudo { padding:22px 10px; }
+    /* histórico — posicionamento */
     .historico { width:min(100%,500px); }
+    /* histórico > título — posicionamento e estética */
     .historico > h2 {
         margin-bottom:18px;
-        font-size:clamp(31px,10vw,44px);
+        font-size:var(--titulo-tamanho-celular);
         text-align:center;
     }
 
+    /* grade — posicionamento */
     .grade { grid-template-columns:1fr; gap:18px; }
-    .area-cliente > h3 { font-size:20px; }
-    .cartao-cliente { min-height:0; padding:16px 14px; border-radius:12px; }
+    /* área cliente > subtítulo — estética */
+    .area-cliente > h3 { font-size:var(--subtitulo-tamanho-celular); }
+    /* cartão cliente — posicionamento e estética */
+    .cartao-cliente { min-height:0; padding:16px 14px; border-radius:var(--card-arredondamento-celular); }
 
+    /* grupo de campo — posicionamento */
     .grupo-campo { margin-bottom:13px; }
-    .grupo-campo input,.grupo-campo select { height:42px; font-size:15px; }
-    .grupo-campo label { font-size:14px; }
+    /* grupo de campo > caixa de texto; grupo de campo > caixa de seleção — posicionamento e estética */
+    .grupo-campo input,.grupo-campo select { height:42px; font-size:var(--campo-tamanho-celular); }
+    /* grupo de campo > nome acima do campo — estética */
+    .grupo-campo label { font-size:var(--rotulo-tamanho); }
 
-    .cartao-servicos { min-height:280px; border-radius:14px; }
-    .cartao-servicos h3 { padding:13px 15px 8px; font-size:18px; }
+    /* cartão serviços — posicionamento e estética */
+    .cartao-servicos { min-height:280px; border-radius:var(--card-arredondamento-celular); }
+    /* cartão serviços > subtítulo — posicionamento e estética */
+    .cartao-servicos h3 { padding:13px 15px 8px; font-size:var(--subtitulo-tamanho-celular); }
+    /* lista serviços — posicionamento */
     .lista-servicos { min-height:230px; }
 
+    /* área de botões — posicionamento */
     .acoes { grid-template-columns:1fr 1fr; gap:10px; }
+    /* botão voltar; botão confirmar — posicionamento e estética */
     .botao-voltar,.botao-confirmar { min-height:56px; font-size:clamp(17px,5vw,21px); }
 }
 
+/* Ajustes para telas diferentes (responsivo): (max-width:380px) */
 @media (max-width:380px) {
+    /* cabeçalho — posicionamento */
     .cabecalho { padding-left:54px; }
+    /* logo — posicionamento */
     .logo { width:43px; }
+    /* cabeçalho > título do cabeçalho — estética */
     .cabecalho h1 { font-size:14px; }
+    /* menu funcionário — posicionamento e estética */
     .menu-funcionario { max-width:39%; font-size:8px; }
-    .historico > h2 { font-size:30px; }
+    /* histórico > título — estética */
+    .historico > h2 { font-size:var(--titulo-tamanho-mini); }
+    /* área de botões — posicionamento */
     .acoes { grid-template-columns:1fr; }
 }
 
 
 /* AJUSTE VISUAL: título principal um pouco menor */
 .historico > h2 {
-    font-size: clamp(34px, 4.2vw, 46px);
+    font-size: var(--titulo-tamanho);
 }
 
+/* Ajustes para telas diferentes (responsivo): (max-width: 700px) */
 @media (max-width: 700px) {
+    /* histórico > título — estética */
     .historico > h2 {
-        font-size: clamp(27px, 8vw, 36px);
+        font-size: var(--titulo-tamanho-celular);
     }
 }
 
+/* Ajustes para telas diferentes (responsivo): (max-width: 380px) */
 @media (max-width: 380px) {
+    /* histórico > título — estética */
     .historico > h2 {
-        font-size: 27px;
+        font-size: var(--titulo-tamanho-mini);
     }
 }
 
 /* Cada serviço salvo mostra sua própria ação de exclusão. */
 .servico { display:flex; align-items:center; gap:12px; }
+/* serviço > trecho de texto — posicionamento */
 .servico > span { flex:1; min-width:0; }

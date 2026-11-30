@@ -1,3 +1,9 @@
+/* Estética editável: altere os valores nestes arquivos */
+@import url("fundo.css");
+@import url("caixas-painel-gestao.css");
+@import url("textos.css");
+
+/* cores e medidas da tela — variáveis */
 :root {
     --cor-vermelho: #FF464C;
     --cor-vermelho-hover: #E83E44;
@@ -9,10 +15,12 @@
     --cor-menu-hover: rgba(255, 255, 255, 0.16);
 }
 
+/* todos os elementos — posicionamento */
 * {
     box-sizing: border-box;
 }
 
+/* html; página inteira — posicionamento */
 html,
 body {
     width: 100%;
@@ -21,13 +29,15 @@ body {
     overflow-x: hidden;
 }
 
+/* página inteira — posicionamento e estética */
 body {
     min-height: 100vh;
-    background: var(--cor-fundo);
-    font-family: Arial, Helvetica, sans-serif;
-    color: var(--cor-texto);
+    background: var(--fundo-site);
+    font-family: var(--texto-fonte);
+    color: var(--texto-cor);
 }
 
+/* cabeçalho — posicionamento e estética */
 .cabecalho {
     position: relative;
     display: flex;
@@ -41,6 +51,7 @@ body {
     border-radius: 0 0 12px 12px;
 }
 
+/* logo — posicionamento e estética */
 .logo {
     position: absolute;
     z-index: 2;
@@ -51,6 +62,7 @@ body {
     object-fit: contain;
 }
 
+/* cabeçalho > título do cabeçalho — posicionamento e estética */
 .cabecalho h1 {
     margin: 0;
     color: var(--cor-branco);
@@ -59,6 +71,7 @@ body {
     white-space: nowrap;
 }
 
+/* menu funcionário — posicionamento e estética */
 .menu-funcionario {
     margin-left: auto;
     padding: 10px 12px;
@@ -71,51 +84,59 @@ body {
     transition: background-color .2s ease;
 }
 
+/* menu funcionário > (mouse em cima); menu funcionário > (foco pelo teclado) — estética */
 .menu-funcionario:hover,
 .menu-funcionario:focus-visible {
     background: var(--cor-menu-hover);
 }
 
+/* conteúdo — posicionamento */
 .conteudo {
     width: 100%;
     padding: 27px 28px 16px;
 }
 
+/* painel — posicionamento e estética */
 .painel {
     width: min(100%, 760px);
     margin: 0 auto;
     text-align: center;
 }
 
+/* painel > título — posicionamento e estética */
 .painel h2 {
     margin: 0 0 14px;
-    color: var(--cor-vermelho);
-    font-size: clamp(29px, 3.2vw, 36px);
-    font-weight: 500;
+    color: var(--titulo-cor);
+    font-size: var(--titulo-tamanho);
+    font-weight: var(--titulo-peso);
 }
 
+/* grade indicadores — posicionamento */
 .grade-indicadores {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 29px 39px;
 }
 
+/* cartão — posicionamento e estética */
 .cartao {
     min-height: 162px;
     padding: 15px 28px;
-    border: 3px solid var(--cor-vermelho);
-    border-radius: 6px;
+    border: var(--painel-borda);
+    border-radius: var(--painel-arredondamento);
     background: transparent;
     text-align: left;
 }
 
+/* cartão > subtítulo — posicionamento e estética */
 .cartao h3 {
     margin: 0 0 14px;
-    color: var(--cor-texto-forte);
-    font-size: 18px;
+    color: var(--subtitulo-cor);
+    font-size: var(--subtitulo-tamanho);
     line-height: 1.2;
 }
 
+/* cartão centralizado — posicionamento e estética */
 .cartao-centralizado {
     display: flex;
     flex-direction: column;
@@ -123,31 +144,36 @@ body {
     text-align: center;
 }
 
+/* valor principal — posicionamento e estética */
 .valor-principal {
     margin: 7px 0 19px;
-    color: #000;
-    font-size: clamp(44px, 5vw, 56px);
+    color: var(--texto-cor);
+    font-size: var(--texto-destaque-font-size-14);
     line-height: 1;
-    font-weight: 400;
+    font-weight: var(--texto-destaque-font-weight-2);
 }
 
+/* valor tempo — estética */
 .valor-tempo {
-    font-size: clamp(39px, 4.5vw, 51px);
+    font-size: var(--texto-destaque-font-size-15);
     white-space: nowrap;
 }
 
+/* comparativo — posicionamento e estética */
 .comparativo {
     margin: auto 0 5px;
-    color: #202020;
-    font-size: 14px;
+    color: var(--texto-cor);
+    font-size: var(--texto-tamanho);
 }
 
+/* lista dados — posicionamento e estética */
 .lista-dados {
     margin: 0;
-    font-size: 14px;
+    font-size: var(--texto-tamanho);
     line-height: 1.25;
 }
 
+/* botão voltar — posicionamento e estética */
 .botao-voltar {
     min-width: 188px;
     min-height: 69px;
@@ -163,31 +189,37 @@ body {
     transition: background-color .2s ease, color .2s ease, transform .15s ease;
 }
 
+/* botão voltar > (mouse em cima); botão voltar > (foco pelo teclado) — estética */
 .botao-voltar:hover,
 .botao-voltar:focus-visible {
     background: var(--cor-vermelho);
     color: var(--cor-branco);
 }
 
+/* botão voltar > (clicado) — posicionamento */
 .botao-voltar:active {
     transform: scale(.98);
 }
 
 /* Notebook / tablet */
 @media (max-width: 900px) {
+    /* cabeçalho — posicionamento */
     .cabecalho {
         width: calc(100% - 28px);
     }
 
+    /* conteúdo — posicionamento */
     .conteudo {
         padding-left: 18px;
         padding-right: 18px;
     }
 
+    /* grade indicadores — posicionamento */
     .grade-indicadores {
         gap: 22px;
     }
 
+    /* cartão — posicionamento */
     .cartao {
         padding-left: 20px;
         padding-right: 20px;
@@ -196,6 +228,7 @@ body {
 
 /* Celular: todos os cartões passam a ocupar uma coluna. */
 @media (max-width: 700px) {
+    /* cabeçalho — posicionamento */
     .cabecalho {
         width: calc(100% - 16px);
         height: 60px;
@@ -204,6 +237,7 @@ body {
         gap: 5px;
     }
 
+    /* logo — posicionamento */
     .logo {
         left: 6px;
         top: -5px;
@@ -211,12 +245,14 @@ body {
         height: 68px;
     }
 
+    /* cabeçalho > título do cabeçalho — posicionamento e estética */
     .cabecalho h1 {
         flex: 1;
         min-width: 0;
         font-size: clamp(16px, 5vw, 22px);
     }
 
+    /* menu funcionário — posicionamento e estética */
     .menu-funcionario {
         flex: 0 1 auto;
         max-width: 42%;
@@ -227,24 +263,29 @@ body {
         white-space: nowrap;
     }
 
+    /* conteúdo — posicionamento */
     .conteudo {
         padding: 25px 12px 22px;
     }
 
+    /* painel — posicionamento */
     .painel {
         width: min(100%, 480px);
     }
 
+    /* painel > título — posicionamento e estética */
     .painel h2 {
         margin-bottom: 18px;
-        font-size: clamp(27px, 8vw, 34px);
+        font-size: var(--titulo-tamanho-celular);
     }
 
+    /* grade indicadores — posicionamento */
     .grade-indicadores {
         grid-template-columns: 1fr;
         gap: 16px;
     }
 
+    /* cartão — posicionamento e estética */
     .cartao {
         width: 100%;
         min-height: 145px;
@@ -252,24 +293,29 @@ body {
         border-width: 2px;
     }
 
+    /* cartão > subtítulo — estética */
     .cartao h3 {
-        font-size: clamp(17px, 4.7vw, 20px);
+        font-size: var(--subtitulo-tamanho-celular);
     }
 
+    /* valor principal — estética */
     .valor-principal {
-        font-size: clamp(43px, 14vw, 55px);
+        font-size: var(--texto-destaque-font-size-16);
     }
 
+    /* valor tempo — estética */
     .valor-tempo {
-        font-size: clamp(36px, 10.5vw, 49px);
+        font-size: var(--texto-destaque-font-size-17);
         white-space: normal;
     }
 
+    /* comparativo; lista dados — estética */
     .comparativo,
     .lista-dados {
-        font-size: clamp(13px, 3.8vw, 15px);
+        font-size: var(--texto-corrido-font-size-32);
     }
 
+    /* botão voltar — posicionamento e estética */
     .botao-voltar {
         width: min(55vw, 190px);
         min-width: 145px;
@@ -279,34 +325,42 @@ body {
     }
 }
 
+/* Ajustes para telas diferentes (responsivo): (max-width: 380px) */
 @media (max-width: 380px) {
+    /* cabeçalho — posicionamento */
     .cabecalho {
         padding-left: 55px;
     }
 
+    /* logo — posicionamento */
     .logo {
         width: 44px;
     }
 
+    /* cabeçalho > título do cabeçalho — estética */
     .cabecalho h1 {
         font-size: 14px;
     }
 
+    /* menu funcionário — posicionamento e estética */
     .menu-funcionario {
         max-width: 40%;
         font-size: 8px;
     }
 
+    /* conteúdo — posicionamento */
     .conteudo {
         padding-left: 9px;
         padding-right: 9px;
     }
 
+    /* cartão — posicionamento */
     .cartao {
         padding: 15px 13px;
     }
 
+    /* painel > título — estética */
     .painel h2 {
-        font-size: 26px;
+        font-size: var(--titulo-tamanho-mini);
     }
 }

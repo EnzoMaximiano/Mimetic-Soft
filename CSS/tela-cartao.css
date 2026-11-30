@@ -1,3 +1,9 @@
+/* Estética editável: altere os valores nestes arquivos */
+@import url("fundo.css");
+@import url("cards.css");
+@import url("caixas-de-texto.css");
+@import url("textos.css");
+
 /* =========================================================
    CORES PRINCIPAIS
    ========================================================= */
@@ -12,61 +18,108 @@
     --cor-borda:#C8C8C8;
     --cor-menu-hover:rgba(255,255,255,.16);
 }
+/* todos os elementos — posicionamento */
 *{margin:0;padding:0;box-sizing:border-box}
-body{min-height:100vh;background:var(--cor-fundo);font-family:Arial,Helvetica,sans-serif;color:var(--cor-texto)}
+/* página inteira — posicionamento e estética */
+body{min-height:100vh;background:var(--fundo-site);font-family:var(--texto-fonte);color:var(--texto-cor)}
+/* cabeçalho — posicionamento e estética */
 .cabecalho{position:relative;height:44px;display:flex;align-items:center;padding:0 28px 0 89px;background:var(--cor-vermelho);border-radius:0 0 11px 11px}
+/* logo — posicionamento e estética */
 .logo{position:absolute;left:10px;top:3px;width:62px;height:78px;object-fit:contain;z-index:2}
+/* cabeçalho > título do cabeçalho — estética */
 .cabecalho h1{color:white;font-size:31px;line-height:1}
+/* menu funcionário — posicionamento e estética */
 .menu-funcionario{margin-left:auto;display:flex;align-items:center;gap:8px;padding:6px 10px;border:0;border-radius:7px;background:transparent;color:white;font-size:15px;cursor:pointer}
+/* menu funcionário > (mouse em cima); menu funcionário > (foco pelo teclado) — estética */
 .menu-funcionario:hover,.menu-funcionario:focus-visible{background:var(--cor-menu-hover)}
+/* seta — estética */
 .seta{font-size:21px}
 
+/* conteúdo — posicionamento */
 .conteudo{display:flex;justify-content:center;padding:22px 20px 16px}
-.card-cartao{width:460px;min-height:427px;padding:39px 54px 10px;background:white;border-radius:7px}
-.titulo-tipo-cartao{color:var(--cor-vermelho);font-size:32px;font-weight:500;line-height:1;margin:0 0 24px 0;text-align:center}
+/* card cartão — posicionamento e estética */
+.card-cartao{width:460px;min-height:427px;padding:39px 54px 10px;background:var(--card-fundo);border-radius:var(--card-arredondamento)}
+/* título tipo cartão — posicionamento e estética */
+.titulo-tipo-cartao{color:var(--titulo-cor);font-size:var(--titulo-tamanho);font-weight:var(--titulo-peso);line-height:1;margin:0 0 24px 0;text-align:center}
+/* campo — posicionamento */
 .campo{margin-bottom:17px}
-.campo label{display:block;margin:0 0 4px 4px;font-size:15px;font-weight:300}
-.asterisco{color:var(--cor-vermelho);font-weight:700}
-.mensagem-obrigatorio{display:none;margin-left:5px;color:var(--cor-vermelho);font-size:11px}
+/* campo > nome acima do campo — posicionamento e estética */
+.campo label{display:block;margin:0 0 4px 4px;font-size:var(--rotulo-tamanho);font-weight:var(--rotulo-peso)}
+/* asterisco — estética */
+.asterisco{color:var(--texto-corrido-color-12);font-weight:var(--texto-corrido-font-weight-3)}
+/* mensagem obrigatório — posicionamento e estética */
+.mensagem-obrigatorio{display:none;margin-left:5px;color:var(--texto-corrido-color-12);font-size:var(--texto-corrido-font-size)}
+/* campo > com erro > mensagem obrigatório — posicionamento */
 .campo.com-erro .mensagem-obrigatorio{display:inline}
-.campo input,.campo select{width:100%;height:24px;border:1px solid var(--cor-borda);border-radius:3px;background:white;padding:3px 7px;font-size:13px;outline:none;color:#333}
-.campo input:focus,.campo select:focus{border-color:#999}
-.campo input.campo-invalido,.campo select.campo-invalido{border:2px solid var(--cor-vermelho);background:rgba(255,70,76,.04)}
+/* campo > caixa de texto; campo > caixa de seleção — posicionamento e estética */
+.campo input,.campo select{width:100%;height:24px;border:var(--campo-borda);border-radius:var(--campo-arredondamento);background:var(--campo-fundo);padding:3px 7px;font-size:var(--campo-tamanho);outline:none;color:var(--campo-cor-texto)}
+/* campo > caixa de texto > (selecionado); campo > caixa de seleção > (selecionado) — estética */
+.campo input:focus,.campo select:focus{border-color:var(--campo-border-color-3)}
+/* campo > caixa de texto > campo (com erro); campo > caixa de seleção > campo (com erro) — estética */
+.campo input.campo-invalido,.campo select.campo-invalido{border:var(--campo-border-3);background:var(--campo-fundo)}
+/* linha dupla — posicionamento */
 .linha-dupla{display:grid;grid-template-columns:145px 147px;gap:39px}
-.total{margin:36px 0 16px 2px;color:#111;font-size:14px;font-weight:700}
+/* total — posicionamento e estética */
+.total{margin:36px 0 16px 2px;color:var(--texto-cor);font-size:var(--texto-destaque-font-size-7);font-weight:var(--texto-destaque-font-weight-3)}
+/* área de botões — posicionamento */
 .acoes{display:flex;flex-direction:row;justify-content:center;align-items:center;gap:8px;margin-top: 20px;}
+/* botão confirmar; botão voltar — posicionamento e estética */
 .botao-confirmar,.botao-voltar{width:174px;height:42px;border-radius:7px;font-size:19px;font-weight:700;cursor:pointer;transition:.18s}
+/* botão confirmar — estética */
 .botao-confirmar{border:0;background:var(--cor-verde);color:white}
+/* botão confirmar > (mouse em cima); botão confirmar > (foco pelo teclado) — estética */
 .botao-confirmar:hover,.botao-confirmar:focus-visible{background:var(--cor-verde-hover)}
+/* botão voltar — estética */
 .botao-voltar{border:2px solid var(--cor-vermelho);background:white;color:var(--cor-vermelho)}
+/* botão voltar > (mouse em cima); botão voltar > (foco pelo teclado) — estética */
 .botao-voltar:hover,.botao-voltar:focus-visible{background:var(--cor-vermelho);color:white}
 
+/* Ajustes para telas diferentes (responsivo): (max-width:560px) */
 @media(max-width:560px){
-    .cabecalho{padding-left:76px;padding-right:10px}.logo{width:54px;height:69px}.cabecalho h1{font-size:23px}.menu-funcionario{font-size:12px}
+    /* cabeçalho — posicionamento */
+    .cabecalho{padding-left:76px;padding-right:10px}
+/* logo — posicionamento */
+.logo{width:54px;height:69px}
+/* cabeçalho > título do cabeçalho — estética */
+.cabecalho h1{font-size:23px}
+/* menu funcionário — estética */
+.menu-funcionario{font-size:12px}
+    /* card cartão — posicionamento */
     .card-cartao{width:100%;padding-left:28px;padding-right:28px}
+    /* linha dupla — posicionamento */
     .linha-dupla{grid-template-columns:1fr 1fr;gap:20px}
 }
 
 
 /* Ajuste das telas de pagamento: conteúdo cabe no desktop sem barra de rolagem. */
 @media (min-width: 561px) {
+  /* html; página inteira — posicionamento */
   html, body { height: 100%; overflow: hidden; }
+  /* card cartão — posicionamento */
   .card-cartao { padding-top: 26px; }
+  /* título tipo cartão — posicionamento */
   .titulo-tipo-cartao { margin-bottom: 16px; }
 }
+/* Ajustes para telas diferentes (responsivo): (max-width: 560px) */
 @media (max-width: 560px) {
+  /* html; página inteira — posicionamento */
   html, body { overflow-y: auto; }
 }
+/* Ajustes para telas diferentes (responsivo): (max-width: 520px) */
 @media (max-width: 520px) {
+  /* área de botões — posicionamento */
   .acoes {flex-direction: row; }
+  /* card cartão — posicionamento */
   .card-cartao { width: calc(100% - 24px); min-height: 0; padding: 28px 22px 20px; }
+  /* linha dupla — posicionamento */
   .linha-dupla { grid-template-columns: 1fr 1fr; gap: 14px; }
 }
 
 
 /* Identificação da forma de pagamento: mesmas cores do hover da seleção. */
-.titulo-tipo-cartao.titulo-debito { color:#3F6FB5; }
-.titulo-tipo-cartao.titulo-credito { color:#7555B7; }
+.titulo-tipo-cartao.titulo-debito { color:var(--texto-titulo-color-3); }
+/* título tipo cartão > título credito — estética */
+.titulo-tipo-cartao.titulo-credito { color:var(--texto-titulo-color-4); }
 
 
 

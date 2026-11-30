@@ -1,0 +1,137 @@
+/* =========================================================
+   DISPOSIÇÃO GERAL DE TELAS VERTICAIS - CADSTRO CLIENTE, FUNCIONÁRIO, CRIAR NOVA SENHA, ESQUECEU SUA SENHA, TELAS DE PAGAMENTO
+   ========================================================= */
+
+/* página: rolagem liberada se o conteúdo não couber */
+html:has(body.layout-vertical), body.layout-vertical.layout-vertical {
+    height: auto !important;
+    min-height: 100% !important;
+    overflow-y: auto !important;
+}
+
+/* área principal */
+body.layout-vertical.layout-vertical main {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 28px 45px 22px !important;
+    overflow: visible !important;
+}
+
+/* agrupadores sem posicionamento próprio */
+body.layout-vertical.layout-vertical :is(.cadastro, .area-boleto) {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: auto !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* bloco do título e do texto: altura fixa para o card começar no mesmo ponto */
+body.layout-vertical.layout-vertical .introducao {
+    display: block !important;
+    min-height: 82px;
+    margin: 0 !important;
+    text-align: center;
+}
+body.layout-vertical.layout-vertical .introducao h2 {
+    margin: 0 0 1px !important;
+    line-height: normal !important;
+    text-align: center !important;
+}
+body.layout-vertical.layout-vertical .introducao p { margin: 0 !important; }
+
+/* card branco */
+body.layout-vertical.layout-vertical .card-padrao {
+    display: block !important;
+    width: min(536px, 100%) !important;
+    max-width: 536px !important;
+    height: auto !important;
+    min-height: 399px !important;
+    max-height: none !important;
+    margin: 19px auto 0 !important;
+    padding: 30px 58px !important;
+    overflow: visible !important;
+}
+
+/* campos */
+body.layout-vertical.layout-vertical .card-padrao :is(.campo, .grupo-campo) { margin: 0 0 19px !important; }
+body.layout-vertical.layout-vertical .card-padrao :is(.campo, .grupo-campo) > label {
+    display: block;
+    margin: 0 0 1px !important;
+}
+body.layout-vertical.layout-vertical .card-padrao :is(.campo, .grupo-campo) :is(input, select) {
+    width: 100% !important;
+    height: 27px !important;
+    min-height: 27px !important;
+    padding-top: 3px !important;
+    padding-bottom: 3px !important;
+    padding-left: 8px !important;
+}
+body.layout-vertical.layout-vertical .linha-dupla {
+    display: grid;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 20px !important;
+}
+
+/* requisitos de senha */
+body.layout-vertical.layout-vertical .requisitos-senha { margin-top: -7px !important; }
+
+/* botões: em coluna, centralizados, mesmo tamanho */
+body.layout-vertical.layout-vertical .card-padrao :is(.acoes, .acoes-integradas) {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 10px 0 0 !important;
+    flex: none !important;
+}
+body.layout-vertical.layout-vertical .card-padrao :is(.acoes, .acoes-integradas) > button:not(#_) {
+    width: min(180px, 100%) !important;
+    min-width: 0 !important;
+    max-width: 180px !important;
+    height: 48px !important;
+    min-height: 48px !important;
+    max-height: 48px !important;
+    margin: 0 !important;
+    padding: 0 8px !important;
+    flex: 0 0 48px !important;
+    white-space: normal !important;
+}
+
+@media (max-width: 650px) {
+    body.layout-vertical.layout-vertical main { padding: 38px 14px 20px !important; }
+    body.layout-vertical.layout-vertical .introducao { min-height: 130px; }
+    body.layout-vertical.layout-vertical .card-padrao { padding-left: 28px !important; padding-right: 28px !important; }
+}
+
+/* boleto: card branco usando as mesmas variáveis globais dos demais cards */
+body.layout-vertical .boleto-container.card-padrao {
+    background: var(--card-fundo);
+    border-radius: var(--card-arredondamento);
+}
+
+/* vence as regras com id de Recuperar Senha, que alinhavam os botões em linha */
+body.layout-vertical.layout-vertical #form-recuperar-senha .acoes:not(#_) { flex-direction: column !important; }
+body.layout-vertical.layout-vertical #form-recuperar-senha .acoes > button:not(#_) {
+    width: min(180px, 100%) !important;
+    min-width: 0 !important;
+    max-width: 180px !important;
+    flex: 0 0 48px !important;
+}
+
+/* boleto: respiro entre os blocos dentro do card */
+body.layout-vertical.layout-vertical .boleto-container > * { margin-bottom: 14px !important; }
+body.layout-vertical.layout-vertical .boleto-container > .cards-informacao {
+    width: 100% !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 12px !important;
+}
+body.layout-vertical.layout-vertical .boleto-container > .acoes { margin: 0 !important; }

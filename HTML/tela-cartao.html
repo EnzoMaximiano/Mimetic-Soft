@@ -9,9 +9,10 @@
     <link rel="stylesheet" href="../CSS/botoes-padrao.css">
     <link rel="stylesheet" href="../CSS/senha-visivel.css">
     <link rel="stylesheet" href="../CSS/responsividade-global.css">
+    <link rel="stylesheet" href="../CSS/layout-vertical.css">
     <!--TELA CRIADA POR: MATHEUS LINO-->
 </head>
-<body class="pagina-cartao">
+<body class="pagina-cartao layout-vertical">
 <header class="cabecalho">
     <img src="../assets/logo.png" alt="Logo MIMETIC SOFT" class="logo">
     <h1>MIMETIC SOFT</h1>
@@ -21,17 +22,19 @@
 </header>
 
 <main class="conteudo">
-    <section class="card-cartao">
-        <form id="form-cartao" novalidate autocomplete="off">
+    <div class="introducao">
             <h2 id="titulo-tipo-cartao" class="titulo-tipo-cartao">CRÉDITO</h2>
+        </div>
+        <section class="card-cartao card-padrao">
+        <form id="form-cartao" novalidate autocomplete="off">
             <div class="campo">
                 <label for="numero-cartao">Número do cartão <span class="asterisco">*</span><span class="mensagem-obrigatorio">Campo obrigatório</span></label>
-                <input type="text" id="numero-cartao" inputmode="numeric" maxlength="19" required autocomplete="off">
+                <input type="text" id="numero-cartao" placeholder="0000 0000 0000 0000" inputmode="numeric" maxlength="19" required autocomplete="off">
             </div>
 
             <div class="campo">
                 <label for="nome-cartao">Nome no cartão <span class="asterisco">*</span><span class="mensagem-obrigatorio">Campo obrigatório</span></label>
-                <input type="text" id="nome-cartao" autocomplete="cc-name" required>
+                <input type="text" id="nome-cartao" placeholder="Nome impresso no cartão" autocomplete="cc-name" required>
             </div>
 
             <div class="linha-dupla">
@@ -41,7 +44,7 @@
                 </div>
                 <div class="campo">
                     <label for="cvv">CVV <span class="asterisco">*</span><span class="mensagem-obrigatorio">Campo obrigatório</span></label>
-                    <input type="password" id="cvv" inputmode="numeric" maxlength="4" required autocomplete="new-password">
+                    <input type="password" id="cvv" placeholder="000" inputmode="numeric" maxlength="4" required autocomplete="new-password">
                 </div>
             </div>
 

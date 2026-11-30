@@ -20,7 +20,7 @@ document.getElementById('form-cadastro-funcionario').addEventListener('submit', 
     try {
         await window.MimeticAPI.cadastrarFuncionario(valor('nome'), valor('email').toLowerCase(), senha);
         alert('Funcionário cadastrado com sucesso.');
-        location.href = 'tela-principal.html';
+        location.href = 'tela-login.html'; //alterado para redirecionar pra tela de login ao invés da tela principal (dashboard) - Luan Viel
     } catch (erro) {
         alert(erro.message);
     }

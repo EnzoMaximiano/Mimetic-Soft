@@ -1,3 +1,9 @@
+/* Estética editável: altere os valores nestes arquivos */
+@import url("fundo.css");
+@import url("caixas-painel-gestao.css");
+@import url("textos.css");
+
+/* cores e medidas da tela — variáveis */
 :root {
     --cor-vermelho: #ff464c;
     --cor-vermelho-hover: #e83e44;
@@ -6,21 +12,25 @@
     --cor-menu-hover: rgba(255, 255, 255, .16);
 }
 
+/* todos os elementos — posicionamento */
 * { box-sizing: border-box; }
 
+/* html; página inteira — posicionamento */
 html, body {
     width: 100%;
     min-height: 100%;
     margin: 0;
 }
 
+/* página inteira — posicionamento e estética */
 body {
     min-height: 100vh;
     overflow: hidden;
-    background: var(--cor-fundo);
-    font-family: Arial, Helvetica, sans-serif;
+    background: var(--fundo-site);
+    font-family: var(--texto-fonte);
 }
 
+/* button — estética */
 button { font-family: inherit; }
 
 /* Cabeçalho da nova tela principal, seguindo o Dashboard do Figma. */
@@ -38,6 +48,7 @@ button { font-family: inherit; }
     border-radius: 0 0 12px 12px;
 }
 
+/* dashboard cabeçalho > título do cabeçalho — posicionamento e estética */
 .dashboard-cabecalho h1 {
     margin: 0;
     color: var(--cor-branco);
@@ -47,6 +58,7 @@ button { font-family: inherit; }
     white-space: nowrap;
 }
 
+/* menu funcionário — posicionamento e estética */
 .menu-funcionario {
     margin-left: auto;
     padding: 9px 12px;
@@ -59,11 +71,13 @@ button { font-family: inherit; }
     transition: background-color .2s ease;
 }
 
+/* menu funcionário > (mouse em cima); menu funcionário > (foco pelo teclado) — estética */
 .menu-funcionario:hover,
 .menu-funcionario:focus-visible {
     background: var(--cor-menu-hover);
 }
 
+/* dashboard — posicionamento */
 .dashboard {
     display: flex;
     align-items: center;
@@ -84,55 +98,66 @@ button { font-family: inherit; }
     align-content: center;
 }
 
+/* grade dashboard > card atalho — posicionamento */
 .grade-dashboard .card-atalho {
     grid-column: span 2;
 }
 
+/* grade dashboard > card atalho > (nth-child) — posicionamento */
 .grade-dashboard .card-atalho:nth-child(4) {
     grid-column: 2 / span 2;
 }
 
+/* grade dashboard > card atalho > (nth-child) — posicionamento */
 .grade-dashboard .card-atalho:nth-child(5) {
     grid-column: 4 / span 2;
 }
 
+/* card atalho — posicionamento e estética */
 .card-atalho {
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
     width: 310px;
     height: 205px;
     padding: 22px;
-    border: 3px solid var(--cor-vermelho);
-    border-radius: 7px;
+    border: var(--painel-borda);
+    border-radius: var(--painel-arredondamento);
     background: transparent;
-    color: var(--cor-vermelho);
-    font-size: 25px;
+    color: var(--painel-color);
+    font-size: var(--painel-font-size);
     line-height: 1.12;
-    font-weight: 700;
+    font-weight: var(--painel-font-weight);
     text-align: center;
     text-decoration: none;
     cursor: pointer;
     transition: background-color .2s ease, color .2s ease, transform .15s ease;
 }
 
+/* card atalho > (mouse em cima); card atalho > (foco pelo teclado) — estética */
 .card-atalho:hover,
 .card-atalho:focus-visible {
-    background: var(--cor-vermelho);
-    color: var(--cor-branco);
+    background: var(--painel-background);
+    color: var(--painel-color-2);
 }
 
+/* card atalho > (clicado) — posicionamento */
 .card-atalho:active { transform: scale(.98); }
 
+/* Ajustes para telas diferentes (responsivo): (min-width: 761px) and (max-width: 1050px) */
 @media (min-width: 761px) and (max-width: 1050px) {
+    /* página inteira — posicionamento */
     body { overflow-y: auto; }
 
+    /* dashboard — posicionamento */
     .dashboard {
         min-height: calc(100vh - 80px);
         padding-top: 34px;
         padding-bottom: 50px;
     }
 
+    /* grade dashboard — posicionamento */
     .grade-dashboard {
         grid-template-columns: repeat(2, minmax(250px, 310px));
         gap: 28px 34px;
@@ -140,23 +165,28 @@ button { font-family: inherit; }
         max-width: 654px;
     }
 
+    /* grade dashboard > card atalho; grade dashboard > card atalho > (nth-child) — posicionamento */
     .grade-dashboard .card-atalho,
     .grade-dashboard .card-atalho:nth-child(4) {
         grid-column: auto;
     }
 
+    /* grade dashboard > card atalho > (nth-child) — posicionamento */
     .grade-dashboard .card-atalho:nth-child(5) {
         grid-column: 1 / -1;
         justify-self: center;
     }
 }
 
+/* Ajustes para telas diferentes (responsivo): (max-width: 760px) */
 @media (max-width: 760px) {
+    /* página inteira — posicionamento */
     body {
         overflow-x: hidden;
         overflow-y: auto;
     }
 
+    /* dashboard cabeçalho — posicionamento */
     .dashboard-cabecalho {
         width: calc(100% - 16px);
         height: 60px;
@@ -164,15 +194,16 @@ button { font-family: inherit; }
         padding: 0 12px 0 18px;
     }
 
+    /* dashboard cabeçalho > título do cabeçalho — posicionamento e estética */
     .dashboard-cabecalho h1 {
         flex: 1;
         min-width: 0;
         font-size: clamp(18px, 5.5vw, 25px);
     }
 
+    /* menu funcionário — posicionamento e estética */
     .menu-funcionario {
         flex: 0 1 auto;
-        max-width: 46%;
         overflow: hidden;
         padding: 7px 5px;
         font-size: clamp(9px, 2.8vw, 12px);
@@ -180,12 +211,14 @@ button { font-family: inherit; }
         white-space: nowrap;
     }
 
+    /* dashboard — posicionamento */
     .dashboard {
         width: 100%;
         min-height: calc(100vh - 68px);
         padding: 30px 18px;
     }
 
+    /* grade dashboard — posicionamento */
     .grade-dashboard {
         width: 100%;
         max-width: 430px;
@@ -193,25 +226,24 @@ button { font-family: inherit; }
         gap: 18px;
     }
 
+    /* grade dashboard > card atalho; grade dashboard > card atalho > (nth-child) — posicionamento */
     .grade-dashboard .card-atalho,
     .grade-dashboard .card-atalho:nth-child(4),
     .grade-dashboard .card-atalho:nth-child(5) {
         grid-column: 1;
     }
 
+    /* card atalho — posicionamento e estética */
     .card-atalho {
         width: 100%;
         height: 130px;
-        font-size: 20px;
+        font-size: var(--painel-font-size-2);
     }
 }
 
 /* Fundo exclusivo da Tela Principal: oficina enviada pelo grupo. */
 body {
     position: relative;
-    background-image:
-        linear-gradient(rgba(0, 0, 0, .32), rgba(0, 0, 0, .32)),
-        url('../assets/fundo-oficina.png');
     background-size: cover;
     background-position: center center;
     background-repeat: no-repeat;
@@ -220,18 +252,21 @@ body {
 
 /* Mantém os atalhos legíveis sem esconder completamente a fotografia. */
 .card-atalho {
-    background: rgba(255, 255, 255, .90);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, .16);
+    background: var(--painel-background-2);
+    box-shadow: var(--painel-box-shadow);
     backdrop-filter: blur(2px);
     -webkit-backdrop-filter: blur(2px);
 }
 
+/* card atalho > (mouse em cima); card atalho > (foco pelo teclado) — estética */
 .card-atalho:hover,
 .card-atalho:focus-visible {
-    background: var(--cor-vermelho);
+    background: var(--painel-background);
 }
 
+/* Ajustes para telas diferentes (responsivo): (max-width: 760px) */
 @media (max-width: 760px) {
+    /* página inteira — estética */
     body {
         background-attachment: scroll;
         background-position: center center;
@@ -240,11 +275,13 @@ body {
 
 /* Destaque dos atalhos no desktop: expande sem empurrar os demais cards. */
 @media (hover: hover) and (pointer: fine) and (min-width: 761px) {
+    /* grade dashboard — posicionamento */
     .grade-dashboard {
         /* Folga visual para o card crescer sem encostar nos vizinhos. */
         gap: 52px 38px;
     }
 
+    /* card atalho — posicionamento e estética */
     .card-atalho {
         position: relative;
         z-index: 1;
@@ -254,16 +291,24 @@ body {
         will-change: transform;
     }
 
+    /* card atalho > (mouse em cima); card atalho > (foco pelo teclado) — posicionamento e estética */
     .card-atalho:hover,
     .card-atalho:focus-visible {
         z-index: 3;
         transform: scale(1.07);
-        background: var(--cor-vermelho);
-        color: var(--cor-branco);
-        box-shadow: 0 14px 32px rgba(0, 0, 0, .24);
+        background: var(--painel-background);
+        color: var(--painel-color-2);
+        box-shadow: var(--painel-box-shadow-2);
     }
 
+    /* card atalho > (clicado) — posicionamento */
     .card-atalho:active {
         transform: scale(1.03);
     }
+}
+
+/* cor dos ícones */
+.card-atalho .icone {
+    color: var(--texto-corrido-color-18);   /* herda a cor do card */
+    margin-bottom: 8px;
 }

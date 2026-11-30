@@ -1,3 +1,9 @@
+/* Estética editável: altere os valores nestes arquivos */
+@import url("fundo.css");
+@import url("cards.css");
+@import url("caixas-de-texto.css");
+@import url("textos.css");
+
 /* =========================================================
    CORES PRINCIPAIS
    ========================================================= */
@@ -13,46 +19,91 @@
     --cor-borda:#BDBDBD;
     --cor-menu-hover:rgba(255,255,255,.16);
 }
+/* todos os elementos — posicionamento */
 *{margin:0;padding:0;box-sizing:border-box}
-body{min-height:100vh;background:var(--cor-fundo);font-family:Arial,Helvetica,sans-serif;color:var(--cor-texto)}
+/* página inteira — posicionamento e estética */
+body{min-height:100vh;background:var(--fundo-site);font-family:var(--texto-fonte);color:var(--texto-cor)}
+/* cabeçalho — posicionamento e estética */
 .cabecalho{position:relative;height:44px;display:flex;align-items:center;padding:0 28px 0 89px;background:var(--cor-vermelho);border-radius:0 0 11px 11px}
+/* logo — posicionamento e estética */
 .logo{position:absolute;left:10px;top:3px;width:62px;height:78px;object-fit:contain;z-index:2}
+/* cabeçalho > título do cabeçalho — estética */
 .cabecalho h1{color:white;font-size:31px;line-height:1}
+/* menu funcionário — posicionamento e estética */
 .menu-funcionario{margin-left:auto;display:flex;align-items:center;gap:8px;padding:6px 10px;border:0;border-radius:7px;background:transparent;color:white;font-size:15px;cursor:pointer}
+/* menu funcionário > (mouse em cima); menu funcionário > (foco pelo teclado) — estética */
 .menu-funcionario:hover,.menu-funcionario:focus-visible{background:var(--cor-menu-hover)}
+/* seta — estética */
 .seta{font-size:21px}
 
+/* conteúdo — posicionamento */
 .conteudo{display:flex;justify-content:center;padding:37px 20px 14px}
+/* área boleto — posicionamento e estética */
 .area-boleto{width:445px;text-align:center}
-.mensagem-sucesso{height:33px;display:flex;align-items:center;justify-content:center;background:var(--cor-verde);border-radius:6px;font-size:18px;font-weight:300;color:#666}
-.email-boleto{margin-top:5px;font-size:14px;color:var(--cor-texto-claro)}
+/* mensagem sucesso — posicionamento e estética */
+.mensagem-sucesso{height:33px;display:flex;align-items:center;justify-content:center;background:var(--cor-verde);border-radius:6px;font-size:var(--texto-tamanho);font-weight:var(--texto-corrido-font-weight-2);color:var(--texto-cor)}
+/* email boleto — posicionamento e estética */
+.email-boleto{margin-top:5px;font-size:var(--texto-tamanho);color:var(--texto-cor)}
 
+/* cards informacao — posicionamento */
 .cards-informacao{display:grid;grid-template-columns:205px 213px;gap:26px;margin-top:20px}
-.card-info{height:84px;border:1px solid var(--cor-borda);border-radius:7px;background:rgba(255,255,255,.32);display:flex;flex-direction:column;align-items:center;padding-top:16px}
-.card-info span{font-size:17px;color:#333}
-.card-info strong{margin-top:17px;font-size:17px;font-weight:400;color:#222}
-.aviso-email{margin-top:10px;font-size:14px;color:var(--cor-texto-claro)}
+/* card info — posicionamento e estética */
+.card-info{height:84px;border:var(--card-borda);border-radius:var(--card-arredondamento);background:var(--card-fundo);display:flex;flex-direction:column;align-items:center;padding-top:16px}
+/* card info > trecho de texto — estética */
+.card-info span{font-size:var(--texto-tamanho);color:var(--texto-cor)}
+/* card info > texto em negrito — posicionamento e estética */
+.card-info strong{margin-top:17px;font-size:var(--texto-destaque-font-size-3);font-weight:var(--texto-destaque-font-weight-2);color:var(--texto-cor)}
+/* aviso email — posicionamento e estética */
+.aviso-email{margin-top:10px;font-size:var(--texto-tamanho);color:var(--texto-cor)}
 
+/* área código — posicionamento e estética */
 .area-codigo{width:388px;margin:35px auto 0;text-align:left}
-.area-codigo label{display:block;margin-bottom:6px;font-size:14px;color:#555}
+/* área código > nome acima do campo — posicionamento e estética */
+.area-codigo label{display:block;margin-bottom:6px;font-size:var(--rotulo-tamanho);color:var(--rotulo-cor)}
+/* código linha — posicionamento */
 .codigo-linha{position:relative}
-.codigo-linha input{width:100%;height:31px;padding:5px 70px 5px 10px;border:1px solid var(--cor-borda);border-radius:7px;background:rgba(255,255,255,.42);color:#C7C7C7;font-size:16px;outline:none}
+/* código linha > caixa de texto — posicionamento e estética */
+.codigo-linha input{width:100%;height:31px;padding:5px 70px 5px 10px;border:var(--campo-borda);border-radius:var(--campo-arredondamento);background:var(--campo-fundo);color:var(--campo-color);font-size:var(--campo-tamanho);outline:none}
+/* botão copiar — posicionamento e estética */
 .botao-copiar{position:absolute;right:5px;top:4px;height:23px;padding:0 8px;border:0;border-radius:4px;background:transparent;color:var(--cor-vermelho);font-size:10px;font-weight:700;cursor:pointer;opacity:0;transition:.18s}
+/* código linha > (mouse em cima) > botão copiar; botão copiar > (foco pelo teclado) — estética */
 .codigo-linha:hover .botao-copiar,.botao-copiar:focus-visible{opacity:1;background:rgba(255,70,76,.08)}
-.copiado{display:none;margin:4px 0 0 5px;color:var(--cor-verde-hover);font-size:10px}
+/* copiado — posicionamento e estética */
+.copiado{display:none;margin:4px 0 0 5px;color:var(--texto-corrido-color-9);font-size:var(--texto-corrido-font-size-20)}
+/* copiado > visivel — posicionamento */
 .copiado.visivel{display:block}
 
-.compensacao{margin-top:23px;font-size:20px;font-weight:300;color:#444}
+/* compensacao — posicionamento e estética */
+.compensacao{margin-top:23px;font-size:var(--texto-corrido-font-size-21);font-weight:var(--texto-corrido-font-weight-2);color:var(--texto-cor)}
+/* área de botões — posicionamento */
 .acoes{margin-top:10px;display:flex;flex-direction:column;align-items:center;gap:8px}
+/* botão confirmar; botão voltar — posicionamento e estética */
 .botao-confirmar,.botao-voltar{width:174px;height:42px;border-radius:7px;font-size:21px;font-weight:700;cursor:pointer;transition:.18s}
+/* botão confirmar — estética */
 .botao-confirmar{border:0;background:var(--cor-verde);color:white}
+/* botão confirmar > (mouse em cima); botão confirmar > (foco pelo teclado) — estética */
 .botao-confirmar:hover,.botao-confirmar:focus-visible{background:var(--cor-verde-hover)}
+/* botão voltar — estética */
 .botao-voltar{border:2px solid var(--cor-vermelho);background:transparent;color:var(--cor-vermelho)}
+/* botão voltar > (mouse em cima); botão voltar > (foco pelo teclado) — estética */
 .botao-voltar:hover,.botao-voltar:focus-visible{background:var(--cor-vermelho);color:white}
 
+/* Ajustes para telas diferentes (responsivo): (max-width:560px) */
 @media(max-width:560px){
-    .cabecalho{padding-left:76px;padding-right:10px}.logo{width:54px;height:69px}.cabecalho h1{font-size:23px}.menu-funcionario{font-size:12px}
-    .area-boleto{width:100%}.cards-informacao{grid-template-columns:1fr;gap:12px}.area-codigo{width:100%}
+    /* cabeçalho — posicionamento */
+    .cabecalho{padding-left:76px;padding-right:10px}
+/* logo — posicionamento */
+.logo{width:54px;height:69px}
+/* cabeçalho > título do cabeçalho — estética */
+.cabecalho h1{font-size:23px}
+/* menu funcionário — estética */
+.menu-funcionario{font-size:12px}
+    /* área boleto — posicionamento */
+    .area-boleto{width:100%}
+/* cards informacao — posicionamento */
+.cards-informacao{grid-template-columns:1fr;gap:12px}
+/* área código — posicionamento */
+.area-codigo{width:100%}
 }
 
 /* Ajustes finais de alinhamento e proporção */
@@ -62,6 +113,7 @@ body{min-height:100vh;background:var(--cor-fundo);font-family:Arial,Helvetica,sa
     gap: 14px;
 }
 
+/* card info > texto em negrito — posicionamento e estética */
 .card-info strong {
     margin-top: 0;
     line-height: 1.2;
@@ -77,9 +129,12 @@ body{min-height:100vh;background:var(--cor-fundo);font-family:Arial,Helvetica,sa
 
 /* Ajuste das telas de pagamento: conteúdo cabe no desktop sem barra de rolagem. */
 @media (min-width: 561px) {
+  /* html; página inteira — posicionamento */
   html, body { height: 100%; overflow: hidden; }
 }
+/* Ajustes para telas diferentes (responsivo): (max-width: 560px) */
 @media (max-width: 560px) {
+  /* html; página inteira — posicionamento */
   html, body { overflow-y: auto; }
 }
 
@@ -91,23 +146,59 @@ body{min-height:100vh;background:var(--cor-fundo);font-family:Arial,Helvetica,sa
     align-items:center;
     gap:4px;
 }
+/* código demonstrativo — posicionamento e estética */
 .codigo-demonstrativo{
     display:block;
     margin-top:4px;
     text-align:center;
-    color:#8a8a8a;
-    font-size:9px;
+    color:var(--texto-cor);
+    font-size:var(--texto-corrido-font-size-22);
     line-height:1.2;
 }
+/* Ajustes para telas diferentes (responsivo): (max-width: 520px) */
 @media (max-width: 520px) {
+  /* cards informacao — posicionamento */
   .cards-informacao { grid-template-columns: 1fr; gap: 12px; }
+  /* código linha — posicionamento */
   .codigo-linha { width: 100%; }
-  .compensacao { font-size: 16px; }
+  /* compensacao — estética */
+  .compensacao { font-size: var(--texto-tamanho); }
 }
 
 /* Boleto: tipografia maior, conteúdo centralizado e mais respiro do cabeçalho. */
-.conteudo{padding-top:58px!important;padding-bottom:24px}.area-boleto{width:min(620px,calc(100% - 32px));margin:0 auto}.mensagem-sucesso{min-height:46px;height:auto;padding:10px 18px;font-size:21px}.email-boleto,.aviso-email{font-size:17px;margin-top:14px;text-align:center}.cards-informacao{grid-template-columns:1fr 1fr;gap:24px;margin-top:30px}.card-info{height:105px}.card-info span{font-size:19px}.card-info strong{font-size:20px}.area-codigo{width:100%;margin-top:42px;text-align:center}.area-codigo label{font-size:17px;margin-bottom:12px}.codigo-linha input{height:42px;font-size:17px}.compensacao{margin-top:32px;font-size:20px;text-align:center}.acoes{margin-top:20px}
-@media(max-width:560px){.conteudo{padding-top:42px!important}.cards-informacao{grid-template-columns:1fr}.area-boleto{width:calc(100% - 24px)}}
+.conteudo{padding-top:58px!important;padding-bottom:24px}
+/* área boleto — posicionamento */
+.area-boleto{width:min(620px,calc(100% - 32px));margin:0 auto}
+/* mensagem sucesso — posicionamento e estética */
+.mensagem-sucesso{min-height:46px;height:auto;padding:10px 18px;font-size:var(--texto-corrido-font-size-23)}
+/* email boleto; aviso email — posicionamento e estética */
+.email-boleto,.aviso-email{font-size:var(--texto-tamanho);margin-top:14px;text-align:center}
+/* cards informacao — posicionamento */
+.cards-informacao{grid-template-columns:1fr 1fr;gap:24px;margin-top:30px}
+/* card info — posicionamento */
+.card-info{height:105px}
+/* card info > trecho de texto — estética */
+.card-info span{font-size:var(--texto-corrido-font-size-24)}
+/* card info > texto em negrito — estética */
+.card-info strong{font-size:var(--texto-destaque-font-size-4)}
+/* área código — posicionamento e estética */
+.area-codigo{width:100%;margin-top:42px;text-align:center}
+/* área código > nome acima do campo — posicionamento e estética */
+.area-codigo label{font-size:var(--rotulo-tamanho);margin-bottom:12px}
+/* código linha > caixa de texto — posicionamento e estética */
+.codigo-linha input{height:42px;font-size:var(--campo-tamanho)}
+/* compensacao — posicionamento e estética */
+.compensacao{margin-top:32px;font-size:var(--texto-corrido-font-size-21);text-align:center}
+/* área de botões — posicionamento */
+.acoes{margin-top:20px}
+/* Ajustes para telas diferentes (responsivo): (max-width:560px) */
+@media(max-width:560px){
+/* conteúdo — posicionamento */
+.conteudo{padding-top:42px!important}
+/* cards informacao — posicionamento */
+.cards-informacao{grid-template-columns:1fr}
+/* área boleto — posicionamento */
+.area-boleto{width:calc(100% - 24px)}}
 
 /* =========================================================
    BOLETO — ORGANIZAÇÃO SEM ROLAGEM NO DESKTOP/NOTEBOOK
@@ -115,6 +206,7 @@ body{min-height:100vh;background:var(--cor-fundo);font-family:Arial,Helvetica,sa
    altura útil para não exigir redução de zoom.
    ========================================================= */
 @media (min-width: 561px) {
+  /* conteúdo — posicionamento */
   .conteudo {
     height: calc(100vh - 44px);
     min-height: 0;
@@ -122,50 +214,65 @@ body{min-height:100vh;background:var(--cor-fundo);font-family:Arial,Helvetica,sa
     align-items: flex-start;
     overflow: hidden;
   }
+  /* área boleto — posicionamento */
   .area-boleto {
     width: min(620px, calc(100% - 32px));
     max-height: 100%;
   }
+  /* mensagem sucesso — posicionamento e estética */
   .mensagem-sucesso {
     min-height: 42px;
     padding: 8px 18px;
-    font-size: 20px;
+    font-size: var(--texto-corrido-font-size-21);
   }
+  /* email boleto — posicionamento e estética */
   .email-boleto {
     margin-top: clamp(10px, 1.7vh, 16px);
-    font-size: 16px;
+    font-size: var(--texto-tamanho);
   }
+  /* cards informacao — posicionamento */
   .cards-informacao {
     gap: 24px;
     margin-top: clamp(18px, 3vh, 28px);
   }
+  /* card info — posicionamento */
   .card-info {
     height: clamp(82px, 12vh, 100px);
     gap: 10px;
   }
-  .card-info span { font-size: 18px; }
-  .card-info strong { font-size: 19px; }
+  /* card info > trecho de texto — estética */
+  .card-info span { font-size: var(--texto-tamanho); }
+  /* card info > texto em negrito — estética */
+  .card-info strong { font-size: var(--texto-destaque-font-size-5); }
+  /* aviso email — posicionamento e estética */
   .aviso-email {
     margin-top: clamp(10px, 1.8vh, 16px);
-    font-size: 16px;
+    font-size: var(--texto-tamanho);
   }
+  /* área código — posicionamento */
   .area-codigo {
     margin-top: clamp(20px, 3.8vh, 34px);
   }
+  /* área código > nome acima do campo — posicionamento e estética */
   .area-codigo label {
     margin-bottom: 9px;
-    font-size: 16px;
+    font-size: var(--rotulo-tamanho);
   }
-  .codigo-linha input { height: 40px; font-size: 16px; }
-  .codigo-demonstrativo { margin-top: 6px; font-size: 10px; }
+  /* código linha > caixa de texto — posicionamento e estética */
+  .codigo-linha input { height: 40px; font-size: var(--campo-tamanho); }
+  /* código demonstrativo — posicionamento e estética */
+  .codigo-demonstrativo { margin-top: 6px; font-size: var(--texto-corrido-font-size-20); }
+  /* compensacao — posicionamento e estética */
   .compensacao {
     margin-top: clamp(18px, 3vh, 28px);
-    font-size: 19px;
+    font-size: var(--texto-corrido-font-size-24);
   }
+  /* área de botões — posicionamento */
   .acoes {
     margin-top: clamp(14px, 2.5vh, 22px);
     gap: 9px;
   }
+  /* botão confirmar; botão voltar — posicionamento e estética */
   .botao-confirmar,.botao-voltar {
     width: 174px;
     height: 42px;
@@ -176,29 +283,45 @@ body{min-height:100vh;background:var(--cor-fundo);font-family:Arial,Helvetica,sa
 /* Notebooks com pouca altura: compacta apenas o necessário,
    preservando separação visual entre as informações. */
 @media (min-width: 561px) and (max-height: 700px) {
+  /* conteúdo — posicionamento */
   .conteudo { padding-top: 18px !important; padding-bottom: 10px !important; }
-  .mensagem-sucesso { min-height: 38px; font-size: 18px; padding-block: 6px; }
-  .email-boleto { margin-top: 9px; font-size: 15px; }
+  /* mensagem sucesso — posicionamento e estética */
+  .mensagem-sucesso { min-height: 38px; font-size: var(--texto-tamanho); padding-block: 6px; }
+  /* email boleto — posicionamento e estética */
+  .email-boleto { margin-top: 9px; font-size: var(--texto-tamanho); }
+  /* cards informacao — posicionamento */
   .cards-informacao { margin-top: 16px; }
+  /* card info — posicionamento */
   .card-info { height: 76px; gap: 7px; }
-  .card-info span { font-size: 16px; }
-  .card-info strong { font-size: 18px; }
-  .aviso-email { margin-top: 9px; font-size: 15px; }
+  /* card info > trecho de texto — estética */
+  .card-info span { font-size: var(--texto-tamanho); }
+  /* card info > texto em negrito — estética */
+  .card-info strong { font-size: var(--texto-destaque-font-size-6); }
+  /* aviso email — posicionamento e estética */
+  .aviso-email { margin-top: 9px; font-size: var(--texto-tamanho); }
+  /* área código — posicionamento */
   .area-codigo { margin-top: 17px; }
-  .area-codigo label { margin-bottom: 7px; font-size: 15px; }
+  /* área código > nome acima do campo — posicionamento e estética */
+  .area-codigo label { margin-bottom: 7px; font-size: var(--rotulo-tamanho); }
+  /* código linha > caixa de texto — posicionamento */
   .codigo-linha input { height: 36px; }
-  .compensacao { margin-top: 15px; font-size: 17px; }
+  /* compensacao — posicionamento e estética */
+  .compensacao { margin-top: 15px; font-size: var(--texto-tamanho); }
+  /* área de botões — posicionamento */
   .acoes { margin-top: 12px; gap: 7px; }
+  /* botão confirmar; botão voltar — posicionamento e estética */
   .botao-confirmar,.botao-voltar { height: 38px; font-size: 18px; }
 }
 
 /* Ajuste solicitado: distribui os blocos do boleto com mais respiro,
    sem criar rolagem no desktop/notebook. */
 @media (min-width: 561px) and (min-height: 701px) {
+  /* conteúdo — posicionamento */
   .conteudo {
     padding-top: 30px !important;
     padding-bottom: 22px !important;
   }
+  /* área boleto — posicionamento */
   .area-boleto {
     height: 100%;
     max-height: 780px;
@@ -206,6 +329,7 @@ body{min-height:100vh;background:var(--cor-fundo);font-family:Arial,Helvetica,sa
     flex-direction: column;
     justify-content: space-between;
   }
+  /* email boleto; cards informacao; aviso email e outros — posicionamento */
   .email-boleto,
   .cards-informacao,
   .aviso-email,
@@ -214,6 +338,7 @@ body{min-height:100vh;background:var(--cor-fundo);font-family:Arial,Helvetica,sa
   .acoes {
     margin-top: 0 !important;
   }
+  /* cards informacao — posicionamento */
   .cards-informacao { gap: 28px; }
 }
 
@@ -223,11 +348,13 @@ body{min-height:100vh;background:var(--cor-fundo);font-family:Arial,Helvetica,sa
    espaçados, mantendo todas as informações existentes.
    ========================================================= */
 @media (min-width: 561px) {
+  /* html; página inteira — posicionamento */
   html, body {
     height: 100%;
     overflow: hidden;
   }
 
+  /* conteúdo — posicionamento */
   .conteudo {
     height: calc(100vh - 44px);
     min-height: 0;
@@ -238,6 +365,7 @@ body{min-height:100vh;background:var(--cor-fundo);font-family:Arial,Helvetica,sa
     overflow: hidden;
   }
 
+  /* área boleto — posicionamento e estética */
   .area-boleto {
     width: min(720px, 100%);
     height: 100%;
@@ -250,6 +378,7 @@ body{min-height:100vh;background:var(--cor-fundo);font-family:Arial,Helvetica,sa
     text-align: center;
   }
 
+  /* mensagem sucesso — posicionamento e estética */
   .mensagem-sucesso {
     width: min(620px, 100%);
     min-height: 46px;
@@ -257,15 +386,17 @@ body{min-height:100vh;background:var(--cor-fundo);font-family:Arial,Helvetica,sa
     margin: 0 auto;
     padding: 10px 20px;
     border-radius: 8px;
-    font-size: 21px;
+    font-size: var(--texto-corrido-font-size-23);
   }
 
+  /* email boleto — posicionamento e estética */
   .email-boleto {
     margin: 0 !important;
-    font-size: 17px;
+    font-size: var(--texto-tamanho);
     line-height: 1.4;
   }
 
+  /* cards informacao — posicionamento */
   .cards-informacao {
     width: min(620px, 100%);
     margin: 0 auto !important;
@@ -274,25 +405,30 @@ body{min-height:100vh;background:var(--cor-fundo);font-family:Arial,Helvetica,sa
     gap: 30px;
   }
 
+  /* card info — posicionamento e estética */
   .card-info {
     min-height: 102px;
     height: auto;
     padding: 18px 14px;
     justify-content: center;
     gap: 14px;
-    background: rgba(255,255,255,.52);
-    border-radius: 10px;
+    background: var(--card-fundo);
+    border-radius: var(--card-arredondamento);
   }
 
-  .card-info span { font-size: 18px; }
-  .card-info strong { font-size: 20px; }
+  /* card info > trecho de texto — estética */
+  .card-info span { font-size: var(--texto-tamanho); }
+  /* card info > texto em negrito — estética */
+  .card-info strong { font-size: var(--texto-destaque-font-size-4); }
 
+  /* aviso email — posicionamento e estética */
   .aviso-email {
     margin: 0 !important;
-    font-size: 16px;
+    font-size: var(--texto-tamanho);
     line-height: 1.4;
   }
 
+  /* área código — posicionamento e estética */
   .area-codigo {
     width: min(620px, 100%);
     margin: 0 auto !important;
@@ -303,24 +439,28 @@ body{min-height:100vh;background:var(--cor-fundo);font-family:Arial,Helvetica,sa
     text-align: center;
   }
 
+  /* área código > nome acima do campo — posicionamento e estética */
   .area-codigo label {
     margin: 0 0 12px;
-    font-size: 16px;
-    font-weight: 600;
-    color: #4b4b4b;
+    font-size: var(--rotulo-tamanho);
+    font-weight: var(--rotulo-peso);
+    color: var(--rotulo-cor);
   }
 
+  /* código linha — posicionamento */
   .codigo-linha {
     width: 100%;
   }
 
+  /* código linha > caixa de texto — posicionamento e estética */
   .codigo-linha input {
     height: 42px;
     padding-right: 94px;
-    background: #fff;
-    font-size: 16px;
+    background: var(--campo-fundo);
+    font-size: var(--campo-tamanho);
   }
 
+  /* botão copiar — posicionamento e estética */
   .botao-copiar {
     top: 6px;
     right: 7px;
@@ -329,24 +469,28 @@ body{min-height:100vh;background:var(--cor-fundo);font-family:Arial,Helvetica,sa
     font-size: 10px;
   }
 
+  /* copiado — posicionamento e estética */
   .copiado {
     margin-top: 6px;
     text-align: center;
-    font-size: 11px;
+    font-size: var(--texto-corrido-font-size);
   }
 
+  /* código demonstrativo — posicionamento e estética */
   .codigo-demonstrativo {
     margin-top: 8px;
-    font-size: 10px;
+    font-size: var(--texto-corrido-font-size-20);
     line-height: 1.35;
   }
 
+  /* compensacao — posicionamento e estética */
   .compensacao {
     margin: 0 !important;
-    font-size: 18px;
+    font-size: var(--texto-tamanho);
     line-height: 1.35;
   }
 
+  /* área de botões — posicionamento */
   .acoes {
     margin: 0 !important;
     display: flex;
@@ -356,6 +500,7 @@ body{min-height:100vh;background:var(--cor-fundo);font-family:Arial,Helvetica,sa
     gap: 18px;
   }
 
+  /* botão confirmar; botão voltar — posicionamento e estética */
   .botao-confirmar,
   .botao-voltar {
     width: 174px;
@@ -366,45 +511,66 @@ body{min-height:100vh;background:var(--cor-fundo);font-family:Arial,Helvetica,sa
 
 /* Notebook com menor altura: preserva a separação dos blocos sem rolagem. */
 @media (min-width: 561px) and (max-height: 720px) {
+  /* conteúdo — posicionamento */
   .conteudo {
     padding-top: 16px !important;
     padding-bottom: 12px !important;
   }
 
+  /* área boleto — posicionamento */
   .area-boleto {
     row-gap: 10px;
   }
 
+  /* mensagem sucesso — posicionamento e estética */
   .mensagem-sucesso {
     min-height: 38px;
     padding: 7px 16px;
-    font-size: 18px;
+    font-size: var(--texto-tamanho);
   }
 
+  /* email boleto; aviso email — estética */
   .email-boleto,
-  .aviso-email { font-size: 14px; }
+  .aviso-email { font-size: var(--texto-tamanho); }
 
+  /* cards informacao — posicionamento */
   .cards-informacao { gap: 22px; }
+  /* card info — posicionamento */
   .card-info { min-height: 76px; padding: 10px 12px; gap: 7px; }
-  .card-info span { font-size: 16px; }
-  .card-info strong { font-size: 18px; }
+  /* card info > trecho de texto — estética */
+  .card-info span { font-size: var(--texto-tamanho); }
+  /* card info > texto em negrito — estética */
+  .card-info strong { font-size: var(--texto-destaque-font-size-6); }
 
+  /* área código — posicionamento */
   .area-codigo { padding: 10px 16px; }
-  .area-codigo label { margin-bottom: 7px; font-size: 14px; }
-  .codigo-linha input { height: 36px; font-size: 14px; }
+  /* área código > nome acima do campo — posicionamento e estética */
+  .area-codigo label { margin-bottom: 7px; font-size: var(--rotulo-tamanho); }
+  /* código linha > caixa de texto — posicionamento e estética */
+  .codigo-linha input { height: 36px; font-size: var(--campo-tamanho); }
+  /* botão copiar — posicionamento */
   .botao-copiar { top: 4px; height: 28px; }
-  .codigo-demonstrativo { margin-top: 5px; font-size: 9px; }
-  .compensacao { font-size: 16px; }
+  /* código demonstrativo — posicionamento e estética */
+  .codigo-demonstrativo { margin-top: 5px; font-size: var(--texto-corrido-font-size-22); }
+  /* compensacao — estética */
+  .compensacao { font-size: var(--texto-tamanho); }
+  /* botão confirmar; botão voltar — posicionamento e estética */
   .botao-confirmar,.botao-voltar { height: 38px; font-size: 17px; }
 }
 
 /* Celulares/tablets estreitos continuam com fluxo natural e confortável. */
 @media (max-width: 560px) {
+  /* conteúdo — posicionamento */
   .conteudo { padding: 42px 16px 24px !important; }
+  /* área boleto — posicionamento */
   .area-boleto { width: 100%; }
-  .mensagem-sucesso { font-size: 18px; }
+  /* mensagem sucesso — estética */
+  .mensagem-sucesso { font-size: var(--texto-tamanho); }
+  /* email boleto; aviso email — estética */
   .email-boleto,.aviso-email { line-height: 1.45; }
+  /* cards informacao — posicionamento */
   .cards-informacao { gap: 14px; margin-top: 24px; }
+  /* área código — posicionamento e estética */
   .area-codigo {
     margin-top: 28px;
     padding: 16px 12px;
@@ -412,16 +578,20 @@ body{min-height:100vh;background:var(--cor-fundo);font-family:Arial,Helvetica,sa
     border-radius: 10px;
     background: rgba(255,255,255,.48);
   }
+  /* compensacao — posicionamento */
   .compensacao { margin-top: 26px; }
+  /* área de botões — posicionamento */
   .acoes { margin-top: 22px; gap: 10px; }
 }
 
 /* Ajuste final: mantém o redesign aprovado e reserva espaço real para os botões.
    Em alturas comuns de notebook, compacta apenas os blocos internos — não o espaçamento visual. */
 @media (min-width: 561px) {
+  /* conteúdo — posicionamento */
   .conteudo {
     padding-bottom: 14px !important;
   }
+  /* área boleto — posicionamento */
   .area-boleto {
     max-height: none;
     min-height: 0;
@@ -429,6 +599,7 @@ body{min-height:100vh;background:var(--cor-fundo);font-family:Arial,Helvetica,sa
     align-content: stretch;
     row-gap: clamp(10px, 1.7vh, 18px);
   }
+  /* área de botões — posicionamento */
   .acoes {
     min-height: 42px;
     flex-shrink: 0;
@@ -436,34 +607,48 @@ body{min-height:100vh;background:var(--cor-fundo);font-family:Arial,Helvetica,sa
   }
 }
 
+/* Ajustes para telas diferentes (responsivo): (min-width: 561px) and (max-height: 820px) */
 @media (min-width: 561px) and (max-height: 820px) {
+  /* conteúdo — posicionamento */
   .conteudo {
     padding-top: 18px !important;
     padding-bottom: 10px !important;
   }
+  /* área boleto — posicionamento */
   .area-boleto {
     row-gap: clamp(8px, 1.35vh, 12px);
   }
+  /* mensagem sucesso — posicionamento e estética */
   .mensagem-sucesso {
     min-height: 40px;
     padding: 7px 18px;
-    font-size: 19px;
+    font-size: var(--texto-corrido-font-size-24);
   }
+  /* cards informacao — posicionamento */
   .cards-informacao { gap: 26px; }
+  /* card info — posicionamento */
   .card-info {
     min-height: 82px;
     padding: 12px 14px;
     gap: 9px;
   }
+  /* área código — posicionamento */
   .area-codigo {
     padding: 11px 18px;
   }
+  /* área código > nome acima do campo — posicionamento */
   .area-codigo label { margin-bottom: 8px; }
+  /* código linha > caixa de texto — posicionamento */
   .codigo-linha input { height: 38px; }
+  /* botão copiar — posicionamento */
   .botao-copiar { top: 5px; height: 28px; }
+  /* código demonstrativo — posicionamento */
   .codigo-demonstrativo { margin-top: 5px; }
-  .compensacao { font-size: 17px; }
+  /* compensacao — estética */
+  .compensacao { font-size: var(--texto-tamanho); }
+  /* área de botões — posicionamento */
   .acoes { min-height: 38px; }
+  /* botão confirmar; botão voltar — posicionamento */
   .botao-confirmar,
   .botao-voltar { height: 38px; }
 }
@@ -474,11 +659,13 @@ body{min-height:100vh;background:var(--cor-fundo);font-family:Arial,Helvetica,sa
    integralmente em 100% de zoom.
    ========================================================= */
 @media (min-width: 561px) {
+  /* conteúdo — posicionamento */
   .conteudo {
     height: calc(100vh - 44px);
     padding-top: clamp(16px, 2.8vh, 28px) !important;
     padding-bottom: 10px !important;
   }
+  /* área boleto — posicionamento */
   .area-boleto {
     height: 100%;
     max-height: 100%;
@@ -486,24 +673,35 @@ body{min-height:100vh;background:var(--cor-fundo);font-family:Arial,Helvetica,sa
     align-content: space-between;
     row-gap: 8px;
   }
+  /* cards informacao — posicionamento */
   .cards-informacao { gap: 30px; }
+  /* card info — posicionamento */
   .card-info {
     min-height: 72px;
     height: 76px;
     padding: 9px 14px;
     gap: 6px;
   }
-  .card-info span { font-size: 17px; }
-  .card-info strong { font-size: 19px; }
+  /* card info > trecho de texto — estética */
+  .card-info span { font-size: var(--texto-tamanho); }
+  /* card info > texto em negrito — estética */
+  .card-info strong { font-size: var(--texto-destaque-font-size-5); }
+  /* área código — posicionamento */
   .area-codigo { padding: 9px 18px; }
+  /* área código > nome acima do campo — posicionamento */
   .area-codigo label { margin-bottom: 6px; }
+  /* código linha > caixa de texto — posicionamento */
   .codigo-linha input { height: 36px; }
+  /* botão copiar — posicionamento */
   .botao-copiar { top: 4px; height: 28px; }
+  /* código demonstrativo — posicionamento */
   .codigo-demonstrativo { margin-top: 4px; }
+  /* área de botões — posicionamento */
   .acoes {
     min-height: 40px;
     flex: 0 0 40px;
   }
+  /* botão confirmar; botão voltar — posicionamento */
   .botao-confirmar,
   .botao-voltar { height: 40px; }
 }
@@ -516,13 +714,16 @@ body{min-height:100vh;background:var(--cor-fundo);font-family:Arial,Helvetica,sa
    Mantém o espaçamento aprovado e deixa as ações integralmente visíveis.
    ========================================================= */
 @media (min-width: 561px) {
+  /* html; página inteira — posicionamento */
   html, body { height: 100%; overflow: hidden !important; }
+  /* conteúdo — posicionamento */
   .conteudo {
     height: calc(100dvh - 86px) !important;
     min-height: 0 !important;
     padding: clamp(12px, 2vh, 20px) 20px 10px !important;
     overflow: hidden !important;
   }
+  /* área boleto — posicionamento */
   .area-boleto {
     height: 100% !important;
     min-height: 0 !important;
@@ -531,16 +732,22 @@ body{min-height:100vh;background:var(--cor-fundo);font-family:Arial,Helvetica,sa
     align-content: space-between !important;
     row-gap: clamp(7px, 1.15vh, 12px) !important;
   }
+  /* cards informacao — posicionamento */
   .cards-informacao { gap: 30px !important; }
+  /* card info — posicionamento */
   .card-info {
     height: clamp(64px, 9.2vh, 74px) !important;
     min-height: 64px !important;
     padding: 7px 14px !important;
     gap: 5px !important;
   }
+  /* área código — posicionamento */
   .area-codigo { padding: 8px 18px !important; }
+  /* código linha > caixa de texto — posicionamento */
   .codigo-linha input { height: 34px !important; }
+  /* botão copiar — posicionamento */
   .botao-copiar { top: 3px !important; height: 28px !important; }
+  /* área de botões — posicionamento */
   .acoes {
     min-height: 48px !important;
     height: 48px !important;
@@ -549,6 +756,7 @@ body{min-height:100vh;background:var(--cor-fundo);font-family:Arial,Helvetica,sa
     flex-direction: row !important;
     gap: 18px !important;
   }
+  /* área de botões > botão confirmar; área de botões > botão voltar — posicionamento e estética */
   .acoes .botao-confirmar, .acoes .botao-voltar {
     width: 180px !important;
     height: 48px !important;
@@ -558,50 +766,77 @@ body{min-height:100vh;background:var(--cor-fundo);font-family:Arial,Helvetica,sa
   }
 }
 
+/* Ajustes para telas diferentes (responsivo): (min-width: 561px) and (max-height: 680px) */
 @media (min-width: 561px) and (max-height: 680px) {
+  /* conteúdo — posicionamento */
   .conteudo { padding-top: 8px !important; padding-bottom: 6px !important; }
+  /* área boleto — posicionamento */
   .area-boleto { row-gap: 5px !important; }
-  .mensagem-sucesso { min-height: 34px !important; padding: 5px 14px !important; font-size: 17px !important; }
-  .email-boleto, .aviso-email { font-size: 13px !important; }
+  /* mensagem sucesso — posicionamento e estética */
+  .mensagem-sucesso { min-height: 34px !important; padding: 5px 14px !important; font-size: var(--texto-tamanho) !important; }
+  /* email boleto; aviso email — estética */
+  .email-boleto, .aviso-email { font-size: var(--texto-tamanho) !important; }
+  /* card info — posicionamento */
   .card-info { height: 58px !important; min-height: 58px !important; padding: 5px 12px !important; gap: 3px !important; }
-  .card-info span { font-size: 15px !important; }
-  .card-info strong { font-size: 17px !important; }
+  /* card info > trecho de texto — estética */
+  .card-info span { font-size: var(--texto-tamanho) !important; }
+  /* card info > texto em negrito — estética */
+  .card-info strong { font-size: var(--texto-destaque-font-size-3) !important; }
+  /* área código — posicionamento */
   .area-codigo { padding: 6px 14px !important; }
-  .area-codigo label { margin-bottom: 4px !important; font-size: 13px !important; }
+  /* área código > nome acima do campo — posicionamento e estética */
+  .area-codigo label { margin-bottom: 4px !important; font-size: var(--rotulo-tamanho) !important; }
+  /* código linha > caixa de texto — posicionamento */
   .codigo-linha input { height: 31px !important; }
+  /* botão copiar — posicionamento */
   .botao-copiar { top: 2px !important; height: 27px !important; }
-  .codigo-demonstrativo { margin-top: 3px !important; font-size: 8px !important; }
-  .compensacao { font-size: 15px !important; }
+  /* código demonstrativo — posicionamento e estética */
+  .codigo-demonstrativo { margin-top: 3px !important; font-size: var(--texto-corrido-font-size-26) !important; }
+  /* compensacao — estética */
+  .compensacao { font-size: var(--texto-tamanho) !important; }
 }
 
 
 /* BOLETO: título centralizado com a mesma cor do hover da forma de pagamento. */
 .titulo-tipo-boleto {
   margin:0;
-  color:#E3A52F;
-  font-size:32px;
-  font-weight:500;
+  color:var(--texto-titulo-color);
+  font-size:var(--titulo-tamanho);
+  font-weight:var(--titulo-peso);
   line-height:1;
   text-align:center;
 }
+/* Ajustes para telas diferentes (responsivo): (min-width:561px) */
 @media (min-width:561px) {
+  /* área boleto — posicionamento */
   .area-boleto {
     grid-template-rows:auto auto auto auto auto auto auto auto !important;
     row-gap:clamp(5px,0.9vh,9px) !important;
   }
-  .titulo-tipo-boleto { font-size:30px; }
+  /* título tipo boleto — estética */
+  .titulo-tipo-boleto { font-size:var(--titulo-tamanho); }
 }
+/* Ajustes para telas diferentes (responsivo): (min-width:561px) and (max-height:760px) */
 @media (min-width:561px) and (max-height:760px) {
+  /* conteúdo — posicionamento */
   .conteudo { padding-top:6px !important; padding-bottom:5px !important; }
+  /* área boleto — posicionamento */
   .area-boleto { row-gap:4px !important; }
-  .titulo-tipo-boleto { font-size:26px; }
-  .mensagem-sucesso { min-height:32px !important; padding:4px 14px !important; font-size:16px !important; }
+  /* título tipo boleto — estética */
+  .titulo-tipo-boleto { font-size:var(--titulo-tamanho); }
+  /* mensagem sucesso — posicionamento e estética */
+  .mensagem-sucesso { min-height:32px !important; padding:4px 14px !important; font-size:var(--texto-tamanho) !important; }
+  /* card info — posicionamento */
   .card-info { height:54px !important; min-height:54px !important; }
+  /* área código — posicionamento */
   .area-codigo { padding:5px 14px !important; }
-  .compensacao { font-size:14px !important; }
+  /* compensacao — estética */
+  .compensacao { font-size:var(--texto-tamanho) !important; }
 }
+/* Ajustes para telas diferentes (responsivo): (max-width:560px) */
 @media (max-width:560px) {
-  .titulo-tipo-boleto { font-size:28px; margin-bottom:16px; }
+  /* título tipo boleto — posicionamento e estética */
+  .titulo-tipo-boleto { font-size:var(--titulo-tamanho-celular); margin-bottom:16px; }
 }
 
 
@@ -615,12 +850,15 @@ body{min-height:100vh;background:var(--cor-fundo);font-family:Arial,Helvetica,sa
   border-radius: 7px;
 }
 
+/* Ajustes para telas diferentes (responsivo): (min-width: 561px) */
 @media (min-width: 561px) {
+  /* conteúdo — posicionamento */
   .conteudo {
     height: calc(100dvh - 86px) !important;
     padding: 8px 20px 8px !important;
     overflow: hidden !important;
   }
+  /* área boleto — posicionamento */
   .area-boleto {
     width: min(720px, 100%) !important;
     height: 100% !important;
@@ -629,10 +867,12 @@ body{min-height:100vh;background:var(--cor-fundo);font-family:Arial,Helvetica,sa
     align-content: stretch !important;
     row-gap: 8px !important;
   }
+  /* título tipo boleto — posicionamento e estética */
   .titulo-tipo-boleto {
     margin: 8px 0 0 !important;
     line-height: 1 !important;
   }
+  /* boleto container — posicionamento */
   .boleto-container {
     min-height: 0;
     height: 100%;
@@ -643,28 +883,40 @@ body{min-height:100vh;background:var(--cor-fundo);font-family:Arial,Helvetica,sa
     row-gap: clamp(5px, .8vh, 9px);
     overflow: hidden;
   }
+  /* mensagem sucesso — posicionamento */
   .mensagem-sucesso { width: 100% !important; }
+  /* cards informacao; área código — posicionamento */
   .cards-informacao,
   .area-codigo { width: 100% !important; }
+  /* cards informacao — posicionamento */
   .cards-informacao { margin: 0 !important; }
+  /* email boleto; aviso email; compensacao e outros — posicionamento */
   .email-boleto,
   .aviso-email,
   .compensacao,
   .area-codigo,
   .acoes { margin-top: 0 !important; margin-bottom: 0 !important; }
+  /* área de botões — posicionamento */
   .acoes { align-self: end !important; }
 }
 
+/* Ajustes para telas diferentes (responsivo): (min-width: 561px) and (max-height: 760px) */
 @media (min-width: 561px) and (max-height: 760px) {
+  /* área boleto — posicionamento */
   .area-boleto { row-gap: 5px !important; }
-  .titulo-tipo-boleto { margin-top: 5px !important; font-size: 26px !important; }
+  /* título tipo boleto — posicionamento e estética */
+  .titulo-tipo-boleto { margin-top: 5px !important; font-size: var(--titulo-tamanho) !important; }
+  /* boleto container — posicionamento */
   .boleto-container { padding: 8px 22px 7px; row-gap: 3px; }
 }
 
+/* Ajustes para telas diferentes (responsivo): (max-width: 560px) */
 @media (max-width: 560px) {
+  /* boleto container — posicionamento */
   .boleto-container {
     padding: 18px 14px;
   }
+  /* título tipo boleto — posicionamento */
   .titulo-tipo-boleto {
     margin-top: 10px;
     margin-bottom: 12px;
@@ -675,6 +927,7 @@ body{min-height:100vh;background:var(--cor-fundo);font-family:Arial,Helvetica,sa
 .pagina-boleto .botao-confirmar {
   background:#E3A52F;
 }
+/* pagina boleto > botão confirmar > (mouse em cima); pagina boleto > botão confirmar > (foco pelo teclado) — estética */
 .pagina-boleto .botao-confirmar:hover,
 .pagina-boleto .botao-confirmar:focus-visible {
   background:#E3A52F;
@@ -687,6 +940,7 @@ body{min-height:100vh;background:var(--cor-fundo);font-family:Arial,Helvetica,sa
   border:2px solid #E3A52F;
   transition:background-color .18s ease,color .18s ease,box-shadow .18s ease;
 }
+/* pagina boleto > botão confirmar > (mouse em cima); pagina boleto > botão confirmar > (foco pelo teclado) — estética */
 .pagina-boleto .botao-confirmar:hover,
 .pagina-boleto .botao-confirmar:focus-visible {
   background:#E3A52F;
@@ -701,6 +955,7 @@ body{min-height:100vh;background:var(--cor-fundo);font-family:Arial,Helvetica,sa
   border: 2px solid #7FC866;    
   transition: background-color .2s ease, color .2s ease;
 }
+/* pagina boleto > botão confirmar > (mouse em cima); pagina boleto > botão confirmar > (foco pelo teclado) — estética */
 .pagina-boleto .botao-confirmar:hover,
 .pagina-boleto .botao-confirmar:focus-visible {
   background:var(--cor-verde-hover);

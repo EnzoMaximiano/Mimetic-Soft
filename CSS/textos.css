@@ -1,0 +1,233 @@
+/* ===== TEXTOS EM TELA (exceto botões e cabeçalho) =====
+   Edite apenas o valor depois dos dois-pontos.
+   Padrão baseado na tela de histórico do veículo. */
+
+:root {
+    /* ---------- PADRÃO ---------- */
+    --rotulo-cor: #4671FF; /* rotulo da caixa de texto (ex: CPF, Telefone) */
+    --rotulo-peso: 400; /* Espessura: rotulo */
+    --rotulo-tamanho: 16px; /* Tamanho dos nomes acima das caixas */
+    --subtitulo-cor: #4671FF; /* Cor: subtitulo */
+    --subtitulo-tamanho: 22px; /* Tamanho dos subtítulos */
+    --subtitulo-tamanho-celular: 20px; /* Tamanho dos subtítulos (até 900px) */
+    --texto-cor: #666666; /* Cor do texto corrido e dos valores */
+    --texto-fonte: Arial, Helvetica, sans-serif; /* Fonte de todo o site */
+    --texto-tamanho: 14px; /* Tamanho do texto corrido */
+    --titulo-cor: #4671FF; /* Cor: titulo */
+    --titulo-peso: 600; /* Espessura: titulo */
+    --titulo-tamanho: clamp(34px, 4.2vw, 46px); /* Tamanho dos títulos */
+    --titulo-tamanho-celular: clamp(27px, 8vw, 36px); /* Tamanho dos títulos (até 900px) */
+    --titulo-tamanho-mini: 27px; /* Tamanho dos títulos (até 400px) */
+
+    /* ---------- EXCEÇÕES (cores de estado, tamanhos especiais) ---------- */
+    /* tela-boleto.css: .titulo-tipo-boleto */
+    --texto-titulo-color: #E3A52F;
+    /* tela-cartao.css: .titulo-tipo-cartao.titulo-debito */
+    --texto-titulo-color-3: #3F6FB5;
+    /* tela-cartao.css: .titulo-tipo-cartao.titulo-credito */
+    --texto-titulo-color-4: #7555B7;
+    /* tela-pagamento-pix.css: .titulo-tipo-pix */
+    --texto-titulo-color-5: #32BCAD;
+    /* responsividade-global.css: body.pagina-cadastro-cliente .requisitos-senha strong
+       tela-cadastro-cliente.css: .requisitos-senha strong
+       tela-nova-senha.css: .requisitos strong */
+    --texto-destaque-font-size: 11px;
+    /* senha-visivel.css: .requisitos-senha strong */
+    --texto-destaque-font-size-2: 12px;
+    /* senha-visivel.css: .requisitos-senha strong */
+    --texto-destaque-font-weight: 600;
+    /* tela-boleto.css: .card-info strong
+       tela-pagamento.css: .total */
+    --texto-destaque-font-size-3: 17px;
+    /* tela-boleto.css: .card-info strong
+       tela-painel-gestao.css: .valor-principal */
+    --texto-destaque-font-weight-2: 400;
+    /* tela-boleto.css: .card-info strong */
+    --texto-destaque-font-size-4: 20px;
+    /* tela-boleto.css: .card-info strong
+       tela-pagamento-pix.css: .valor */
+    --texto-destaque-font-size-5: 19px;
+    /* tela-boleto.css: .card-info strong */
+    --texto-destaque-font-size-6: 18px;
+    /* tela-cartao.css: .total
+       tela-pagamento-pix.css: .valor */
+    --texto-destaque-font-size-7: 14px;
+    /* tela-cartao.css: .total */
+    --texto-destaque-font-weight-3: 700;
+    /* tela-nova-senha.css: .requisitos strong */
+    --texto-destaque-font-weight-4: 500;
+    /* tela-ordem-servico.css: .previsao strong */
+    --texto-destaque-color-5: #D8D8D8;
+    /* tela-ordem-servico.css: .previsao strong */
+    --texto-destaque-font-size-8: 58px;
+    /* tela-ordem-servico.css: .previsao strong */
+    --texto-destaque-letter-spacing: 2px;
+    /* tela-ordem-servico.css: .orcamento strong */
+    --texto-destaque-color-6: #4671FF;
+    /* tela-ordem-servico.css: .orcamento strong */
+    --texto-destaque-font-size-9: 44px;
+    /* tela-ordem-servico.css: .previsao strong */
+    --texto-destaque-font-size-10: 52px;
+    /* tela-ordem-servico.css: .orcamento strong */
+    --texto-destaque-font-size-11: 40px;
+    /* tela-ordem-servico.css: .previsao strong */
+    --texto-destaque-font-size-12: 47px;
+    /* tela-ordem-servico.css: .previsao strong */
+    --texto-destaque-font-size-13: clamp(38px, 14vw, 58px);
+    /* tela-painel-gestao.css: .valor-principal */
+    --texto-destaque-color-9: #000000;
+    /* tela-painel-gestao.css: .valor-principal */
+    --texto-destaque-font-size-14: clamp(44px, 5vw, 56px);
+    /* tela-painel-gestao.css: .valor-tempo */
+    --texto-destaque-font-size-15: clamp(39px, 4.5vw, 51px);
+    /* tela-painel-gestao.css: .valor-principal */
+    --texto-destaque-font-size-16: clamp(43px, 14vw, 55px);
+    /* tela-painel-gestao.css: .valor-tempo */
+    --texto-destaque-font-size-17: clamp(36px, 10.5vw, 49px);
+    /* responsividade-global.css: body.pagina-cadastro-cliente .requisitos-senha
+       tela-boleto.css: .copiado
+       tela-cadastro-cliente.css: .requisitos-senha
+       tela-cartao.css: .mensagem-obrigatorio
+       tela-historico-veiculo.css: .erro-texto
+       tela-nova-senha.css: .requisitos
+       tela-pagamento-pix.css: .expiracao */
+    --texto-corrido-font-size: 11px;
+    /* senha-visivel.css: .requisitos-senha span
+       tela-acompanhamento.css: .etapa.atual p
+       tela-cadastro-cliente.css: .erro-texto, .erro-senha
+       tela-login.css: .login-register p a
+       tela-nova-senha.css: .requisitos span.invalido
+       tela-nova-senha.css: .requisitos span.valido */
+    --texto-corrido-font-weight: 600;
+    /* senha-visivel.css: .requisitos-senha span.invalido
+       tela-nova-senha.css: .requisitos span.invalido */
+    --texto-corrido-color: #E53935;
+    /* senha-visivel.css: .requisitos-senha span.valido
+       tela-nova-senha.css: .requisitos span.valido */
+    --texto-corrido-color-2: #43A047;
+    /* tela-acompanhamento.css: .bandeira */
+    --texto-corrido-font-size-4: 50px;
+    /* tela-acompanhamento.css: .mensagem
+       tela-recuperar-senha.css: .introducao p */
+    --texto-corrido-font-size-5: 22px;
+    /* tela-acompanhamento.css: .bandeira */
+    --texto-corrido-font-size-7: 42px;
+    /* tela-acompanhamento.css: .carrinho */
+    --texto-corrido-font-size-8: 37px;
+    /* tela-acompanhamento.css: .etapa p */
+    --texto-corrido-color-3: #B8B8B8;
+    /* tela-acompanhamento.css: .carrinho */
+    --texto-corrido-font-size-9: 31px;
+    /* tela-acompanhamento.css: .mensagem */
+    --texto-corrido-font-size-10: clamp(18px, 1.6vw, 22px);
+    /* tela-acompanhamento.css: .bandeira */
+    --texto-corrido-font-size-11: 44px;
+    /* tela-acompanhamento.css: .carrinho */
+    --texto-corrido-font-size-13: 32px;
+    /* tela-acompanhamento.css: .bandeira */
+    --texto-corrido-font-size-14: 40px;
+    /* tela-acompanhamento.css: .etapa p */
+    --texto-corrido-font-size-15: clamp(14px, 4vw, 16px);
+    /* tela-acompanhamento.css: .bandeira */
+    --texto-corrido-font-size-16: 38px;
+    /* tela-acompanhamento.css: .mensagem */
+    --texto-corrido-font-size-17: clamp(16px, 4.5vw, 19px);
+    /* tela-boleto.css: .mensagem-sucesso
+       tela-boleto.css: .compensacao
+       tela-nova-senha.css: .introducao p
+       tela-recuperar-senha.css: .introducao p */
+    --texto-corrido-font-weight-2: 300;
+    /* tela-boleto.css: .copiado */
+    --texto-corrido-color-9: #7FC866;
+    /* tela-boleto.css: .copiado
+       tela-boleto.css: .codigo-demonstrativo */
+    --texto-corrido-font-size-20: 10px;
+    /* tela-boleto.css: .compensacao
+       tela-boleto.css: .mensagem-sucesso
+       tela-recuperar-senha.css: .introducao p */
+    --texto-corrido-font-size-21: 20px;
+    /* tela-boleto.css: .codigo-demonstrativo */
+    --texto-corrido-font-size-22: 9px;
+    /* tela-boleto.css: .mensagem-sucesso
+       tela-pagamento-pix.css: .instrucao-principal */
+    --texto-corrido-font-size-23: 21px;
+    /* tela-boleto.css: .card-info span
+       tela-boleto.css: .compensacao
+       tela-boleto.css: .mensagem-sucesso
+       tela-pagamento-pix.css: .instrucao-principal */
+    --texto-corrido-font-size-24: 19px;
+    /* tela-boleto.css: .codigo-demonstrativo */
+    --texto-corrido-font-size-26: 8px;
+    /* tela-cadastro-cliente.css: .asterisco
+       tela-cadastro-cliente.css: .erro-texto, .erro-senha
+       tela-cadastro-funcionario.css: .asterisco-obrigatorio
+       tela-cadastro-funcionario.css: .mensagem-obrigatorio
+       tela-cartao.css: .asterisco
+       tela-cartao.css: .mensagem-obrigatorio
+       tela-login.css: .input-box .icon
+       tela-nova-senha.css: .asterisco-obrigatorio
+       tela-nova-senha.css: .mensagem-obrigatorio
+       tela-ordem-servico.css: .asterisco-obrigatorio
+       tela-ordem-servico.css: .mensagem-obrigatorio
+       tela-pagamento.css: .erro-pagamento
+       tela-recuperar-senha.css: .asterisco-obrigatorio
+       tela-recuperar-senha.css: .mensagem-obrigatorio
+       tela-servicos-andamento.css: .ordem > span::before */
+    --texto-corrido-color-12: #c62828;
+    /* tela-cadastro-cliente.css: .asterisco
+       tela-cadastro-funcionario.css: .asterisco-obrigatorio
+       tela-cartao.css: .asterisco
+       tela-historico-veiculo.css: .asterisco
+       tela-historico-veiculo.css: .erro-texto
+       tela-nova-senha.css: .asterisco-obrigatorio
+       tela-ordem-servico.css: .asterisco-obrigatorio
+       tela-recuperar-senha.css: .asterisco-obrigatorio
+       tela-servicos-andamento.css: .ordem > span::before */
+    --texto-corrido-font-weight-3: 700;
+    /* tela-cadastro-funcionario.css: .mensagem-obrigatorio
+       tela-login.css: .esqueciSenha
+       tela-login.css: .login-register
+       tela-nova-senha.css: .mensagem-obrigatorio
+       tela-ordem-servico.css: .mensagem-obrigatorio
+       tela-recuperar-senha.css: .mensagem-obrigatorio */
+    --texto-corrido-font-weight-4: 500;
+    /* tela-login.css: .wrapper .iconeFechar */
+    --texto-corrido-font-size-27: 2em;
+    /* tela-login.css: .wrapper .iconeFechar
+       tela-login.css: .login-register
+       tela-login.css: .login-register p a */
+    --texto-corrido-color-13: #FFFFFF;
+    /* tela-login.css: .input-box .icon */
+    --texto-corrido-font-size-28: 1.2em;
+    /* tela-login.css: .esqueciSenha
+       tela-login.css: .login-register */
+    --texto-corrido-font-size-29: .9em;
+    /* tela-login.css: .esqueciSenha
+       tela-login.css: .esqueciSenha a */
+    --texto-corrido-color-14: #000000;
+    /* tela-nova-senha.css: .introducao p */
+    --texto-corrido-font-size-30: 24px;
+    /* tela-nova-senha.css: .requisitos span.valido */
+    --texto-corrido-color-15: #70B65A;
+    /* tela-ordem-servico.css: .orcamento span */
+    --texto-corrido-color-16: #D8D8D8;
+    /* tela-ordem-servico.css: .orcamento span */
+    --texto-corrido-font-size-31: 27px;
+    /* tela-ordem-servico.css: .orcamento span */
+    --texto-corrido-font-weight-5: bold;
+    /* tela-painel-gestao.css: .comparativo, .lista-dados */
+    --texto-corrido-font-size-32: clamp(13px, 3.8vw, 15px);
+    /* tela-principal.css: .card-atalho .icone */
+    --texto-corrido-color-18: currentColor;
+    /* tela-servicos-andamento.css: .ordem > span */
+    --texto-corrido-font-size-33: clamp(13px, 3.8vw, 16px);
+    /* tela-cadastro-cliente.css: body */
+    --texto-geral-color-3: #4671FF;
+}
+
+/* Nomes acima das caixas: vale também para telas que não definiam cor ou peso — estética */
+.campo label, .grupo-campo label {
+    color: var(--rotulo-cor);
+    font-size: var(--rotulo-tamanho);
+    font-weight: var(--rotulo-peso);
+}

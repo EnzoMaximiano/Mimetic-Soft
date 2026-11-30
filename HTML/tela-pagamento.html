@@ -23,10 +23,46 @@
     <section class="area-pagamento">
         <h2>COMO DESEJA PAGAR?</h2>
         <div class="formas-pagamento">
-            <button type="button" class="forma-pagamento pix" data-pagamento="PIX">PIX</button>
-            <button type="button" class="forma-pagamento debito" data-pagamento="DÉBITO">DÉBITO</button>
-            <button type="button" class="forma-pagamento credito" data-pagamento="CRÉDITO">CRÉDITO</button>
-            <button type="button" class="forma-pagamento boleto" data-pagamento="BOLETO">BOLETO</button>
+            <button type="button" class="forma-pagamento pix" data-pagamento="PIX">
+                <svg class="icone" width="40" height="40" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="3" width="7" height="7" rx="1"/>
+                    <rect x="14" y="3" width="7" height="7" rx="1"/>
+                    <rect x="3" y="14" width="7" height="7" rx="1"/>
+                    <path d="M14 14h3v3h-3zM21 14v.01M21 18v3h-3M14 21v.01"/>
+                </svg>
+                PIX
+            </button>
+            <button type="button" class="forma-pagamento debito" data-pagamento="DÉBITO">
+                <svg class="icone" width="40" height="40" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="2" y="5" width="20" height="14" rx="2"/>
+                    <rect x="5" y="9" width="4" height="3" rx="0.5"/>
+                    <line x1="5" y1="16" x2="11" y2="16"/>
+                    <polyline points="15 10 18 13 15 16"/>
+                </svg>
+                DÉBITO
+            </button>
+            <button type="button" class="forma-pagamento credito" data-pagamento="CRÉDITO">
+                <svg class="icone" width="40" height="40" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="2" y="5" width="20" height="14" rx="2"/>
+                    <line x1="2" y1="10" x2="22" y2="10"/>
+                    <line x1="6" y1="15" x2="10" y2="15"/>
+                </svg>
+                CRÉDITO
+            </button>
+            <button type="button" class="forma-pagamento boleto" data-pagamento="BOLETO">
+                <svg class="icone" width="40" height="40" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 5v14M7 5v14M10 5v14M14 5v14M18 5v14M21 5v14"/>
+                </svg>
+                BOLETO
+            </button>
         </div>
         <p class="erro-pagamento" id="erro-pagamento">Selecione uma forma de pagamento.</p>
     </section>

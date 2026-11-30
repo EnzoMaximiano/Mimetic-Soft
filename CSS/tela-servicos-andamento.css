@@ -1,3 +1,8 @@
+/* Estética editável: altere os valores nestes arquivos */
+@import url("fundo.css");
+@import url("cards.css");
+@import url("textos.css");
+
 /* =========================================================
    CORES PRINCIPAIS - MIMETIC SOFT
    ========================================================= */
@@ -12,10 +17,12 @@
     --cor-menu-hover: rgba(255, 255, 255, 0.16);
 }
 
+/* todos os elementos — posicionamento */
 * {
     box-sizing: border-box;
 }
 
+/* html; página inteira — posicionamento */
 html,
 body {
     width: 100%;
@@ -24,11 +31,12 @@ body {
     overflow-x: hidden;
 }
 
+/* página inteira — posicionamento e estética */
 body {
     min-height: 100vh;
-    background: var(--cor-fundo);
-    color: var(--cor-texto);
-    font-family: Arial, Helvetica, sans-serif;
+    background: var(--fundo-site);
+    color: var(--texto-cor);
+    font-family: var(--texto-fonte);
 }
 
 /* =========================================================
@@ -48,6 +56,7 @@ body {
     border-radius: 0 0 12px 12px;
 }
 
+/* logo — posicionamento e estética */
 .logo {
     position: absolute;
     z-index: 2;
@@ -58,6 +67,7 @@ body {
     object-fit: contain;
 }
 
+/* cabeçalho > título do cabeçalho — posicionamento e estética */
 .cabecalho h1 {
     margin: 0;
     color: var(--cor-branco);
@@ -65,6 +75,7 @@ body {
     line-height: 1;
 }
 
+/* menu funcionário — posicionamento e estética */
 .menu-funcionario {
     border: 0;
     border-radius: 8px;
@@ -77,6 +88,7 @@ body {
     transition: background-color .2s ease;
 }
 
+/* menu funcionário > (mouse em cima); menu funcionário > (foco pelo teclado) — estética */
 .menu-funcionario:hover,
 .menu-funcionario:focus-visible {
     background: var(--cor-menu-hover);
@@ -90,19 +102,22 @@ body {
     padding: 26px 36px 34px;
 }
 
+/* serviços — posicionamento e estética */
 .servicos {
     width: min(100%, 1280px);
     margin: 0 auto;
     text-align: center;
 }
 
+/* serviços > título — posicionamento e estética */
 .servicos h2 {
     margin: 0 0 4px;
-    color: var(--cor-vermelho);
-    font-size: clamp(28px, 3vw, 35px);
-    font-weight: 500;
+    color: var(--titulo-cor);
+    font-size: var(--titulo-tamanho);
+    font-weight: var(--titulo-peso);
 }
 
+/* tabela serviços — posicionamento e estética */
 .tabela-servicos {
     position: relative;
     display: grid;
@@ -112,30 +127,34 @@ body {
     min-height: 370px;
     margin: 0 auto 16px;
     overflow: hidden;
-    background: var(--cor-branco);
-    border-radius: 17px;
+    background: var(--card-fundo);
+    border-radius: var(--card-arredondamento);
     text-align: left;
 }
 
+/* cabeçalho coluna — posicionamento e estética */
 .cabecalho-coluna {
     position: relative;
     z-index: 2;
     padding: 7px 10px;
-    font-size: clamp(17px, 1.7vw, 22px);
-    font-weight: 300;
+    font-size: var(--rotulo-tamanho);
+    font-weight: var(--rotulo-peso);
     white-space: nowrap;
 }
 
+/* cabeçalho coluna > (not) > coluna conclusao — estética */
 .cabecalho-coluna:not(.coluna-conclusao) {
     border-right: 1px solid var(--cor-linha);
 }
 
+/* coluna conclusao — estética */
 .coluna-conclusao {
     background: var(--cor-verde);
     text-align: center;
     border-radius: 9px 9px 0 0;
 }
 
+/* lista ordens — posicionamento e estética */
 .lista-ordens {
     grid-column: 1 / -1;
     grid-row: 2;
@@ -149,14 +168,16 @@ body {
     grid-template-columns: 16% 13% 23% 21% 27%;
     min-height: 62px;
     align-items: center;
-    border-bottom: 1px solid #dedede;
+    border-bottom: var(--card-border-bottom);
 }
 
+/* ordem > trecho de texto — posicionamento */
 .ordem > span {
     padding: 10px;
     overflow-wrap: anywhere;
 }
 
+/* botão voltar — posicionamento e estética */
 .botao-voltar {
     min-width: 188px;
     min-height: 68px;
@@ -171,12 +192,14 @@ body {
     transition: background-color .2s ease, color .2s ease, transform .15s ease;
 }
 
+/* botão voltar > (mouse em cima); botão voltar > (foco pelo teclado) — estética */
 .botao-voltar:hover,
 .botao-voltar:focus-visible {
     background: var(--cor-vermelho);
     color: var(--cor-branco);
 }
 
+/* botão voltar > (clicado) — posicionamento */
 .botao-voltar:active {
     transform: scale(.98);
 }
@@ -185,27 +208,33 @@ body {
    RESPONSIVIDADE - MONITOR / NOTEBOOK / TABLET
    ========================================================= */
 @media (max-width: 1100px) {
+    /* cabeçalho — posicionamento */
     .cabecalho {
         width: calc(100% - 40px);
         margin-top: 20px;
     }
 
+    /* tabela serviços — posicionamento */
     .tabela-servicos {
         width: 96%;
         grid-template-columns: 17% 14% 23% 20% 26%;
     }
 
+    /* lista ordens; ordem — posicionamento */
     .lista-ordens,
     .ordem {
         grid-template-columns: 17% 14% 23% 20% 26%;
     }
 
+    /* cabeçalho coluna — estética */
     .cabecalho-coluna {
-        font-size: 16px;
+        font-size: var(--rotulo-tamanho);
     }
 }
 
+/* Ajustes para telas diferentes (responsivo): (max-width: 820px) */
 @media (max-width: 820px) {
+    /* cabeçalho — posicionamento */
     .cabecalho {
         width: calc(100% - 20px);
         height: 64px;
@@ -214,6 +243,7 @@ body {
         margin-top: 10px;
     }
 
+    /* logo — posicionamento */
     .logo {
         left: 10px;
         top: -8px;
@@ -221,14 +251,17 @@ body {
         height: 80px;
     }
 
+    /* cabeçalho > título do cabeçalho — estética */
     .cabecalho h1 {
         font-size: 25px;
     }
 
+    /* menu funcionário — estética */
     .menu-funcionario {
         font-size: 14px;
     }
 
+    /* conteúdo — posicionamento */
     .conteudo {
         padding: 28px 18px;
     }
@@ -240,14 +273,17 @@ body {
    sem criar barra de rolagem horizontal.
    ========================================================= */
 @media (max-width: 700px) {
+    /* cabeçalho — posicionamento */
     .cabecalho {
         padding-left: 70px;
     }
 
+    /* cabeçalho > título do cabeçalho — estética */
     .cabecalho h1 {
         font-size: clamp(18px, 5.5vw, 24px);
     }
 
+    /* menu funcionário — posicionamento e estética */
     .menu-funcionario {
         max-width: 42%;
         padding: 7px 4px;
@@ -255,15 +291,18 @@ body {
         white-space: nowrap;
     }
 
+    /* conteúdo — posicionamento */
     .conteudo {
         padding: 30px 12px 28px;
     }
 
+    /* serviços > título — posicionamento e estética */
     .servicos h2 {
         margin-bottom: 18px;
-        font-size: clamp(24px, 7vw, 30px);
+        font-size: var(--titulo-tamanho-celular);
     }
 
+    /* tabela serviços — posicionamento e estética */
     .tabela-servicos {
         display: block;
         width: min(100%, 480px);
@@ -273,10 +312,12 @@ body {
         overflow: visible;
     }
 
+    /* cabeçalho coluna — posicionamento */
     .cabecalho-coluna {
         display: none;
     }
 
+    /* lista ordens — posicionamento e estética */
     .lista-ordens {
         min-height: 390px;
         padding: 14px;
@@ -284,6 +325,7 @@ body {
         border-radius: 16px;
     }
 
+    /* ordem — posicionamento e estética */
     .ordem {
         display: grid;
         grid-template-columns: 1fr;
@@ -291,29 +333,37 @@ body {
         min-height: 0;
         margin-bottom: 14px;
         padding: 12px;
-        background: #fafafa;
-        border: 1px solid #ddd;
-        border-radius: 12px;
+        background: var(--card-fundo);
+        border: var(--card-borda);
+        border-radius: var(--card-arredondamento-celular);
     }
 
+    /* ordem > trecho de texto — posicionamento */
     .ordem > span {
         padding: 2px 0;
     }
 
+    /* ordem > trecho de texto > (detalhe antes) — posicionamento e estética */
     .ordem > span::before {
         display: inline-block;
         min-width: 104px;
         margin-right: 6px;
-        color: var(--cor-vermelho);
-        font-weight: 700;
+        color: var(--texto-corrido-color-12);
+        font-weight: var(--texto-corrido-font-weight-3);
     }
 
+    /* ordem > cliente > (detalhe antes) — estética */
     .ordem .cliente::before { content: "Cliente:"; }
+    /* ordem > placa > (detalhe antes) — estética */
     .ordem .placa::before { content: "Placa:"; }
+    /* ordem > chassi > (detalhe antes) — estética */
     .ordem .chassi::before { content: "Nº Chassi:"; }
+    /* ordem > status > (detalhe antes) — estética */
     .ordem .status::before { content: "Status:"; }
+    /* ordem > conclusao > (detalhe antes) — estética */
     .ordem .conclusao::before { content: "Conclusão:"; }
 
+    /* botão voltar — posicionamento e estética */
     .botao-voltar {
         min-width: 160px;
         min-height: 58px;
@@ -321,36 +371,45 @@ body {
     }
 }
 
+/* Ajustes para telas diferentes (responsivo): (max-width: 420px) */
 @media (max-width: 420px) {
+    /* cabeçalho — posicionamento */
     .cabecalho {
         padding-left: 58px;
         padding-right: 5px;
     }
 
+    /* logo — posicionamento */
     .logo {
         left: 6px;
         width: 46px;
         height: 66px;
     }
 
+    /* cabeçalho > título do cabeçalho — estética */
     .cabecalho h1 {
         font-size: 17px;
     }
 
+    /* menu funcionário — estética */
     .menu-funcionario {
         font-size: 10px;
     }
 }
 
+/* Ajustes para telas diferentes (responsivo): (max-width: 340px) */
 @media (max-width: 340px) {
+    /* cabeçalho > título do cabeçalho — estética */
     .cabecalho h1 {
         font-size: 14px;
     }
 
+    /* menu funcionário — estética */
     .menu-funcionario {
         font-size: 9px;
     }
 
+    /* lista ordens — posicionamento */
     .lista-ordens {
         padding: 10px;
     }
@@ -362,6 +421,7 @@ body {
    Linhas reais e inteiras, sem efeito picotado.
    ========================================================= */
 @media (min-width: 701px) {
+    /* tabela serviços > (detalhe depois) — posicionamento e estética */
     .tabela-servicos::after {
         content: "";
         position: absolute;
@@ -380,11 +440,13 @@ body {
         border-right: 0;
     }
 
+    /* lista ordens — posicionamento */
     .lista-ordens {
         position: relative;
         z-index: 2;
     }
 
+    /* ordem — posicionamento */
     .ordem {
         position: relative;
         z-index: 2;
@@ -393,6 +455,7 @@ body {
 
 /* Mantém as divisórias alinhadas com as larguras usadas em notebook. */
 @media (min-width: 701px) and (max-width: 1100px) {
+    /* tabela serviços > (detalhe depois) — estética */
     .tabela-servicos::after {
         background:
             linear-gradient(var(--cor-linha), var(--cor-linha)) 17% 0 / 1px 100% no-repeat,
@@ -411,24 +474,28 @@ body {
 
 /* Tablet / notebook pequeno */
 @media (min-width: 701px) and (max-width: 900px) {
+    /* conteúdo — posicionamento */
     .conteudo {
         padding-left: 14px;
         padding-right: 14px;
     }
 
+    /* tabela serviços — posicionamento */
     .tabela-servicos {
         width: 100%;
     }
 
+    /* cabeçalho coluna — posicionamento e estética */
     .cabecalho-coluna {
         padding-left: 6px;
         padding-right: 6px;
-        font-size: clamp(13px, 1.8vw, 16px);
+        font-size: var(--rotulo-tamanho);
     }
 }
 
 /* CELULAR */
 @media (max-width: 700px) {
+    /* html; página inteira — posicionamento */
     html,
     body {
         width: 100%;
@@ -436,6 +503,7 @@ body {
         overflow-x: hidden !important;
     }
 
+    /* página inteira — posicionamento */
     body {
         min-height: 100svh;
     }
@@ -450,6 +518,7 @@ body {
         gap: 6px;
     }
 
+    /* logo — posicionamento */
     .logo {
         left: 7px;
         top: -5px;
@@ -457,6 +526,7 @@ body {
         height: 69px;
     }
 
+    /* cabeçalho > título do cabeçalho — posicionamento e estética */
     .cabecalho h1 {
         flex: 1;
         min-width: 0;
@@ -464,6 +534,7 @@ body {
         white-space: nowrap;
     }
 
+    /* menu funcionário — posicionamento e estética */
     .menu-funcionario {
         flex: 0 1 auto;
         max-width: 43%;
@@ -474,19 +545,22 @@ body {
         white-space: nowrap;
     }
 
+    /* conteúdo — posicionamento */
     .conteudo {
         width: 100%;
         padding: 27px 12px 24px;
     }
 
+    /* serviços — posicionamento */
     .servicos {
         width: 100%;
         max-width: 520px;
     }
 
+    /* serviços > título — posicionamento e estética */
     .servicos h2 {
         margin: 0 0 16px;
-        font-size: clamp(23px, 7vw, 29px);
+        font-size: var(--titulo-tamanho-celular);
         line-height: 1.1;
     }
 
@@ -501,8 +575,8 @@ body {
         margin: 0 auto 20px;
         padding: 0;
         overflow: hidden;
-        background: var(--cor-branco);
-        border-radius: 15px;
+        background: var(--card-fundo);
+        border-radius: var(--card-arredondamento-celular);
     }
 
     /* Remove completamente o desenho das colunas no mobile. */
@@ -511,10 +585,12 @@ body {
         content: none !important;
     }
 
+    /* cabeçalho coluna — posicionamento */
     .cabecalho-coluna {
         display: none !important;
     }
 
+    /* lista ordens — posicionamento e estética */
     .lista-ordens {
         display: flex;
         flex-direction: column;
@@ -534,12 +610,13 @@ body {
         min-height: auto;
         margin: 0;
         padding: 13px 14px;
-        background: #FAFAFA;
-        border: 1px solid #DEDEDE;
-        border-radius: 11px;
+        background: var(--card-fundo);
+        border: var(--card-borda);
+        border-radius: var(--card-arredondamento-celular);
         text-align: left;
     }
 
+    /* ordem > trecho de texto — posicionamento e estética */
     .ordem > span {
         display: grid;
         grid-template-columns: minmax(92px, 34%) 1fr;
@@ -548,23 +625,30 @@ body {
         width: 100%;
         padding: 3px 0;
         overflow-wrap: anywhere;
-        font-size: clamp(13px, 3.8vw, 16px);
+        font-size: var(--texto-corrido-font-size-33);
         line-height: 1.3;
     }
 
+    /* ordem > trecho de texto > (detalhe antes) — posicionamento e estética */
     .ordem > span::before {
         min-width: 0 !important;
         margin: 0 !important;
-        color: var(--cor-vermelho);
-        font-weight: 700;
+        color: var(--texto-corrido-color-12);
+        font-weight: var(--texto-corrido-font-weight-3);
     }
 
+    /* ordem > cliente > (detalhe antes) — estética */
     .ordem .cliente::before { content: "Cliente:"; }
+    /* ordem > placa > (detalhe antes) — estética */
     .ordem .placa::before { content: "Placa:"; }
+    /* ordem > chassi > (detalhe antes) — estética */
     .ordem .chassi::before { content: "Nº Chassi:"; }
+    /* ordem > status > (detalhe antes) — estética */
     .ordem .status::before { content: "Status:"; }
+    /* ordem > conclusao > (detalhe antes) — estética */
     .ordem .conclusao::before { content: "Conclusão:"; }
 
+    /* botão voltar — posicionamento e estética */
     .botao-voltar {
         width: min(52vw, 180px);
         min-width: 145px;
@@ -576,35 +660,42 @@ body {
 
 /* Celulares menores */
 @media (max-width: 420px) {
+    /* cabeçalho — posicionamento */
     .cabecalho {
         padding-left: 57px;
         padding-right: 4px;
     }
 
+    /* logo — posicionamento */
     .logo {
         left: 5px;
         width: 46px;
         height: 64px;
     }
 
+    /* cabeçalho > título do cabeçalho — estética */
     .cabecalho h1 {
         font-size: clamp(14px, 4.5vw, 18px);
     }
 
+    /* menu funcionário — posicionamento e estética */
     .menu-funcionario {
         max-width: 41%;
         font-size: clamp(8px, 2.5vw, 10px);
     }
 
+    /* conteúdo — posicionamento */
     .conteudo {
         padding-left: 9px;
         padding-right: 9px;
     }
 
+    /* lista ordens — posicionamento */
     .lista-ordens {
         padding: 10px;
     }
 
+    /* ordem — posicionamento */
     .ordem {
         padding: 11px;
     }
@@ -612,30 +703,36 @@ body {
 
 /* 320px: evita qualquer estouro do cabeçalho e dos cartões */
 @media (max-width: 350px) {
+    /* cabeçalho — posicionamento */
     .cabecalho {
         padding-left: 52px;
     }
 
+    /* logo — posicionamento */
     .logo {
         width: 42px;
     }
 
+    /* cabeçalho > título do cabeçalho — estética */
     .cabecalho h1 {
         font-size: 13px;
     }
 
+    /* menu funcionário — posicionamento e estética */
     .menu-funcionario {
         max-width: 39%;
         font-size: 8px;
     }
 
+    /* serviços > título — estética */
     .servicos h2 {
-        font-size: 22px;
+        font-size: var(--titulo-tamanho-mini);
     }
 
+    /* ordem > trecho de texto — posicionamento e estética */
     .ordem > span {
         grid-template-columns: 82px 1fr;
-        font-size: 13px;
+        font-size: var(--texto-tamanho);
     }
 }
 
@@ -646,6 +743,7 @@ body {
    visíveis como cabeçalho, mas reorganizados verticalmente.
    ========================================================= */
 @media (max-width: 700px) {
+    /* tabela serviços — posicionamento e estética */
     .tabela-servicos {
         display: grid !important;
         grid-template-columns: 1fr !important;
@@ -653,8 +751,8 @@ body {
         width: min(100%, 500px) !important;
         margin: 0 auto 20px;
         overflow: hidden;
-        background: var(--cor-branco);
-        border-radius: 15px;
+        background: var(--card-fundo);
+        border-radius: var(--card-arredondamento-celular);
     }
 
     /* No mobile, os títulos da tabela voltam a aparecer. */
@@ -669,28 +767,33 @@ body {
         border: 0 !important;
         border-bottom: 1px solid #D4D4D4 !important;
         background: var(--cor-branco);
-        color: var(--cor-texto);
-        font-size: clamp(16px, 4.5vw, 19px);
+        color: var(--rotulo-cor);
+        font-size: var(--rotulo-tamanho);
         text-align: left;
         white-space: normal;
     }
 
+    /* coluna cliente — posicionamento */
     .coluna-cliente {
         grid-row: 1;
     }
 
+    /* coluna placa — posicionamento */
     .coluna-placa {
         grid-row: 2;
     }
 
+    /* coluna chassi — posicionamento */
     .coluna-chassi {
         grid-row: 3;
     }
 
+    /* coluna status — posicionamento */
     .coluna-status {
         grid-row: 4;
     }
 
+    /* coluna conclusao — posicionamento e estética */
     .coluna-conclusao {
         grid-row: 5;
         justify-content: center;
@@ -716,12 +819,14 @@ body {
 
 /* Celulares pequenos */
 @media (max-width: 380px) {
+    /* cabeçalho coluna — posicionamento e estética */
     .cabecalho-coluna {
         min-height: 44px;
         padding: 9px 13px;
-        font-size: 15px;
+        font-size: var(--rotulo-tamanho);
     }
 
+    /* coluna conclusao — posicionamento */
     .coluna-conclusao {
         min-height: 48px;
     }
@@ -734,11 +839,13 @@ body {
    área visível (aproximadamente 6 ordens no desktop).
    ========================================================= */
 @media (min-width: 701px) {
+    /* tabela serviços — posicionamento */
     .tabela-servicos {
         grid-template-rows: 40px 372px;
         min-height: 412px;
     }
 
+    /* lista ordens — posicionamento e estética */
     .lista-ordens {
         min-height: 0;
         height: 372px;
@@ -753,15 +860,18 @@ body {
         width: 8px;
     }
 
+    /* lista ordens > (-webkit-scrollbar-track) — estética */
     .lista-ordens::-webkit-scrollbar-track {
         background: transparent;
     }
 
+    /* lista ordens > (-webkit-scrollbar-thumb) — estética */
     .lista-ordens::-webkit-scrollbar-thumb {
         background: #c7c7c7;
         border-radius: 999px;
     }
 
+    /* lista ordens > (-webkit-scrollbar-thumb) > (mouse em cima) — estética */
     .lista-ordens::-webkit-scrollbar-thumb:hover {
         background: #a9a9a9;
     }
@@ -770,6 +880,7 @@ body {
 /* No celular a rolagem também fica restrita ao quadro quando
    houver muitos cartões, sem criar barra horizontal. */
 @media (max-width: 700px) {
+    /* lista ordens — posicionamento */
     .lista-ordens {
         max-height: 62vh;
         overflow-y: auto;
@@ -783,6 +894,7 @@ body {
    lista interna das ordens pode rolar quando necessário.
    ========================================================= */
 @media (min-width: 701px) {
+    /* html; página inteira — posicionamento */
     html,
     body {
         height: 100%;
@@ -790,16 +902,19 @@ body {
         overflow: hidden !important;
     }
 
+    /* página inteira — posicionamento */
     body {
         height: 100vh;
         height: 100dvh;
     }
 
+    /* conteúdo — posicionamento */
     .conteudo {
         max-height: calc(100dvh - 86px);
         overflow: hidden !important;
     }
 
+    /* lista ordens — posicionamento */
     .lista-ordens {
         overflow-y: auto !important;
         overflow-x: hidden !important;
@@ -809,6 +924,7 @@ body {
 /* Em celular, preserva a rolagem da página quando necessária
    para que nenhum conteúdo seja cortado. */
 @media (max-width: 700px) {
+    /* html; página inteira — posicionamento */
     html,
     body {
         height: auto;
@@ -832,12 +948,14 @@ body {
     gap: 6px;
 }
 
+/* coluna área de botões registro > conclusao — posicionamento e estética */
 .coluna-acoes-registro .conclusao {
     width: 100%;
     text-align: center;
-    font-size: 14px;
+    font-size: var(--texto-tamanho);
 }
 
+/* área de botões registro — posicionamento */
 .acoes-registro {
     width: 100%;
     display: flex;
@@ -847,6 +965,7 @@ body {
     flex-wrap: wrap;
 }
 
+/* botão pdf registro; botão pagar registro; botão concluir registro e outros — posicionamento e estética */
 .botao-pdf-registro,
 .botao-pagar-registro,
 .botao-concluir-registro,
@@ -869,12 +988,14 @@ body {
     box-sizing: border-box;
 }
 
+/* botão pdf registro — estética */
 .botao-pdf-registro {
     border: 1px solid #5f8f50;
     background: #a4d98f;
     color: #24431d;
 }
 
+/* botão pdf registro > (mouse em cima); botão pdf registro > (foco pelo teclado) — estética */
 .botao-pdf-registro:hover,
 .botao-pdf-registro:focus-visible {
     background: #8dca75;
@@ -892,12 +1013,14 @@ body {
     transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
 }
 
+/* botão pagar registro > (detalhe antes) — estética */
 .botao-pagar-registro::before {
     content: "\2713";
     font-size: 12px;
     line-height: 1;
 }
 
+/* botão pagar registro > (mouse em cima); botão pagar registro > (foco pelo teclado) — posicionamento e estética */
 .botao-pagar-registro:hover,
 .botao-pagar-registro:focus-visible {
     background: linear-gradient(180deg, #1976d2 0%, #0d47a1 100%);
@@ -905,33 +1028,39 @@ body {
     transform: translateY(-1px);
 }
 
+/* botão pagar registro > (foco pelo teclado) — estética */
 .botao-pagar-registro:focus-visible {
     outline: 2px solid #90caf9;
     outline-offset: 2px;
 }
 
+/* botão pagar registro > (clicado) — posicionamento e estética */
 .botao-pagar-registro:active {
     transform: translateY(0);
     box-shadow: 0 1px 3px rgba(21, 101, 192, .4);
 }
 
+/* botão concluir registro — estética */
 .botao-concluir-registro {
     border: 1px solid #2e7d32;
     background: #2e7d32;
     color: #fff;
 }
 
+/* botão concluir registro > (mouse em cima); botão concluir registro > (foco pelo teclado) — estética */
 .botao-concluir-registro:hover,
 .botao-concluir-registro:focus-visible {
     background: #1b5e20;
 }
 
+/* botão cancelar registro — estética */
 .botao-cancelar-registro {
     border: 1px solid var(--cor-vermelho);
     background: transparent;
     color: var(--cor-vermelho);
 }
 
+/* botão cancelar registro > (mouse em cima); botão cancelar registro > (foco pelo teclado) — estética */
 .botao-cancelar-registro:hover,
 .botao-cancelar-registro:focus-visible {
     background: var(--cor-vermelho);
@@ -949,16 +1078,20 @@ body {
     padding: 7px 10px;
 }
 
+/* Ajustes para telas diferentes (responsivo): (max-width: 700px) */
 @media (max-width: 700px) {
+    /* coluna área de botões registro — posicionamento */
     .coluna-acoes-registro {
         align-items: stretch;
         padding: 5px 0 0;
     }
 
+    /* coluna área de botões registro > conclusao — estética */
     .coluna-acoes-registro .conclusao {
         text-align: left;
     }
 
+    /* área de botões registro — posicionamento */
     .acoes-registro {
         justify-content: flex-start;
     }
@@ -969,6 +1102,7 @@ body {
    Mantém todas as demais responsividades já aprovadas.
    ========================================================= */
 @media (min-width: 744px) and (max-width: 790px) and (orientation: portrait) {
+    /* cabeçalho — posicionamento */
     .cabecalho {
         width: calc(100% - 20px);
         padding-left: 82px;
@@ -976,6 +1110,7 @@ body {
         gap: 8px;
     }
 
+    /* cabeçalho > título do cabeçalho — posicionamento e estética */
     .cabecalho h1 {
         flex: 1 1 auto;
         min-width: 0;
@@ -983,6 +1118,7 @@ body {
         white-space: nowrap;
     }
 
+    /* menu funcionário — posicionamento e estética */
     .menu-funcionario {
         flex: 0 1 36%;
         max-width: 36%;
@@ -994,17 +1130,20 @@ body {
         white-space: nowrap;
     }
 
+    /* conteúdo — posicionamento */
     .conteudo {
         padding: 24px 10px 20px;
     }
 
+    /* serviços — posicionamento */
     .servicos {
         width: 100%;
         max-width: 100%;
     }
 
+    /* serviços > título — estética */
     .servicos h2 {
-        font-size: 29px;
+        font-size: var(--titulo-tamanho-celular);
     }
 
     /* Dá mais espaço à coluna da direita, onde ficam conclusão e ações. */
@@ -1013,11 +1152,13 @@ body {
         grid-template-columns: 15% 12% 21% 18% 34%;
     }
 
+    /* tabela serviços — posicionamento */
     .tabela-servicos {
         width: 100%;
         max-width: 100%;
     }
 
+    /* tabela serviços > (detalhe depois) — estética */
     .tabela-servicos::after {
         background:
             linear-gradient(var(--cor-linha), var(--cor-linha)) 15% 0 / 1px 100% no-repeat,
@@ -1026,32 +1167,38 @@ body {
             linear-gradient(var(--cor-linha), var(--cor-linha)) 66% 0 / 1px 100% no-repeat;
     }
 
+    /* cabeçalho coluna — posicionamento e estética */
     .cabecalho-coluna {
         padding-left: 5px;
         padding-right: 5px;
-        font-size: 13px;
+        font-size: var(--rotulo-tamanho);
     }
 
+    /* ordem > trecho de texto — posicionamento e estética */
     .ordem > span {
         padding: 8px 6px;
-        font-size: 13px;
+        font-size: var(--texto-tamanho);
     }
 
+    /* coluna área de botões registro — posicionamento */
     .coluna-acoes-registro {
         padding: 5px 6px;
         gap: 5px;
     }
 
+    /* coluna área de botões registro > conclusao — posicionamento e estética */
     .coluna-acoes-registro .conclusao {
-        font-size: 12px;
+        font-size: var(--texto-tamanho);
         overflow-wrap: anywhere;
     }
 
+    /* área de botões registro — posicionamento */
     .acoes-registro {
         gap: 5px;
         flex-wrap: wrap;
     }
 
+    /* botão pdf registro; botão pagar registro; botão concluir registro e outros — posicionamento e estética */
     .botao-pdf-registro,
     .botao-pagar-registro,
     .botao-concluir-registro,
@@ -1060,6 +1207,7 @@ body {
         font-size: 10px;
     }
 
+    /* botão voltar — posicionamento e estética */
     .botao-voltar {
         min-width: 160px;
         min-height: 58px;

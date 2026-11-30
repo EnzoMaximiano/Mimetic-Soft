@@ -1,0 +1,12 @@
+/* ===== FUNDO GERAL DO SITE =====
+   Edite apenas o valor depois dos dois-pontos.
+*/
+
+:root {
+    /* ---------- PADRÃO ---------- */
+    --fundo-site: #EFEFEF; /* Fundo de todas as telas */
+}
+
+:root {
+    --fundo-site-light: #EFEFEF; /* Fundo de todas as telas no Modo Claro */
+}

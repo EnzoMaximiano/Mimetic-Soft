@@ -1,0 +1,16 @@
+/* ===== CARDS (caixas brancas atrás do texto) =====
+   Edite apenas o valor depois dos dois-pontos.
+   Padrão baseado na tela de histórico do veículo. */
+
+:root {
+    /* ---------- PADRÃO ---------- */
+    --card-arredondamento: 12px; /* Cantos dos cards */
+    --card-arredondamento-celular: 12px; /* Cantos dos cards (até 900px) */
+    --card-borda: none; /* Borda dos cards */
+    --card-fundo: #ffffff; /* Cor dos cards */
+    --card-sombra: none; /* Sombra dos cards */
+
+    /* ---------- EXCEÇÕES (cores de estado, tamanhos especiais) ---------- */
+    /* tela-servicos-andamento.css: .ordem */
+    --card-border-bottom: 1px solid #DEDEDE;
+}

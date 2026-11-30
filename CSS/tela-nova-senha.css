@@ -1,3 +1,9 @@
+/* Estética editável: altere os valores nestes arquivos */
+@import url("fundo.css");
+@import url("cards.css");
+@import url("caixas-de-texto.css");
+@import url("textos.css");
+
 /* =========================================================
    CORES PRINCIPAIS
    ========================================================= */
@@ -14,17 +20,19 @@
     --cor-requisito-ok: #70B65A;
 }
 
+/* todos os elementos — posicionamento */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+/* página inteira — posicionamento e estética */
 body {
     min-height: 100vh;
-    background-color: var(--cor-fundo);
-    font-family: Arial, Helvetica, sans-serif;
-    color: var(--cor-texto);
+    background-color: var(--fundo-site);
+    font-family: var(--texto-fonte);
+    color: var(--texto-cor);
 }
 
 /* Cabeçalho no mesmo padrão das telas já aprovadas */
@@ -39,6 +47,7 @@ body {
     border-radius: 0 0 12px 12px;
 }
 
+/* logo — posicionamento e estética */
 .logo {
     position: absolute;
     left: 10px;
@@ -49,6 +58,7 @@ body {
     z-index: 2;
 }
 
+/* cabeçalho > título do cabeçalho — estética */
 .cabecalho h1 {
     color: var(--cor-branco);
     font-size: 34px;
@@ -56,6 +66,7 @@ body {
     line-height: 1;
 }
 
+/* menu funcionário — posicionamento e estética */
 .menu-funcionario {
     margin-left: auto;
     display: flex;
@@ -71,11 +82,13 @@ body {
     transition: background-color 0.18s ease;
 }
 
+/* menu funcionário > (mouse em cima); menu funcionário > (foco pelo teclado) — estética */
 .menu-funcionario:hover,
 .menu-funcionario:focus-visible {
     background-color: var(--cor-menu-hover);
 }
 
+/* seta — estética */
 .seta {
     font-size: 23px;
     line-height: 1;
@@ -86,20 +99,23 @@ body {
     text-align: center;
 }
 
+/* conteúdo principal — posicionamento */
 .conteudo-principal {
     padding: 28px 45px 22px;
 }
 
+/* introdução > título — posicionamento e estética */
 .introducao h2 {
-    color: var(--cor-vermelho);
-    font-size: 34px;
-    font-weight: 500;
+    color: var(--titulo-cor);
+    font-size: var(--titulo-tamanho);
+    font-weight: var(--titulo-peso);
     margin-bottom: 1px;
 }
 
+/* introdução > parágrafo — estética */
 .introducao p {
-    font-size: 24px;
-    font-weight: 300;
+    font-size: var(--texto-corrido-font-size-30);
+    font-weight: var(--texto-corrido-font-weight-2);
 }
 
 /* Card */
@@ -108,57 +124,64 @@ body {
     min-height: 399px;
     margin: 19px auto 0;
     padding: 30px 58px 30px;
-    background-color: var(--cor-branco);
-    border-radius: 16px;
+    background-color: var(--card-fundo);
+    border-radius: var(--card-arredondamento);
 }
 
+/* campo — posicionamento */
 .campo {
     margin-bottom: 19px;
 }
 
+/* campo > nome acima do campo — posicionamento e estética */
 .campo label {
     display: block;
     margin-bottom: 1px;
-    font-size: 21px;
-    font-weight: 300;
+    font-size: var(--rotulo-tamanho);
+    font-weight: var(--rotulo-peso);
 }
 
+/* campo > caixa de texto — posicionamento e estética */
 .campo input {
     width: 100%;
     height: 27px;
     padding: 3px 8px;
-    border: 1px solid var(--cor-borda-campo);
-    border-radius: 2px;
-    background-color: var(--cor-branco);
-    font-size: 16px;
+    border: var(--campo-borda);
+    border-radius: var(--campo-arredondamento);
+    background-color: var(--campo-fundo);
+    font-size: var(--campo-tamanho);
     outline: none;
 }
 
+/* campo > caixa de texto > (selecionado) — estética */
 .campo input:focus {
-    border-color: var(--cor-verde);
+    border-color: var(--campo-border-color-2);
 }
 
 /* Requisitos de senha */
 .requisitos {
     margin-top: -7px;
-    font-size: 11px;
+    font-size: var(--texto-corrido-font-size);
     line-height: 13px;
 }
 
+/* requisitos > texto em negrito — posicionamento e estética */
 .requisitos strong {
     display: block;
-    color: var(--cor-texto-escuro);
-    font-size: 11px;
-    font-weight: 500;
+    color: var(--texto-cor);
+    font-size: var(--texto-destaque-font-size);
+    font-weight: var(--texto-destaque-font-weight-4);
 }
 
+/* requisitos > trecho de texto — posicionamento e estética */
 .requisitos span {
     display: block;
-    color: var(--cor-texto);
+    color: var(--texto-cor);
 }
 
+/* requisitos > trecho de texto > (válido) — estética */
 .requisitos span.valido {
-    color: var(--cor-requisito-ok);
+    color: var(--texto-corrido-color-15);
 }
 
 /* Botões */
@@ -170,6 +193,7 @@ body {
     gap: 8px;
 }
 
+/* botão confirmar; botão voltar — posicionamento e estética */
 .botao-confirmar,
 .botao-voltar {
     width: 201px;
@@ -181,60 +205,73 @@ body {
     transition: background-color 0.18s ease, color 0.18s ease;
 }
 
+/* botão confirmar — estética */
 .botao-confirmar {
     border: 0;
     background-color: var(--cor-verde);
     color: var(--cor-branco);
 }
 
+/* botão confirmar > (mouse em cima); botão confirmar > (foco pelo teclado) — estética */
 .botao-confirmar:hover,
 .botao-confirmar:focus-visible {
     background-color: var(--cor-verde-hover);
 }
 
+/* botão voltar — estética */
 .botao-voltar {
     border: 2px solid var(--cor-vermelho);
     background-color: var(--cor-branco);
     color: var(--cor-vermelho);
 }
 
+/* botão voltar > (mouse em cima); botão voltar > (foco pelo teclado) — estética */
 .botao-voltar:hover,
 .botao-voltar:focus-visible {
     background-color: var(--cor-vermelho);
     color: var(--cor-branco);
 }
 
+/* Ajustes para telas diferentes (responsivo): (max-width: 650px) */
 @media (max-width: 650px) {
+    /* cabeçalho — posicionamento */
     .cabecalho {
         padding-left: 76px;
         padding-right: 12px;
     }
 
+    /* logo — posicionamento */
     .logo {
         width: 54px;
         height: 69px;
     }
 
+    /* cabeçalho > título do cabeçalho — estética */
     .cabecalho h1 {
         font-size: 24px;
     }
 
+    /* menu funcionário — estética */
     .menu-funcionario {
         font-size: 13px;
     }
 
+    /* conteúdo principal — posicionamento */
     .conteudo-principal {
         padding: 38px 14px 20px;
     }
 
+    /* introdução > título — estética */
     .introducao h2 {
-        font-size: 27px;
+        font-size: var(--titulo-tamanho-celular);
     }
 
+    /* introdução > parágrafo — estética */
     .introducao p {
-        font-size: 18px;
+        font-size: var(--texto-tamanho);
     }
 
+    /* card nova senha — posicionamento */
     .card-nova-senha {
         width: 100%;
         padding-left: 28px;
@@ -245,8 +282,8 @@ body {
 /* Asterisco vermelho = campo obrigatório */
 .asterisco-obrigatorio {
     margin-left: 4px;
-    color: var(--cor-vermelho);
-    font-weight: 700;
+    color: var(--texto-corrido-color-12);
+    font-weight: var(--texto-corrido-font-weight-3);
 }
 
 /* =========================================================
@@ -254,23 +291,25 @@ body {
    O campo só fica vermelho após uma tentativa de envio.
    ========================================================= */
 .campo input.campo-invalido {
-    border: 2px solid var(--cor-vermelho);
-    background-color: rgba(255, 70, 76, 0.05);
+    border: var(--campo-border-3);
+    background-color: var(--campo-fundo-erro);
 }
 
+/* campo > caixa de texto > campo (com erro) > (selecionado) — estética */
 .campo input.campo-invalido:focus {
-    border-color: var(--cor-vermelho);
+    border-color: var(--campo-border-color);
 }
 
 /* Mensagem exibida somente quando um obrigatório não foi preenchido */
 .mensagem-obrigatorio {
     display: none;
     margin-left: 5px;
-    color: var(--cor-vermelho);
-    font-size: 12px;
-    font-weight: 500;
+    color: var(--texto-corrido-color-12);
+    font-size: var(--texto-tamanho);
+    font-weight: var(--texto-corrido-font-weight-4);
 }
 
+/* campo > com erro > mensagem obrigatório — posicionamento */
 .campo.com-erro .mensagem-obrigatorio {
     display: inline;
 }
@@ -292,7 +331,9 @@ body {
     flex: 0 0 48px !important;
 }
 
+/* Ajustes para telas diferentes (responsivo): (max-width: 500px) */
 @media (max-width: 500px) {
+    /* card nova senha > botão confirmar; card nova senha > botão voltar — posicionamento */
     .card-nova-senha .botao-confirmar,
     .card-nova-senha .botao-voltar {
         width: 100% !important;
@@ -315,22 +356,27 @@ body {
     height: 100%;
 }
 
+/* página inteira — posicionamento */
 body {
     overflow-y: hidden;
 }
 
+/* Ajustes para telas diferentes (responsivo): (max-width: 650px), (max-height: 620px) */
 @media (max-width: 650px), (max-height: 620px) {
+    /* html; página inteira — posicionamento */
     html,
     body {
         height: auto;
         min-height: 100%;
     }
 
+    /* página inteira — posicionamento */
     body {
         overflow-y: auto;
     }
 }
 
 /* Requisitos: pendente em vermelho; validado em verde. */
-.requisitos span.invalido{color:#e53935;font-weight:600}
-.requisitos span.valido{color:#43a047!important;font-weight:600}
+.requisitos span.invalido{color:var(--texto-corrido-color);font-weight:var(--texto-corrido-font-weight)}
+/* requisitos > trecho de texto > (válido) — estética */
+.requisitos span.valido{color:var(--texto-corrido-color-2)!important;font-weight:var(--texto-corrido-font-weight)}

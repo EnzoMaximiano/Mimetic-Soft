@@ -1,0 +1,77 @@
+/* ===== CAIXAS DE TEXTO E SELEÇÃO =====
+   Edite apenas o valor depois dos dois-pontos.
+   Padrão baseado na tela de histórico do veículo. */
+
+:root {
+    /* ---------- PADRÃO ---------- */
+    --campo-arredondamento: 3px; /* Cantos do campo */
+    --campo-borda: 1px solid #D2D2D2; /* Borda do campo */
+    --campo-cor-texto: #333333; /* Texto digitado */
+    --campo-fundo: #FFFFFF; /* Fundo do campo */
+    --campo-fundo-erro: #FFF1F1; /* Fundo do campo com erro */
+    --campo-tamanho: 14px; /* Tamanho do texto do campo */
+    --campo-tamanho-celular: 15px; /* Tamanho do texto do campo (até 900px) */
+
+    /* ---------- EXCEÇÕES (cores de estado, tamanhos especiais) ---------- */
+    /* tela-boleto.css: .codigo-linha input
+       tela-ordem-servico.css: .campo select
+       tela-ordem-servico.css: #chassi */
+    --campo-color: #C7C7C7;
+
+    /* tela-cadastro-cliente.css: .grupo-campo input:focus
+       tela-cadastro-cliente.css: .grupo-campo.invalido input
+       tela-cadastro-cliente.css: .grupo-campo.senhas-diferentes input
+       tela-cadastro-funcionario.css: .campo input.campo-invalido:focus
+       tela-historico-veiculo.css: .grupo-campo input:focus, .grupo-campo select:focus
+       tela-historico-veiculo.css: .grupo-campo.invalido input, .grupo-campo.invalido select
+       tela-nova-senha.css: .campo input.campo-invalido:focus
+       tela-recuperar-senha.css: .campo input.campo-invalido:focus */
+    --campo-border-color: #4671FF;
+
+    /* tela-cadastro-cliente.css: .grupo-campo input:focus */
+    --campo-box-shadow: 0 0 0 2px rgba(255, 70, 76, .10);
+
+    /* tela-cadastro-funcionario.css: .campo input:focus
+       tela-nova-senha.css: .campo input:focus
+       tela-recuperar-senha.css: .campo input:focus */
+    --campo-border-color-2: #A4D98F;
+
+    /* tela-cadastro-funcionario.css: .campo input.campo-invalido
+       tela-cartao.css: .campo input.campo-invalido,.campo select.campo-invalido
+       tela-nova-senha.css: .campo input.campo-invalido
+       tela-ordem-servico.css: .campo input.campo-invalido,.campo select.campo-invalido
+       tela-recuperar-senha.css: .campo input.campo-invalido */
+    --campo-border-3: 2px solid #4671FF;
+
+    /* tela-cartao.css: .campo input:focus,.campo select:focus */
+    --campo-border-color-3: #999999;
+
+    /* tela-login.css: .input-box */
+    --campo-border-bottom: 2px solid #4671FF;
+
+    /* tela-login.css: .input-box input
+       tela-ordem-servico.css: .previsao input
+       tela-ordem-servico.css: .campo-orcamento input */
+    --campo-color-3: #4671FF;
+
+    /* tela-login.css: .input-box input */
+    --campo-font-weight: 600;
+
+    /* tela-ordem-servico.css: .campo input::placeholder
+       tela-ordem-servico.css: .campo select */
+    --campo-color-5: #D2D2D2;
+
+    /* tela-ordem-servico.css: .campo-orcamento input */
+    --campo-border-bottom-2: 1px solid #EEEEEE;
+
+    /* tela-ordem-servico.css: .campo-orcamento input */
+    --campo-font-weight-2: 700;
+    
+    /* tela-ordem-servico.css: .campo-orcamento input::placeholder */
+    --campo-color-7: #D8D8D8;
+}
+
+/* Texto digitado: vale também para telas que não definiam a cor — estética */
+.campo input, .campo select, .grupo-campo input, .grupo-campo select {
+    color: var(--campo-cor-texto);
+}

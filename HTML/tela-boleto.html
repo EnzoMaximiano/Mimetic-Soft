@@ -8,9 +8,10 @@
     <link rel="stylesheet" href="../CSS/cabecalho-padrao.css">
     <link rel="stylesheet" href="../CSS/botoes-padrao.css">
     <link rel="stylesheet" href="../CSS/responsividade-global.css">
+    <link rel="stylesheet" href="../CSS/layout-vertical.css">
     <!--TELA CRIADA POR: MATHEUS LINO-->
 </head>
-<body class="pagina-boleto">
+<body class="pagina-boleto layout-vertical">
 <header class="cabecalho">
     <img src="../assets/logo.png" alt="Logo MIMETIC SOFT" class="logo">
     <h1>MIMETIC SOFT</h1>
@@ -21,8 +22,10 @@
 
 <main class="conteudo">
     <section class="area-boleto">
-        <h2 class="titulo-tipo-boleto">BOLETO</h2>
-        <div class="boleto-container">
+        <div class="introducao">
+                <h2 class="titulo-tipo-boleto">BOLETO</h2>
+            </div>
+        <div class="boleto-container card-padrao">
         <div class="mensagem-sucesso">SEU BOLETO FOI GERADO COM SUCESSO!</div>
         <p class="email-boleto">Enviamos o boleto para: <strong id="email-boleto">E-mail do cliente</strong></p>
 
@@ -42,7 +45,7 @@
         <div class="area-codigo">
             <label for="codigo-boleto">CASO PREFIRA, CÓDIGO PARA PAGAMENTO</label>
             <div class="codigo-linha">
-                <input id="codigo-boleto" type="text"
+                <input id="codigo-boleto" placeholder="00000.00000 00000.000000 00000.000000 0 00000000000000" type="text"
                        value=""
                        readonly aria-label="Código para pagamento do boleto" autocomplete="off">
                 <button type="button" id="botao-copiar" class="botao-copiar" aria-label="Copiar código do boleto" title="Copiar código">📋 <span>COPIAR</span></button>
@@ -55,7 +58,7 @@
 
         <div class="acoes">
             <button type="button" class="botao-confirmar" id="botao-confirmar">CONFIRMAR</button>
-            <button type="button" class="botao-voltar" id="botao-voltar">VOLTAR</button>
+            
         </div>
         </div>
     </section>

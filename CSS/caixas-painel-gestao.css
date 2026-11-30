@@ -1,0 +1,29 @@
+/* ===== CAIXAS COM MOLDURA DO PAINEL =====
+   Edite apenas o valor depois dos dois-pontos.
+   Padrão baseado na tela de histórico do veículo. */
+
+:root {
+    /* ---------- PADRÃO ---------- */
+    --painel-arredondamento: 17px; /* Cantos das caixas do painel */
+    --painel-borda: 3px solid #4671FF; /* Moldura vermelha */
+
+    /* ---------- EXCEÇÕES (cores de estado, tamanhos especiais) ---------- */
+    /* tela-principal.css: .card-atalho */
+    --painel-color: #4671FF;
+    /* tela-principal.css: .card-atalho */
+    --painel-font-size: 25px;
+    /* tela-principal.css: .card-atalho */
+    --painel-font-weight: 700;
+    /* tela-principal.css: .card-atalho:hover, .card-atalho:focus-visible */
+    --painel-background: #4671FF;
+    /* tela-principal.css: .card-atalho:hover, .card-atalho:focus-visible */
+    --painel-color-2: #FFFFFF;
+    /* tela-principal.css: .card-atalho */
+    --painel-font-size-2: 20px;
+    /* tela-principal.css: .card-atalho */
+    --painel-background-2: rgba(255, 255, 255, .90);
+    /* tela-principal.css: .card-atalho */
+    --painel-box-shadow: 0 8px 24px rgba(0, 0, 0, .16);
+    /* tela-principal.css: .card-atalho:hover, .card-atalho:focus-visible */
+    --painel-box-shadow-2: 0 14px 32px rgba(0, 0, 0, .24);
+}

@@ -34,17 +34,17 @@
             <form id="form-nova-senha" autocomplete="off">
                 <div class="campo">
                     <label for="codigo">Código de Recuperação:<span class="asterisco-obrigatorio" aria-hidden="true">*</span></label>
-                    <input type="text" id="codigo" name="codigo" required inputmode="numeric" maxlength="6" autocomplete="one-time-code">
+                    <input type="text" id="codigo" placeholder="000000" name="codigo" required inputmode="numeric" maxlength="6" autocomplete="one-time-code">
                 </div>
 
                 <div class="campo">
                     <label for="nova-senha">Nova Senha:<span class="asterisco-obrigatorio" aria-hidden="true">*</span></label>
-                    <input type="password" id="nova-senha" name="nova-senha" required autocomplete="new-password">
+                    <input type="password" id="nova-senha" placeholder="Ex.: Senha@123" name="nova-senha" required autocomplete="new-password">
                 </div>
 
                 <div class="campo">
                     <label for="confirmar-senha">Confirme sua Senha:<span class="asterisco-obrigatorio" aria-hidden="true">*</span></label>
-                    <input type="password" id="confirmar-senha" name="confirmar-senha" required autocomplete="new-password">
+                    <input type="password" id="confirmar-senha" placeholder="Repita a nova senha" name="confirmar-senha" required autocomplete="new-password">
                 </div>
 
                 <!-- Requisitos visuais da senha, conforme o protótipo -->
