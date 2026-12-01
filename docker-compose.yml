@@ -69,6 +69,9 @@ services:
     image: mimetic-soft/frontend
     container_name: mimetic-frontend
     restart: unless-stopped
+    environment:
+      # Endereço da API que o NAVEGADOR vai chamar (o Nginx injeta nas telas)
+      API_URL: ${API_URL:-http://localhost:3000}
     ports:
       - "8080:80"
     depends_on:

@@ -1,0 +1,32 @@
+# =========================================================
+# MIMETIC SOFT - CONFIGURAÇÃO DO NGINX (modelo)
+# A imagem oficial do Nginx troca ${PORT} e ${API_URL} pelos valores das
+# variáveis de ambiente ao iniciar o container (gera o default.conf).
+#   PORT    -> porta em que o Nginx escuta (80 no Docker local; o Railway define a dele)
+#   API_URL -> endereço da API que as telas vão chamar
+# =========================================================
+server {
+    listen ${PORT};
+    server_name _;
+    root /usr/share/nginx/html;
+    charset utf-8;
+
+    # O container escuta na porta 80, mas o site é acessado por outra porta (ex.: 8080).
+    # Sem isto, o redirecionamento perderia a porta e levaria o navegador a localhost:80.
+    absolute_redirect off;
+
+    # Informa às telas onde está a API, sem precisar editar nenhum HTML/JS:
+    # insere <script>window.MIMETIC_API_URL = "..."</script> logo após o <head>
+    # de cada página. O api-client.js já lê essa variável.
+    sub_filter '<head>' '<head><script>window.MIMETIC_API_URL = "${API_URL}";</script>';
+    sub_filter_once on;
+
+    # Página inicial do sistema = tela de login
+    location = / {
+        return 302 /HTML/tela-login.html;
+    }
+
+    location / {
+        try_files $uri $uri/ =404;
+    }
+}

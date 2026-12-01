@@ -86,3 +86,55 @@ docker compose down -v         # para tudo e APAGA o banco (recria do schema.sql
 ```
 
 > Se você já tem um MySQL rodando no computador, ele usa a porta 3306. Por isso o banco do Docker fica na porta **3307**, para não haver conflito.
+
+## 4. Publicação na internet (Railway)
+
+O sistema roda no Railway com **3 serviços** no mesmo projeto: **MySQL**, **API** (`servidorREST/Dockerfile`) e **Front-end** (`Dockerfile.frontend`).
+Nenhum HTML/JS precisa ser alterado: o Nginx do front-end insere nas telas o endereço da API
+(`window.MIMETIC_API_URL`, já lido pelo `api-client.js`) a partir da variável `API_URL`.
+Localmente nada muda: sem `API_URL`, o padrão continua `http://localhost:3000`.
+
+> O código precisa estar no GitHub (o Railway faz o deploy a partir do repositório).
+
+**Passo 1 - Projeto e banco**
+1. Entre em https://railway.com com a conta do GitHub → **New Project** → **Deploy from GitHub repo** → escolha o repositório.
+   Esse primeiro serviço será a **API** (configurado no passo 2).
+2. No projeto, clique em **+ Create** → **Database** → **MySQL**.
+
+**Passo 2 - API**
+1. No serviço da API: **Settings → Source → Root Directory** = `servidorREST`.
+2. Aba **Variables** (o nome `MySQL` abaixo é o nome do serviço do banco no Railway):
+   ```
+   DB_HOST=${{MySQL.MYSQLHOST}}
+   DB_PORT=${{MySQL.MYSQLPORT}}
+   DB_USER=${{MySQL.MYSQLUSER}}
+   DB_PASSWORD=${{MySQL.MYSQLPASSWORD}}
+   DB_NAME=oficina_mecanica
+   JWT_SECRET=<um texto longo e aleatório>
+   NODE_ENV=development
+   ```
+   (`NODE_ENV=development` faz o código de recuperação de senha aparecer na aba **Logs** da API.)
+3. **Settings → Networking → Generate Domain**. Anote o link (ex.: `https://api-xxxx.up.railway.app`).
+   Abrir esse link deve mostrar `{"status":"ok", ...}`.
+
+**Passo 3 - Criar as tabelas (só uma vez)**
+O Railway não executa o `schema.sql` sozinho. No serviço **MySQL → Settings → Networking** pegue o
+endereço público (host e porta do *TCP Proxy*) e, em **Variables**, a senha (`MYSQL_ROOT_PASSWORD`).
+Com o Docker Desktop aberto, rode na pasta raiz do projeto (PowerShell), trocando HOST, PORTA e SENHA:
+```powershell
+docker run --rm -v "${PWD}:/sql" mysql:8.4 sh -c "mysql --default-character-set=utf8mb4 -h HOST -P PORTA -uroot -pSENHA < /sql/servidorREST/schema.sql && mysql --default-character-set=utf8mb4 -h HOST -P PORTA -uroot -pSENHA < /sql/docker/mysql/02-recuperacao-senha.sql"
+```
+> Rode apenas uma vez: o `schema.sql` cria as tabelas e falha se elas já existirem.
+
+**Passo 4 - Front-end**
+1. No projeto: **+ Create → GitHub Repo** → mesmo repositório (Root Directory vazio).
+2. Aba **Variables**:
+   ```
+   RAILWAY_DOCKERFILE_PATH=Dockerfile.frontend
+   API_URL=https://api-xxxx.up.railway.app
+   ```
+   (`API_URL` = link da API do passo 2, **sem** barra no final.)
+3. **Settings → Networking → Generate Domain**. **Esse é o link do sistema** (abre a tela de login).
+
+**Observações**
+- Se mudar o `API_URL`, faça **Redeploy** do front-end para aplicar.
